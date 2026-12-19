@@ -2,7 +2,7 @@
 
 ### A cheap first filter for agent QA: it scores every finished agent run and points to the first bad step, so a QA agent or reviewer reads only the risky runs.
 
-A 0.8B open-weight model, fine-tuned on a 6 GB GPU, reads a finished agent run and points to the first bad step. It was tested on held-out runs from four agent benchmarks.
+It is a 0.8B open-weight model with a 20 MB fine-tune, trained on one 6 GB GPU and tested on held-out runs from four agent benchmarks.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/scoreboard-dark.png">
@@ -11,14 +11,14 @@ A 0.8B open-weight model, fine-tuned on a 6 GB GPU, reads a finished agent run a
 
 **On new tasks from a household-task agent, its first guess is the exact first bad step 46% of the time, nearly 4× the best fixed guess.**
 
-### On coding-agent runs, a 4-option shortlist holds the right answer 8 times in 10
+### On coding-agent runs, a 4-option shortlist does as well as reading the first 15 steps
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/shortlist-dark.png">
-  <img alt="Bar chart: model shortlist 4 options, reading from the first step 15" src="assets/shortlist-light.png">
+  <img alt="Bar chart: options checked per run, model shortlist 4, reading from the first step 15" src="assets/shortlist-light.png">
 </picture>
 
-On 187 coding-agent runs, the shortlist averages 4 options. Reading from the first step needs 15 to be right as often.
+On 187 coding-agent runs, both hold the right answer about 8 times in 10. The shortlist gets there with 4 options on average.
 
 ### It ranks risky steps far above chance
 
@@ -33,7 +33,7 @@ Shown one bad step and one good step, it rates the bad one as riskier 89% of the
 
 <img alt="Diagram: agent runs go to the 0.8B model, then the scoring layer, which returns typed answers; the QA agent or reviewer opens only the risky runs and steps" src="assets/setup.png">
 
-A QA agent cannot afford to read every run. This model reads each one in about 0.3 seconds on a 6 GB GPU and returns numbers, not text: the chance the run failed, the first bad step, and a shortlist. The QA agent sets a threshold and spends its budget (replay, a stronger model, a human) only on the flagged runs. For a new agent setup, label some runs and refit the scoring layer: 140 labelled runs took the household-task score from 12% to 44%.
+A QA agent cannot afford to read every run. This model reads each one in about 0.3 seconds on a 6 GB GPU and returns the chance the run failed, the first bad step, and a shortlist. The QA agent sets a threshold and spends its budget (replay, a stronger model, a human) only on the flagged runs. For a new agent setup, label some runs and refit the scoring layer: 227 labelled runs from two new benchmarks took the household-task score from 12% to 44%.
 
 *Proof of concept · How it was tested → [MODEL_CARD.md](MODEL_CARD.md)*
 
@@ -59,7 +59,7 @@ A QA agent cannot afford to read every run. This model reads each one in about 0
 
 4. **Checked it on runs it never trained on.** Test runs are split by task, so no task text appears in both training and test. Each final model was scored once on test, against the same model without fine-tuning (the frozen copy), a word-count classifier (TF-IDF) and Jev, a hosted decision model from TypeSafe.
 
-On test, the fine-tuned model matches the frozen copy on the exact step and gives better-calibrated confidence on coding-agent runs, the number a QA agent sets its threshold on. It ships as the default. The biggest jump came from the labelled runs.
+On test, the fine-tuned model matches the frozen copy on the exact step and its first-bad-step probabilities are better calibrated on coding-agent runs. It ships as the default. The biggest jump came from the labelled runs.
 
 ## Results in detail
 
