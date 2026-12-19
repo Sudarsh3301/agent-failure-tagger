@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><title>setup</title></head>
+<body data-size="2000x910">
+<div style="position:absolute;left:58px;top:40px">
+  <h1>A cheap first filter for agent QA: score every run, read only the risky ones</h1>
+  <div class="sub">How a QA agent would use Agent Failure Monitor. As of 19 Dec 2026.</div>
+</div>
+
+<div class="zone grey" data-label="YOUR AGENT SYSTEM" style="left:40px;top:200px;width:560px;height:480px">
+  <div class="box" id="run" data-status="built" data-step="1" style="left:40px;top:50px;width:460px">
+    <h3>Agent runs</h3><p>Each finished run: the task, then every tool call and message.</p></div>
+  <div class="box" id="qa" data-status="planned" data-step="5" style="left:40px;top:330px;width:460px">
+    <h3>QA agent or reviewer</h3><p>Opens only the risky runs, and starts at the shortlisted steps.</p></div>
+</div>
+
+<div class="zone green" data-label="AGENT FAILURE MONITOR · ONE 6 GB GPU" style="left:680px;top:200px;width:1280px;height:480px">
+  <div class="box" id="model" data-status="built" data-step="2" style="left:40px;top:50px;width:440px">
+    <h3>Kev-0.8B + 20 MB fine-tune</h3><p>Reads every step of the run once. About 0.3 s per run.</p></div>
+  <div class="box focus" id="score" data-status="built" data-step="3" style="left:800px;top:50px;width:440px">
+    <h3>Scoring layer</h3><p>A small logistic regression on the model's step features.</p></div>
+  <div class="box" id="ans" data-status="built" data-step="4" style="left:800px;top:330px;width:440px">
+    <h3>Typed answers</h3><p>Chance the run failed. The first bad step. A short list of steps to check.</p></div>
+</div>
+
+<div class="link" data-from="run" data-to="model" data-label="finished run"></div>
+<div class="link" data-from="model" data-to="score" data-label="step features"></div>
+<div class="link" data-from="score" data-to="ans" data-label="scores"></div>
+<div class="link" data-from="ans" data-to="qa" data-label="risky runs and steps"></div>
+
+<ol class="legend" style="left:58px;top:720px;width:1880px">
+  <li data-step="1">Your agent finishes a run and sends the trace.</li>
+  <li data-step="2">The 0.8B model reads each step and turns it into features.</li>
+  <li data-step="3">The scoring layer turns the features into calibrated scores.</li>
+  <li data-step="4">The monitor returns numbers, not text: the chance of failure, the first bad step and a shortlist.</li>
+  <li data-step="5">The QA agent or reviewer looks only at the runs and steps that the scores flag.</li>
+</ol>
+<div class="foot" style="left:58px;top:860px">The monitor is built and tested; the QA agent is the planned next step. Sources: MODEL_CARD.md, results/ft_ship.md.</div>
+</body></html>
