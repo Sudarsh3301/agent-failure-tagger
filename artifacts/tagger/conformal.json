@@ -1,0 +1,158 @@
+{
+ "method": "LAC split conformal on F's first-error distribution. Include option o iff p(o) >= 1 - qhat; if empty, include the top-1 option only.",
+ "qhat": "level = min(1, ceil((n+1)(1-alpha))/n); qhat = np.quantile(1 - p_gold, level, method='higher') (conformal.py qhat)",
+ "options": "in-domain: {none, step 1..n} with p(none)=1-gate. OOD: steps only, gate off, 'none' removed, probs clamped at 1e-6 and renormalised.",
+ "target_coverages": [
+  0.8,
+  0.9
+ ],
+ "sources": {
+  "agentprocessbench": {
+   "domain": "in_domain",
+   "calibration_set": "val, first-error rows of this source (F predictions incl. 'none')",
+   "n_calibration": 98,
+   "thresholds": {
+    "0.8": {
+     "qhat": 0.9124864317922977,
+     "p_min": 0.08751356820770229
+    },
+    "0.9": {
+     "qhat": 0.9619070903778628,
+     "p_min": 0.03809290962213718
+    }
+   },
+   "test_reference": {
+    "0.8": {
+     "coverage": 0.7828282828282829,
+     "mean_size": 2.7626262626262625,
+     "median_size": 3.0,
+     "singleton": 0.13131313131313133,
+     "n_test": 198,
+     "first_k_coverage": 0.8737373737373737,
+     "first_k_mean_size": 5.040404040404041
+    },
+    "0.9": {
+     "coverage": 0.9242424242424242,
+     "mean_size": 4.202020202020202,
+     "median_size": 4.0,
+     "singleton": 0.08080808080808081,
+     "n_test": 198,
+     "first_k_coverage": 0.9545454545454546,
+     "first_k_mean_size": 6.853535353535354
+    }
+   }
+  },
+  "codetracebench": {
+   "domain": "in_domain",
+   "calibration_set": "val, first-error rows of this source (F predictions incl. 'none')",
+   "n_calibration": 78,
+   "thresholds": {
+    "0.8": {
+     "qhat": 0.9431794858970977,
+     "p_min": 0.05682051410290234
+    },
+    "0.9": {
+     "qhat": 0.981958819004013,
+     "p_min": 0.01804118099598695
+    }
+   },
+   "test_reference": {
+    "0.8": {
+     "coverage": 0.7807486631016043,
+     "mean_size": 4.171122994652406,
+     "median_size": 4.0,
+     "singleton": 0.0213903743315508,
+     "n_test": 187,
+     "first_k_coverage": 0.786096256684492,
+     "first_k_mean_size": 15.229946524064172
+    },
+    "0.9": {
+     "coverage": 0.9197860962566845,
+     "mean_size": 8.70053475935829,
+     "median_size": 9.0,
+     "singleton": 0.0,
+     "n_test": 187,
+     "first_k_coverage": 0.9090909090909091,
+     "first_k_mean_size": 20.181818181818183
+    }
+   }
+  },
+  "who_and_when": {
+   "domain": "ood",
+   "calibration_set": "out-of-fold dev predictions of probe_p2 V3 5-fold models, 'none' removed, gate off",
+   "n_calibration": 87,
+   "thresholds": {
+    "0.8": {
+     "qhat": 0.9617789324772594,
+     "p_min": 0.03822106752274057
+    },
+    "0.9": {
+     "qhat": 0.9934841778710111,
+     "p_min": 0.006515822128988935
+    }
+   },
+   "test_reference": {
+    "0.8": {
+     "coverage": 0.8160919540229885,
+     "mean_size": 5.528735632183908,
+     "median_size": 5.0,
+     "singleton": 0.011494252873563218,
+     "n_test": 87,
+     "first_k_coverage": 0.9195402298850575,
+     "first_k_mean_size": 9.436781609195402
+    },
+    "0.9": {
+     "coverage": 0.9425287356321839,
+     "mean_size": 10.528735632183908,
+     "median_size": 8.0,
+     "singleton": 0.0,
+     "n_test": 87,
+     "first_k_coverage": 0.9540229885057471,
+     "first_k_mean_size": 10.60919540229885
+    }
+   },
+   "note": "OOD sets are large (median 5-12 steps) and low in usefulness; thresholds come from fold models, not F."
+  },
+  "who_and_when_pro": {
+   "domain": "ood",
+   "calibration_set": "out-of-fold dev predictions of probe_p2 V3 5-fold models, 'none' removed, gate off",
+   "n_calibration": 140,
+   "thresholds": {
+    "0.8": {
+     "qhat": 0.9863210851570792,
+     "p_min": 0.01367891484292083
+    },
+    "0.9": {
+     "qhat": 0.9965018877633718,
+     "p_min": 0.0034981122366282147
+    }
+   },
+   "test_reference": {
+    "0.8": {
+     "coverage": 0.9181286549707602,
+     "mean_size": 10.251461988304094,
+     "median_size": 10.0,
+     "singleton": 0.017543859649122806,
+     "n_test": 171,
+     "first_k_coverage": 0.8888888888888888,
+     "first_k_mean_size": 17.0
+    },
+    "0.9": {
+     "coverage": 0.9766081871345029,
+     "mean_size": 16.68421052631579,
+     "median_size": 17.0,
+     "singleton": 0.0,
+     "n_test": 171,
+     "first_k_coverage": 0.9649122807017544,
+     "first_k_mean_size": 22.0
+    }
+   },
+   "note": "OOD sets are large (median 5-12 steps) and low in usefulness; thresholds come from fold models, not F."
+  }
+ },
+ "caveats": [
+  "In-domain test coverage was measured on the test split after it had been scored once (post-hoc calibration of the frozen model).",
+  "OOD calibration used out-of-fold dev models, not F; coverage on test halves was above target.",
+  "Test reference numbers are from results/conformal.md (per-source calibration variant for in-domain)."
+ ]
+}

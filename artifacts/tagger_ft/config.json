@@ -1,0 +1,28 @@
+{
+ "backbone": "jaredpalmer/kev-0.8b + LoRA adapter lora.pt",
+ "backbone_base": "Qwen/Qwen3.5-0.8B-Base",
+ "backbone_note": "Kev-0.8B cut to its first 12 layers, LoRA r16/alpha32 on all linear projections of those layers (unmerged, loaded with peft); adapter = ft_s0 'last' checkpoint (step 600, seed 0); run on raw rendered text, no Kev heads",
+ "layer": 12,
+ "pooling": "mean of step token hidden states (output of layer 12 of 24, fine-tuned)",
+ "max_tokens": 8192,
+ "truncation": "oldest tokens dropped",
+ "render": {
+  "TASK_CHARS": 1200,
+  "ACTION_CHARS": 400,
+  "OBS_CHARS": 256
+ },
+ "hidden_weight": 0.05,
+ "heads": "which-step LR(C=1) and step_is_error LR(C=1) on TF-IDF(1-2gram, 50k) + scaled hidden*0.05; gate LR(C=.01) on mean-pooled hidden; P(none)=1-gate, P(k)=gate*first-error dist",
+ "training": {
+  "in_domain_train_traces": 1322,
+  "ood_dev_traces": {
+   "who_and_when": 87,
+   "who_and_when_pro": 140
+  },
+  "ood_dev_weight": 7,
+  "source": "final_fit.py recipe on fine-tuned features (scripts/ft_ship.py fit)"
+ },
+ "sklearn": "1.9.1",
+ "adapter": "lora.pt",
+ "adapter_source": "seed-0 fine-tune, 600 traces, harm-rule stop"
+}

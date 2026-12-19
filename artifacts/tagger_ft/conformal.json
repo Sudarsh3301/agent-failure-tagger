@@ -1,0 +1,87 @@
+{
+ "method": "LAC split conformal on F-ft's first-error distribution. Include option o iff p(o) >= 1 - qhat; if empty, include the top-1 option only.",
+ "qhat": "same as artifacts/tagger/conformal.json",
+ "options": "in-domain: {none, step 1..n} with p(none)=1-gate.",
+ "target_coverages": [
+  0.8,
+  0.9
+ ],
+ "sources": {
+  "agentprocessbench": {
+   "domain": "in_domain",
+   "calibration_set": "val, first-error rows of this source (F-ft predictions incl. 'none')",
+   "n_calibration": 98,
+   "thresholds": {
+    "0.8": {
+     "qhat": 0.8936214321521392,
+     "p_min": 0.10637856784786082
+    },
+    "0.9": {
+     "qhat": 0.9618190004005173,
+     "p_min": 0.038180999599482734
+    }
+   },
+   "test_reference": {
+    "0.8": {
+     "coverage": 0.7828282828282829,
+     "mean_size": 2.3434343434343434,
+     "median_size": 2.0,
+     "singleton": 0.1919191919191919,
+     "n_test": 198
+    },
+    "0.9": {
+     "coverage": 0.8939393939393939,
+     "mean_size": 3.919191919191919,
+     "median_size": 4.0,
+     "singleton": 0.0707070707070707,
+     "n_test": 198
+    }
+   }
+  },
+  "codetracebench": {
+   "domain": "in_domain",
+   "calibration_set": "val, first-error rows of this source (F-ft predictions incl. 'none')",
+   "n_calibration": 78,
+   "thresholds": {
+    "0.8": {
+     "qhat": 0.9473518192614083,
+     "p_min": 0.05264818073859168
+    },
+    "0.9": {
+     "qhat": 0.9828760263510823,
+     "p_min": 0.017123973648917712
+    }
+   },
+   "test_reference": {
+    "0.8": {
+     "coverage": 0.7967914438502673,
+     "mean_size": 4.074866310160428,
+     "median_size": 4.0,
+     "singleton": 0.026737967914438502,
+     "n_test": 187
+    },
+    "0.9": {
+     "coverage": 0.9037433155080213,
+     "mean_size": 8.128342245989305,
+     "median_size": 8.0,
+     "singleton": 0.0,
+     "n_test": 187
+    }
+   }
+  },
+  "who_and_when": {
+   "domain": "ood",
+   "thresholds": null,
+   "note": "unavailable for F-ft: out-of-fold calibration needs refits of the fine-tuned model's heads; use the frozen model for OOD candidate sets"
+  },
+  "who_and_when_pro": {
+   "domain": "ood",
+   "thresholds": null,
+   "note": "unavailable for F-ft: out-of-fold calibration needs refits of the fine-tuned model's heads; use the frozen model for OOD candidate sets"
+  }
+ },
+ "caveats": [
+  "Calibrated on in-domain val (which the fine-tune's checkpoint choice and harm rule looked at); in-domain test coverage was measured after calibration.",
+  "OOD candidate sets are not available for F-ft."
+ ]
+}

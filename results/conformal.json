@@ -1,0 +1,426 @@
+{
+ "in_domain": {
+  "0.2": {
+   "agentprocessbench": {
+    "APS": {
+     "n": 198,
+     "coverage": 0.7727272727272727,
+     "mean_size": 3.4292929292929295,
+     "median_size": 3.0,
+     "singleton": 0.30303030303030304,
+     "cov_error_traces": 0.7297297297297297,
+     "cov_clean_traces": 0.8275862068965517
+    },
+    "LAC": {
+     "n": 198,
+     "coverage": 0.7878787878787878,
+     "mean_size": 2.878787878787879,
+     "median_size": 3.0,
+     "singleton": 0.12121212121212122,
+     "cov_error_traces": 0.7207207207207207,
+     "cov_clean_traces": 0.8735632183908046
+    },
+    "first-k (k=9)": {
+     "n": 198,
+     "coverage": 0.9545454545454546,
+     "mean_size": 6.853535353535354,
+     "median_size": 7.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.918918918918919,
+     "cov_clean_traces": 1.0
+    },
+    "_q": {
+     "lac": 0.9176843667631396,
+     "aps": 0.8991504111098911,
+     "k": 9,
+     "n_cal": 176
+    }
+   },
+   "codetracebench": {
+    "APS": {
+     "n": 187,
+     "coverage": 0.8663101604278075,
+     "mean_size": 7.839572192513369,
+     "median_size": 7.0,
+     "singleton": 0.016042780748663103,
+     "cov_error_traces": 0.8248175182481752,
+     "cov_clean_traces": 0.98
+    },
+    "LAC": {
+     "n": 187,
+     "coverage": 0.7219251336898396,
+     "mean_size": 3.0802139037433154,
+     "median_size": 3.0,
+     "singleton": 0.0748663101604278,
+     "cov_error_traces": 0.6423357664233577,
+     "cov_clean_traces": 0.94
+    },
+    "first-k (k=9)": {
+     "n": 187,
+     "coverage": 0.6631016042780749,
+     "mean_size": 9.983957219251337,
+     "median_size": 10.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.5401459854014599,
+     "cov_clean_traces": 1.0
+    },
+    "_q": {
+     "lac": 0.9176843667631396,
+     "aps": 0.8991504111098911,
+     "k": 9,
+     "n_cal": 176
+    }
+   }
+  },
+  "0.1": {
+   "agentprocessbench": {
+    "APS": {
+     "n": 198,
+     "coverage": 0.8888888888888888,
+     "mean_size": 5.156565656565657,
+     "median_size": 4.0,
+     "singleton": 0.17676767676767677,
+     "cov_error_traces": 0.918918918918919,
+     "cov_clean_traces": 0.8505747126436781
+    },
+    "LAC": {
+     "n": 198,
+     "coverage": 0.9444444444444444,
+     "mean_size": 4.681818181818182,
+     "median_size": 4.0,
+     "singleton": 0.045454545454545456,
+     "cov_error_traces": 0.9459459459459459,
+     "cov_clean_traces": 0.9425287356321839
+    },
+    "first-k (k=14)": {
+     "n": 198,
+     "coverage": 0.9848484848484849,
+     "mean_size": 7.888888888888889,
+     "median_size": 7.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.972972972972973,
+     "cov_clean_traces": 1.0
+    },
+    "_q": {
+     "lac": 0.973568865851105,
+     "aps": 0.9726846814155578,
+     "k": 14,
+     "n_cal": 176
+    }
+   },
+   "codetracebench": {
+    "APS": {
+     "n": 187,
+     "coverage": 0.9625668449197861,
+     "mean_size": 13.46524064171123,
+     "median_size": 12.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.948905109489051,
+     "cov_clean_traces": 1.0
+    },
+    "LAC": {
+     "n": 187,
+     "coverage": 0.8983957219251337,
+     "mean_size": 6.946524064171123,
+     "median_size": 7.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.8613138686131386,
+     "cov_clean_traces": 1.0
+    },
+    "first-k (k=14)": {
+     "n": 187,
+     "coverage": 0.7700534759358288,
+     "mean_size": 14.497326203208557,
+     "median_size": 15.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.6861313868613139,
+     "cov_clean_traces": 1.0
+    },
+    "_q": {
+     "lac": 0.973568865851105,
+     "aps": 0.9726846814155578,
+     "k": 14,
+     "n_cal": 176
+    }
+   }
+  }
+ },
+ "in_domain_persource_cal": {
+  "0.2": {
+   "agentprocessbench": {
+    "APS": {
+     "n": 198,
+     "coverage": 0.8686868686868687,
+     "mean_size": 4.53030303030303,
+     "median_size": 4.0,
+     "singleton": 0.20707070707070707,
+     "cov_error_traces": 0.8828828828828829,
+     "cov_clean_traces": 0.8505747126436781
+    },
+    "LAC": {
+     "n": 198,
+     "coverage": 0.7828282828282829,
+     "mean_size": 2.7626262626262625,
+     "median_size": 3.0,
+     "singleton": 0.13131313131313133,
+     "cov_error_traces": 0.7117117117117117,
+     "cov_clean_traces": 0.8735632183908046
+    },
+    "first-k (k=5)": {
+     "n": 198,
+     "coverage": 0.8737373737373737,
+     "mean_size": 5.040404040404041,
+     "median_size": 6.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.7747747747747747,
+     "cov_clean_traces": 1.0
+    },
+    "_q": {
+     "lac": 0.9124864317922977,
+     "aps": 0.9541686661541462,
+     "k": 5,
+     "n_cal": 98
+    }
+   },
+   "codetracebench": {
+    "APS": {
+     "n": 187,
+     "coverage": 0.7754010695187166,
+     "mean_size": 5.663101604278075,
+     "median_size": 5.0,
+     "singleton": 0.06417112299465241,
+     "cov_error_traces": 0.708029197080292,
+     "cov_clean_traces": 0.96
+    },
+    "LAC": {
+     "n": 187,
+     "coverage": 0.7807486631016043,
+     "mean_size": 4.171122994652406,
+     "median_size": 4.0,
+     "singleton": 0.0213903743315508,
+     "cov_error_traces": 0.7226277372262774,
+     "cov_clean_traces": 0.94
+    },
+    "first-k (k=15)": {
+     "n": 187,
+     "coverage": 0.786096256684492,
+     "mean_size": 15.229946524064172,
+     "median_size": 16.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.708029197080292,
+     "cov_clean_traces": 1.0
+    },
+    "_q": {
+     "lac": 0.9431794858970977,
+     "aps": 0.8347343899263111,
+     "k": 15,
+     "n_cal": 78
+    }
+   }
+  },
+  "0.1": {
+   "agentprocessbench": {
+    "APS": {
+     "n": 198,
+     "coverage": 0.9292929292929293,
+     "mean_size": 6.671717171717172,
+     "median_size": 5.5,
+     "singleton": 0.1111111111111111,
+     "cov_error_traces": 0.9819819819819819,
+     "cov_clean_traces": 0.8620689655172413
+    },
+    "LAC": {
+     "n": 198,
+     "coverage": 0.9242424242424242,
+     "mean_size": 4.202020202020202,
+     "median_size": 4.0,
+     "singleton": 0.08080808080808081,
+     "cov_error_traces": 0.918918918918919,
+     "cov_clean_traces": 0.9310344827586207
+    },
+    "first-k (k=9)": {
+     "n": 198,
+     "coverage": 0.9545454545454546,
+     "mean_size": 6.853535353535354,
+     "median_size": 7.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.918918918918919,
+     "cov_clean_traces": 1.0
+    },
+    "_q": {
+     "lac": 0.9619070903778628,
+     "aps": 0.9956343770027161,
+     "k": 9,
+     "n_cal": 98
+    }
+   },
+   "codetracebench": {
+    "APS": {
+     "n": 187,
+     "coverage": 0.9518716577540107,
+     "mean_size": 10.716577540106952,
+     "median_size": 10.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.9343065693430657,
+     "cov_clean_traces": 1.0
+    },
+    "LAC": {
+     "n": 187,
+     "coverage": 0.9197860962566845,
+     "mean_size": 8.70053475935829,
+     "median_size": 9.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.8905109489051095,
+     "cov_clean_traces": 1.0
+    },
+    "first-k (k=24)": {
+     "n": 187,
+     "coverage": 0.9090909090909091,
+     "mean_size": 20.181818181818183,
+     "median_size": 22.0,
+     "singleton": 0.0,
+     "cov_error_traces": 0.8759124087591241,
+     "cov_clean_traces": 1.0
+    },
+    "_q": {
+     "lac": 0.981958819004013,
+     "aps": 0.9478095645529446,
+     "k": 24,
+     "n_cal": 78
+    }
+   }
+  }
+ },
+ "ood": {
+  "0.2": {
+   "who_and_when": {
+    "APS": {
+     "n": 87,
+     "coverage": 0.8390804597701149,
+     "mean_size": 8.632183908045977,
+     "median_size": 5.0,
+     "singleton": 0.022988505747126436
+    },
+    "LAC": {
+     "n": 87,
+     "coverage": 0.8160919540229885,
+     "mean_size": 5.528735632183908,
+     "median_size": 5.0,
+     "singleton": 0.011494252873563218
+    },
+    "first-k (k=13)": {
+     "n": 87,
+     "coverage": 0.9195402298850575,
+     "mean_size": 9.436781609195402,
+     "median_size": 10.0,
+     "singleton": 0.0
+    },
+    "_q": {
+     "lac": 0.9617789324772594,
+     "aps": 0.9492658197901241,
+     "k": 13,
+     "n_cal": 87
+    }
+   },
+   "who_and_when_pro": {
+    "APS": {
+     "n": 171,
+     "coverage": 0.9064327485380117,
+     "mean_size": 11.660818713450292,
+     "median_size": 12.0,
+     "singleton": 0.029239766081871343
+    },
+    "LAC": {
+     "n": 171,
+     "coverage": 0.9181286549707602,
+     "mean_size": 10.251461988304094,
+     "median_size": 10.0,
+     "singleton": 0.017543859649122806
+    },
+    "first-k (k=17)": {
+     "n": 171,
+     "coverage": 0.8888888888888888,
+     "mean_size": 17.0,
+     "median_size": 17.0,
+     "singleton": 0.0
+    },
+    "_q": {
+     "lac": 0.9863210851570792,
+     "aps": 0.9575144546192701,
+     "k": 17,
+     "n_cal": 140
+    }
+   }
+  },
+  "0.1": {
+   "who_and_when": {
+    "APS": {
+     "n": 87,
+     "coverage": 0.8850574712643678,
+     "mean_size": 10.931034482758621,
+     "median_size": 6.0,
+     "singleton": 0.0
+    },
+    "LAC": {
+     "n": 87,
+     "coverage": 0.9425287356321839,
+     "mean_size": 10.528735632183908,
+     "median_size": 8.0,
+     "singleton": 0.0
+    },
+    "first-k (k=19)": {
+     "n": 87,
+     "coverage": 0.9540229885057471,
+     "mean_size": 10.60919540229885,
+     "median_size": 10.0,
+     "singleton": 0.0
+    },
+    "_q": {
+     "lac": 0.9934841778710111,
+     "aps": 0.9822116937874249,
+     "k": 19,
+     "n_cal": 87
+    }
+   },
+   "who_and_when_pro": {
+    "APS": {
+     "n": 171,
+     "coverage": 0.9824561403508771,
+     "mean_size": 17.71345029239766,
+     "median_size": 18.0,
+     "singleton": 0.0
+    },
+    "LAC": {
+     "n": 171,
+     "coverage": 0.9766081871345029,
+     "mean_size": 16.68421052631579,
+     "median_size": 17.0,
+     "singleton": 0.0
+    },
+    "first-k (k=22)": {
+     "n": 171,
+     "coverage": 0.9649122807017544,
+     "mean_size": 22.0,
+     "median_size": 22.0,
+     "singleton": 0.0
+    },
+    "_q": {
+     "lac": 0.9965018877633718,
+     "aps": 0.9916485408517897,
+     "k": 22,
+     "n_cal": 140
+    }
+   }
+  }
+ },
+ "n": {
+  "cal_in": 176,
+  "cal_ood": 227
+ },
+ "top1": {
+  "agentprocessbench": 0.48484848484848486,
+  "codetracebench": 0.37967914438502676,
+  "who_and_when": 0.2988505747126437,
+  "who_and_when_pro": 0.43859649122807015
+ }
+}

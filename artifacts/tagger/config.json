@@ -1,0 +1,26 @@
+{
+ "backbone": "jaredpalmer/kev-0.8b",
+ "backbone_base": "Qwen/Qwen3.5-0.8B-Base",
+ "backbone_note": "frozen; Qwen3.5-0.8B-Base + Kev decision-model LoRA (merged), run on raw rendered text, no Kev heads",
+ "layer": 12,
+ "pooling": "mean of step token hidden states (layer 12 of 24)",
+ "max_tokens": 8192,
+ "truncation": "oldest tokens dropped",
+ "render": {
+  "TASK_CHARS": 1200,
+  "ACTION_CHARS": 400,
+  "OBS_CHARS": 256
+ },
+ "hidden_weight": 0.05,
+ "heads": "which-step LR(C=1) and step_is_error LR(C=1) on TF-IDF(1-2gram, 50k) + scaled hidden*0.05; gate LR(C=.01) on mean-pooled hidden; P(none)=1-gate, P(k)=gate*first-error dist",
+ "training": {
+  "in_domain_train_traces": 1322,
+  "ood_dev_traces": {
+   "who_and_when": 87,
+   "who_and_when_pro": 140
+  },
+  "ood_dev_weight": 7,
+  "source": "probe_final PF config + probe_p2 V3 recipe"
+ },
+ "sklearn": "1.9.1"
+}
