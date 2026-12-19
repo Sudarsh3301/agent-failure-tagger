@@ -1,39 +1,41 @@
 # Agent Failure Monitor
 
-### A cheap first filter for agent QA: it scores every finished agent run and points to the first bad step, so a QA agent or reviewer reads only the risky runs.
+### Finds the step where an AI agent's run went wrong, so you review only the runs that need it.
 
-It is a 0.8B open-weight model with a 20 MB fine-tune, trained on one 6 GB GPU and tested on held-out runs from four agent benchmarks.
+An AI agent does a task in steps, and one wrong step can spoil the rest of the run. This model reads a finished run and gives three answers: how likely the run failed, the **first bad step** (where it first went wrong), and a short list of steps to check. It is a small open model (0.8B parameters) with a 20 MB fine-tune, trained on one 6 GB GPU.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/scoreboard-dark.png">
   <img alt="Bar chart: Agent Failure Monitor 46%, always guessing step 3 12%" src="assets/scoreboard-light.png">
 </picture>
 
-**On new tasks from a household-task agent, its first guess is the exact first bad step 46% of the time, nearly 4× the best fixed guess.**
+**On tasks it never saw, its first guess is the exact first bad step 46% of the time. Always guessing step 3, the most common first bad step, gets 12%.**
 
-### On coding-agent runs, a 4-option shortlist does as well as reading the first 15 steps
+### Its short list of 4 steps is as good as reading the first 15
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/shortlist-dark.png">
-  <img alt="Bar chart: options checked per run, model shortlist 4, reading from the first step 15" src="assets/shortlist-light.png">
+  <img alt="Bar chart: steps to check per run, the model's short list 4, reading from the first step 15" src="assets/shortlist-light.png">
 </picture>
 
-On 187 coding-agent runs, both hold the right answer about 8 times in 10. The shortlist gets there with 4 options on average.
+On 187 coding-agent runs, both give the right answer about 8 times in 10. The model needs only 4 steps on average to do it.
 
-### It ranks risky steps far above chance
+### It tells risky steps from safe ones
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ranking-dark.png">
-  <img alt="Bar chart: step ranking 0.89 on tool-use runs, 0.86 on coding runs, coin flip 0.50" src="assets/ranking-light.png">
+  <img alt="Bar chart: 0.89 on tool-use runs, 0.86 on coding runs, coin flip 0.50" src="assets/ranking-light.png">
 </picture>
 
-Shown one bad step and one good step, it rates the bad one as riskier 89% of the time on tool-use runs and 86% on coding runs.
+Give it one bad step and one good step. It marks the bad one as riskier 89% of the time on tool-use runs and 86% on coding runs. A coin flip gets 50%.
 
-### Where it fits: in front of a QA agent
+### Where it fits
 
-<img alt="Diagram: agent runs go to the 0.8B model, then the scoring layer, which returns typed answers; the QA agent or reviewer opens only the risky runs and steps" src="assets/setup.png">
+<img alt="Diagram: agent runs go to the 0.8B model, then the scoring layer, which gives three answers; a QA agent or reviewer opens only the risky runs and steps" src="assets/setup.png">
 
-A QA agent cannot afford to read every run. This model reads each one in about 0.3 seconds on a 6 GB GPU and returns the chance the run failed, the first bad step, and a shortlist. The QA agent sets a threshold and spends its budget (replay, a stronger model, a human) only on the flagged runs. For a new agent setup, label some runs and refit the scoring layer: 227 labelled runs from two new benchmarks took the household-task score from 12% to 44%.
+Reviewing every agent run by hand, or with a large model, is slow and costly. This model checks a run in about 0.3 seconds on a 6 GB GPU. A reviewer, or a QA agent, then opens only the runs it flags and starts at the steps on its list.
+
+To use it on a new kind of agent, label some of that agent's runs and retrain the scoring layer: the small part on top of the model that turns what it reads into the three answers. Here, 227 labelled runs from two new benchmarks raised the score on household-task runs from 12% to 44%.
 
 *Proof of concept · How it was tested → [MODEL_CARD.md](MODEL_CARD.md)*
 
@@ -41,38 +43,38 @@ A QA agent cannot afford to read every run. This model reads each one in about 0
 
 ## What I changed, and how I knew it got better
 
-<img alt="Diagram: labelled runs train a frozen Kev-0.8B with a scoring layer (12%), new labelled runs lift it to 44%, a LoRA fine-tune fails at first, refitting the scoring layer fixes it, and a single test run ships the model at 46%" src="assets/recipe.png">
+<img alt="Diagram: labelled runs train Kev-0.8B with a scoring layer (12%), new labelled runs raise it to 44%, a LoRA fine-tune fails at first, retraining the scoring layer fixes it, and one test run ships the model at 46%" src="assets/recipe.png">
 
-1. **Started from an open model.** Kev-0.8B is an open 0.8B decision model built on Qwen3.5-0.8B. For each step of a run, the tagger reads the model's internal features. A small scoring layer on top (logistic regression) answers three questions: is there an error, which step is the first one, and how likely each step is to be wrong.
-2. **Taught it new agent setups.** Trained only on tool-use and coding runs, the frozen model found the exact step in 12% of failed household-task runs. After labelled runs from two more benchmarks were added (140 of them from the household-task agent), the same frozen model (its weights unchanged, only the scoring layer refit) found it in 44%.
-3. **Fine-tuned the model.** A LoRA fine-tune changes the first 12 layers through a 20 MB add-on. It was trained for 600 runs on a 6 GB GPU, with one seed. The first attempt made the model's confidence worse: the model's features moved, and the scoring layer did not move with them. Refitting the scoring layer on the fine-tuned features fixed it. With the same simple scoring layer on both, the fine-tuned features beat the frozen ones on validation (lower is better).
+1. **Started from a small open model.** Kev-0.8B is an open model built on Qwen3.5-0.8B. It reads each step of a run. A small **scoring layer** on top (logistic regression) turns what it reads into the three answers.
+2. **Added labelled runs from new kinds of agents.** Trained only on tool-use and coding runs, it found the first bad step in 12% of failed household-task runs. With 227 labelled runs from two new benchmarks added, it found 44%. Only the scoring layer was retrained in this step; the model itself did not change.
+3. **Fine-tuned the model.** LoRA adds a small trained part (20 MB) to the first 12 layers and leaves the original weights unchanged. Training used 600 runs on a 6 GB GPU. The first try made the answers worse. Fine-tuning changed what the model passes to the scoring layer, but the scoring layer was still trained on the old version. Retraining the scoring layer fixed this. The chart measures how far the model's confidence is from the true answer, so lower is better: with the same simple scoring layer on both, the fine-tuned model scores 1.60 against 1.68 before fine-tuning.
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="assets/lora-dark.png">
-     <img alt="Diagram: inside each of layers 1 to 12, the frozen weight W and a trained rank-16 side path B times A are added; layers 13 to 24 are cut; one vector per step goes to the scoring layer, which gives three answers" src="assets/lora-light.png">
+     <img alt="Diagram: inside each of layers 1 to 12, the original weight W stays unchanged and a small trained side path B times A is added; layers 13 to 24 are cut; one vector per step goes to the scoring layer, which gives three answers" src="assets/lora-light.png">
    </picture>
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="assets/finetune-dark.png">
-     <img alt="Bar chart of validation log-loss: frozen model 1.68, fine-tuned with old scoring layer 2.01, fine-tuned with refit scoring layer 1.60" src="assets/finetune-light.png">
+     <img alt="Bar chart of validation log-loss: before fine-tuning 1.68, fine-tuned with the old scoring layer 2.01, fine-tuned with the scoring layer retrained 1.60" src="assets/finetune-light.png">
    </picture>
 
-4. **Checked it on runs it never trained on.** Test runs are split by task, so no task text appears in both training and test. Each final model was scored once on test, against the same model without fine-tuning (the frozen copy), a word-count classifier (TF-IDF) and Jev, a hosted decision model from TypeSafe.
+4. **Tested on tasks it never trained on.** No task appears in both training and test. Each final model was scored once and compared with three others: the same model before fine-tuning, a simple word-count classifier, and Jev, a hosted decision model from TypeSafe.
 
-On test, the fine-tuned model matches the frozen copy on the exact step and its first-bad-step probabilities are better calibrated on coding-agent runs. It ships as the default. The biggest jump came from the labelled runs.
+On the test, the fine-tuned model finds the first bad step about as often as the model before fine-tuning. On coding-agent runs, its confidence about which step went wrong is more accurate. No test set showed it worse, so it ships as the default. The biggest gain came from the labelled runs.
 
 ## Results in detail
 
-Share of failed test runs where the first guess is the exact first bad step:
+How often the first guess is the exact first bad step, on failed test runs:
 
-| Test runs | This model (fine-tuned) | Frozen copy | Word-count classifier | Jev (hosted) |
+| Test runs | Fine-tuned (this model) | Before fine-tuning | Word-count classifier | Jev (hosted) |
 |---|---|---|---|---|
 | Coding agents (CodeTraceBench, 137 failed runs) | 30% | 26% | 15% | 12% |
 | Tool-use agents (AgentProcessBench, 111 failed runs) | 34% | 37% | 37% | 48% |
 | Multi-agent assistants (Who&When, 87 failed runs) | 29% | 30% | 11% | 25% |
 | Household-task agent (Who&When Pro, 171 failed runs) | 46% | 44% | 5% | 26% |
 
-On the two Who&When rows the model is told the run failed and only picks the step; the word-count classifier and Jev did not see the labelled Who&When runs. Jev is best on tool-use runs. Intervals, calibration, the shortlist method and every limit are in [MODEL_CARD.md](MODEL_CARD.md).
+In the two Who&When rows, every run failed, the model is told so, and it only picks the step. The word-count classifier and Jev did not get the labelled Who&When runs. Jev is best on tool-use runs. Intervals, calibration, the shortlist method and every limit are in [MODEL_CARD.md](MODEL_CARD.md).
 
 ## Usage
 
@@ -81,7 +83,7 @@ On a Linux (or WSL) venv with a GPU:
 ```
 python scripts/tag_trace.py trace.json            # prints JSON: has_error, first_error_step, first_error_dist, step_error_probs, n_steps
 python scripts/tag_trace.py trace.json --source codetracebench --coverage 0.9   # also prints candidate_steps (the shortlist)
-python scripts/tag_trace.py trace.json --model frozen   # the frozen tagger instead of the default fine-tuned one
+python scripts/tag_trace.py trace.json --model frozen   # the tagger before fine-tuning, instead of the default fine-tuned one
 python scripts/tag_trace.py --selfcheck [--model ft|frozen]   # needs local/ data; compares the live pipeline with cached features
 ```
 

@@ -92,7 +92,7 @@ hbars("scoreboard",
 
 # 2. Shortlist: options a reviewer checks to hold the right answer about 8 times in 10 (fewer is better).
 hbars("shortlist",
-      [("Shortlist from the model", H["ctb_set_mean_size"], True),
+      [("The model's short list", H["ctb_set_mean_size"], True),
        ("Reading from the first step", H["ctb_firstk_mean_size"], False)],
       18, lambda v: f"{v:.0f}",
       f"Options checked per run, fewer is better. {H['ctb_n']} coding-agent runs. Both hold the right answer "
@@ -108,9 +108,9 @@ hbars("ranking",
 
 # 4. Fine-tune story (validation, lower is better; same scoring recipe in all three bars).
 hbars("finetune",
-      [("Frozen model", H["val_nll_frozen"], False),
+      [("Before fine-tuning", H["val_nll_frozen"], False),
        ("Fine-tuned, old scoring layer", H["val_nll_ft_stale_heads"], False),
-       ("Fine-tuned, scoring layer refit", H["val_nll_ft_refit"], True)],
+       ("Fine-tuned, scoring layer retrained", H["val_nll_ft_refit"], True)],
       2.4, lambda v: f"{v:.2f}",
       "How wrong its confidence is on 176 validation runs (log-loss, lower is better).", size=(8, 2.2))
 
