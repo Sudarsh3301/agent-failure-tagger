@@ -1,46 +1,38 @@
-<!doctype html><html><head><meta charset="utf-8"><title>recipe</title></head>
-<body data-size="2000x1200">
-<div style="position:absolute;left:58px;top:40px">
-  <h1>From 12% to 46% on one 6 GB GPU: add labelled runs, fine-tune, retrain, test once</h1>
-  <div class="sub">How the model was built, and how each step was checked. As of 19 Dec 2026.</div>
+<!doctype html><html><head><meta charset="utf-8"><style>
+h1{font-size:34px}.sub{font-size:19px}.key{font-size:16px}
+.zone::before{font-size:16px}
+.box h3{font-size:24px}.box p{font-size:19px}.lbl{font-size:17px}.tag{font-size:15px}
+</style></head><body data-size="1100x1310">
+<div style="position:absolute;left:40px;top:30px">
+  <h1>From 12% to 46% on one 6 GB GPU</h1>
+  <div class="sub">How the model was built, step by step. 19 Dec 2026.</div>
 </div>
-
-<div class="zone grey" data-label="LABELLED RUNS · PUBLIC BENCHMARKS" style="left:40px;top:190px;width:1040px;height:230px">
-  <div class="box" id="d1" data-status="built" style="left:250px;top:50px;width:300px">
-    <h3>Tool-use and coding runs</h3><p>1,322 runs from two benchmarks.</p></div>
-  <div class="box" id="d2" data-status="built" style="left:690px;top:50px;width:300px">
-    <h3>Household and multi-agent runs</h3><p>227 runs: 140 household-task, 87 multi-agent.</p></div>
+<div class="zone green" data-label="TRAINING" style="left:40px;top:170px;width:1020px;height:870px">
+  <div class="box" id="s1" data-status="built"  style="left:40px;top:40px;width:620px">
+    <h3>Start: open model + scoring layer</h3><p>Kev-0.8B, scoring layer trained on tool-use and coding runs.</p></div>
+  <div class="box" id="c1" data-status="built" data-alone style="left:720px;top:40px;width:260px">
+    <h3>12%</h3><p>Exact first bad step, household-task runs.</p></div>
+  <div class="box" id="s2" data-status="built"  style="left:40px;top:250px;width:620px">
+    <h3>Add 227 labelled runs</h3><p>From two new benchmarks. Only the scoring layer is retrained.</p></div>
+  <div class="box" id="c2" data-status="built" data-alone style="left:720px;top:250px;width:260px">
+    <h3>44%</h3><p>Same measure.</p></div>
+  <div class="box" id="s3" data-status="risk" data-tag="Failed first" style="left:40px;top:460px;width:620px">
+    <h3>LoRA fine-tune</h3><p>20 MB add-on on layers 1–12, 600 runs. The old scoring layer stops fitting.</p></div>
+  <div class="box" id="c3" data-status="built" data-alone style="left:720px;top:460px;width:260px">
+    <h3>2.01</h3><p>Confidence error rose (lower is better).</p></div>
+  <div class="box focus" id="s4" data-status="built"  style="left:40px;top:705px;width:620px">
+    <h3>Retrain the scoring layer</h3><p>On the fine-tuned model.</p></div>
+  <div class="box" id="c4" data-status="built" data-alone style="left:720px;top:705px;width:260px">
+    <h3>1.60</h3><p>Confidence error, now below 1.68.</p></div>
 </div>
-
-<div class="zone green" data-label="TRAINING · 6 GB GPU" style="left:40px;top:500px;width:1920px;height:260px">
-  <div class="box" id="t1" data-status="built" data-step="1" style="left:250px;top:50px;width:300px">
-    <h3>Open model + scoring layer</h3><p>Kev-0.8B, trained on tool-use and coding runs only. Household-task score: 12%.</p></div>
-  <div class="box" id="t2" data-status="built" data-step="2" style="left:690px;top:50px;width:300px">
-    <h3>Add the new runs</h3><p>Model unchanged, scoring layer retrained. Household-task score: 44%.</p></div>
-  <div class="box" id="t3" data-status="risk" data-tag="Failed first" data-step="3" style="left:1130px;top:50px;width:300px">
-    <h3>LoRA fine-tune</h3><p>First 12 layers, 20 MB add-on, 600 runs. Its confidence got worse.</p></div>
-  <div class="box focus" id="t4" data-status="built" data-step="4" style="left:1570px;top:50px;width:300px">
-    <h3>Retrain the scoring layer</h3><p>On the fine-tuned model. Validation log-loss 1.60, before fine-tuning 1.68.</p></div>
+<div class="zone" data-label="TEST · NEW TASKS" style="left:40px;top:1110px;width:1020px;height:170px">
+  <div class="box" id="s5" data-status="built"  style="left:40px;top:35px;width:620px">
+    <h3>Final test, then ship</h3><p>Against the model before fine-tuning, a word-count classifier and Jev.</p></div>
+  <div class="box" id="c5" data-status="built" data-alone style="left:720px;top:35px;width:260px">
+    <h3>46%</h3><p>Same measure, on the test.</p></div>
 </div>
-
-<div class="zone" data-label="TEST · HELD-OUT TASKS" style="left:1200px;top:830px;width:760px;height:240px">
-  <div class="box" id="test" data-status="built" data-step="5" style="left:410px;top:50px;width:300px">
-    <h3>Test once, then ship</h3><p>Against the model before fine-tuning, a word-count classifier and Jev. Household-task score: 46%.</p></div>
-</div>
-
-<div class="link" data-from="d1" data-to="t1" data-label="trains"></div>
-<div class="link" data-from="d2" data-to="t2" data-label="adds"></div>
-<div class="link" data-from="t1" data-to="t2" data-label="same model"></div>
-<div class="link" data-from="t2" data-to="t3" data-label="fine-tune"></div>
-<div class="link" data-from="t3" data-to="t4" data-label="retrain"></div>
-<div class="link" data-from="t4" data-to="test" data-label="test once"></div>
-
-<ol class="legend" style="left:58px;top:830px;width:1100px">
-  <li data-step="1">A 0.8B model with a small scoring layer finds the first bad step in 12% of household-task runs.</li>
-  <li data-step="2">With 227 labelled runs from two new benchmarks, the same model finds 44%.</li>
-  <li data-step="3">The first LoRA fine-tune made confidence worse: the model changed, the scoring layer did not.</li>
-  <li data-step="4">Retraining the scoring layer on the fine-tuned model fixed it, and beat the model before fine-tuning.</li>
-  <li data-step="5">Each final model was tested once on held-out tasks. The fine-tuned one ships: 46%.</li>
-</ol>
-<div class="foot" style="left:58px;top:1150px">Sources: MODEL_CARD.md, results/final_ship.md, results/ft_refit.md, results/ft_ship.md.</div>
+<div class="link" data-from="s1" data-to="s2" data-label="then"></div>
+<div class="link" data-from="s2" data-to="s3" data-label="then"></div>
+<div class="link" data-from="s3" data-to="s4" data-label="fix"></div>
+<div class="link" data-from="s4" data-to="s5" data-label="test"></div>
 </body></html>

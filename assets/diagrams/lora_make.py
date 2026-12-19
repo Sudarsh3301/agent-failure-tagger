@@ -3,11 +3,13 @@ T = {"light": dict(bg="#ffffff", ink="#1f2328", mute="#59636e", fz="#eef1f4", fz
      "dark":  dict(bg="#0d1117", ink="#e6edf3", mute="#9da7b3", fz="#21262d", fzs="#6e7681", ac="#4493f8", acf="#132a4a", cut="#30363d", line="#9da7b3")}
 def svg(c):
     o=[]; a=o.append
-    a(f'<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1060" viewBox="0 0 2000 1060" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">')
+    a(f'<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1910" viewBox="0 0 1100 1910" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">')
     a(f'<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0L10,5L0,10z" fill="{c["line"]}"/></marker></defs>')
-    a(f'<rect width="2000" height="1060" fill="{c["bg"]}"/>')
-    a(f'<text x="60" y="88" font-size="44" font-weight="700" fill="{c["ink"]}">The fine-tune is a 20 MB side path: the original weights never move</text>')
-    a(f'<text x="60" y="134" font-size="24" fill="{c["mute"]}">How the LoRA add-on changes Kev-0.8B for the tagger. As of 19 Dec 2026.</text>')
+    a(f'<rect width="1100" height="1910" fill="{c["bg"]}"/>')
+    a(f'<text x="60" y="78" font-size="40" font-weight="700" fill="{c["ink"]}">The fine-tune is a 20 MB side path:</text>')
+    a(f'<text x="60" y="128" font-size="40" font-weight="700" fill="{c["ink"]}">the original weights never move</text>')
+    a(f'<text x="60" y="172" font-size="22" fill="{c["mute"]}">How the LoRA add-on changes Kev-0.8B. 19 Dec 2026.</text>')
+    a('<g transform="translate(0,40)">')
     # ---- left panel
     a(f'<text x="60" y="215" font-size="27" font-weight="700" fill="{c["ink"]}">Inside each fine-tuned layer</text>')
     L=lambda pts,**k: a(f'<polyline points="{pts}" fill="none" stroke="{c["line"]}" stroke-width="3" {"marker-end=\"url(#ar)\"" if k.get("arrow") else ""}/>')
@@ -37,7 +39,7 @@ def svg(c):
     a(f'<text x="865" y="745" font-size="19" text-anchor="middle" fill="{c["mute"]}">output</text>')
     for i,s in enumerate(["h = W·x + 2·B·A·x   (rank 16, alpha 32)","On every linear projection: attention and MLP."]):
         a(f'<text x="80" y="{930+i*38}" font-size="23" fill="{c["ink"] if i==0 else c["mute"]}" {"font-family=\"Menlo, Consolas, monospace\"" if i==0 else ""}>{s}</text>')
-    a(f'<line x1="990" y1="190" x2="990" y2="990" stroke="{c["cut"]}" stroke-width="2"/>')
+    a('</g><g transform="translate(-980,860)">')
     # ---- right panel
     a(f'<text x="1040" y="215" font-size="27" font-weight="700" fill="{c["ink"]}">Where it sits in Kev-0.8B</text>')
     X0,W0,H,G,BOT=1330,220,17,5,820
@@ -70,7 +72,8 @@ def svg(c):
     L(f"{bx+145},460 {bx+145},522",arrow=1)
     box(530,130,"Scoring layer",["Logistic regression on these","vectors plus word counts"],acc=True)
     L(f"{bx+145},660 {bx+145},722",arrow=1)
-    box(730,158,"Three answers",["Chance the run failed","First bad step","Shortlist of steps"])
-    a(f'<text x="60" y="1035" font-size="17" fill="{c["mute"]}">Sources: scripts/ft_backbone.py, artifacts/tagger_ft/config.json. Diagram not to scale.</text>')
+    box(730,158,"Three answers",["Chance the run failed","First bad step","Short list of steps"])
+    a('</g>')
+    a(f'<text x="60" y="1885" font-size="17" fill="{c["mute"]}">Sources: scripts/ft_backbone.py, artifacts/tagger_ft/config.json. Diagram not to scale.</text>')
     a('</svg>'); return "\n".join(o)
 for k,c in T.items(): open(f"lora-{k}.svg","w").write(svg(c))

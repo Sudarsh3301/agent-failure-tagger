@@ -31,7 +31,10 @@ Give it one bad step and one good step. It marks the bad one as riskier 89% of t
 
 ### Where it fits
 
-<img alt="Diagram: agent runs go to the 0.8B model, then the scoring layer, which gives three answers; a QA agent or reviewer opens only the risky runs and steps" src="assets/setup.png">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/setup-dark.png">
+  <img alt="Diagram: agent runs go to the 0.8B model, then the scoring layer, which gives three answers; a QA agent or reviewer opens only the flagged runs" src="assets/setup.png">
+</picture>
 
 Reviewing every agent run by hand, or with a large model, is slow and costly. This model checks a run in about 0.3 seconds on a 6 GB GPU. A reviewer, or a QA agent, then opens only the runs it flags and starts at the steps on its list.
 
@@ -43,7 +46,10 @@ To use it on a new kind of agent, label some of that agent's runs and retrain th
 
 ## What I changed, and how I knew it got better
 
-<img alt="Diagram: labelled runs train Kev-0.8B with a scoring layer (12%), new labelled runs raise it to 44%, a LoRA fine-tune fails at first, retraining the scoring layer fixes it, and one test run ships the model at 46%" src="assets/recipe.png">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/recipe-dark.png">
+  <img alt="Diagram: start at 12%, add 227 labelled runs for 44%, a LoRA fine-tune first makes confidence worse, retraining the scoring layer fixes it, and the final test gives 46%" src="assets/recipe.png">
+</picture>
 
 1. **Started from a small open model.** Kev-0.8B is an open model built on Qwen3.5-0.8B. It reads each step of a run. A small **scoring layer** on top (logistic regression) turns what it reads into the three answers.
 2. **Added labelled runs from new kinds of agents.** Trained only on tool-use and coding runs, it found the first bad step in 12% of failed household-task runs. With 227 labelled runs from two new benchmarks added, it found 44%. Only the scoring layer was retrained in this step; the model itself did not change.
@@ -100,7 +106,7 @@ Input formats (`--format auto` picks one): normalised `{"task", "steps": [{"acto
 | `MODEL_CARD.md` | What the tagger is, data and licences, test results, limits |
 | `artifacts/tagger/` | Frozen tagger (F): fitted heads, TF-IDF vectoriser, `config.json`, `conformal.json` (1.2 MB) |
 | `artifacts/tagger_ft/` | Fine-tuned tagger (F-ft): heads, TF-IDF vectoriser, `config.json`, `conformal.json` (in-domain only) and the LoRA adapter `lora.pt` (21.7 MB total) |
-| `assets/` | README charts, light and dark, drawn by `scripts/make_figures.py`; `setup.png`, `recipe.png` and `lora-*.png` diagrams, with their sources in `assets/diagrams/` |
+| `assets/` | README charts, light and dark, drawn by `scripts/make_figures.py`; `setup*.png`, `recipe*.png` and `lora-*.png` diagrams, with their sources in `assets/diagrams/` |
 | `scripts/render.py`, `build_rows.py`, `split_ood.py`, `dl_ctb.py` | Trace renderer, question-row builder, out-of-domain dev/test split, CodeTraceBench download |
 | `scripts/eval.py`, `baselines.py`, `jev_judge.py` | Metrics with group-bootstrap CIs, TF-IDF and constant baselines, Jev baseline |
 | `scripts/cache_feats.py`, `probe.py`, `probe_final.py`, `probe_p2.py` | Frozen step features, probe heads, near-domain folds |
