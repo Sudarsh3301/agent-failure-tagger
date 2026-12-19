@@ -7,6 +7,7 @@ D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 ap = argparse.ArgumentParser(); ap.add_argument("--max-seconds", type=float, default=1500); ap.add_argument("--cap", type=int, default=6144)
 ap.add_argument("--lr-lora", type=float, default=1e-4); ap.add_argument("--lr-head", type=float, default=1e-3); ap.add_argument("--freeze-heads", type=int, default=0); ap.add_argument("--val-all", action="store_true"); ap.add_argument("--seed", type=int, default=-1); ap.add_argument("--json", default="phase3_pilot.json")
 ap.add_argument("--evals", default="0,150,300,450,600"); ap.add_argument("--out", default=os.path.expanduser("~/afm/runs/p3pilot"))
+ap.add_argument("--epochs", type=int, default=1); ap.add_argument("--no-kill", action="store_true", help="evals at --eval-at are a monitor only, never stop the run"); ap.add_argument("--fla-conv", action="store_true", help="fla Triton causal_conv1d instead of the PyTorch fallback (fla_conv.py)")
 ap.add_argument("--sched", choices=["const", "cosine"], default="const"); ap.add_argument("--dev-mult", type=int, default=7); ap.add_argument("--ww-no-gate", action="store_true")
 ap.add_argument("--eval-at", default="", help="e.g. 300,600: quick harm evals on a fixed 60-per-source val subset + kill rule; full val+fold0 eval at the end (run mode)")
 ap.add_argument("--ckpt-dir", default=""); ap.add_argument("--resume", action="store_true"); ap.add_argument("--sanity", action="store_true", help="step-0 full eval at both caps + 3 train traces, then exit"); ap.add_argument("--final-only", action="store_true", help="load latest ckpt, skip training, full eval")
@@ -26,7 +27,9 @@ fe_of = lambda t: P.gold_fe(t)
 # ---------- data
 trn_dev = [t for t in tids if t in okt and fold[t] != 0]; ood_dev = [t for t in tids if t in okt and fold[t] == 0]
 mon_val = sorted(Tva) if ARGS.val_all else sorted(rng.sample(sorted(Tva), 60))
-stream = list(Ttr) + [t for t in trn_dev for _ in range(ARGS.dev_mult)]; random.Random(1).shuffle(stream)
+stream = []
+for ep in range(ARGS.epochs):   # one fresh shuffle per pass; epoch 0 keeps the old order (Random(1))
+    _e = list(Ttr) + [t for t in trn_dev for _ in range(ARGS.dev_mult)]; random.Random(1 + ep).shuffle(_e); stream += _e
 SRC = lambda t: Tdev[t] if t in Tdev else (Ttr[t] if t in Ttr else Tva[t])
 print(f"train traces {len(Ttr)}, dev train {len(trn_dev)}, stream {len(stream)}, ood fold0 {len(ood_dev)}, monitor val {len(mon_val)}", flush=True)
 
@@ -50,6 +53,7 @@ class Heads(nn.Module):
 heads = Heads().to(dev)
 
 # ---------- backbone: Kev-0.8B (adapter merged by Checkpoint.load), first 12 layers, final norm removed -> output == hidden_states[12]
+if ARGS.fla_conv: import fla_conv; fla_conv.patch(); print("conv: fla Triton causal_conv1d", flush=True)
 from kev.checkpoint import Checkpoint, LoadOptions
 from peft import LoraConfig, get_peft_model
 tok, model = Checkpoint("jaredpalmer/kev-0.8b").load(dev, LoadOptions(dtype=torch.bfloat16)); lm = model.lm

@@ -1,7 +1,7 @@
 {
  "backbone": "jaredpalmer/kev-0.8b + LoRA adapter lora.pt",
  "backbone_base": "Qwen/Qwen3.5-0.8B-Base",
- "backbone_note": "Kev-0.8B cut to its first 12 layers, LoRA r16/alpha32 on all linear projections of those layers (unmerged, loaded with peft); adapter = ft_s0 'last' checkpoint (step 600, seed 0); run on raw rendered text, no Kev heads",
+ "backbone_note": "Kev-0.8B cut to its first 12 layers, LoRA r16/alpha32 on all linear projections of those layers (unmerged, loaded with peft); adapter = ft_full_s0 'last' checkpoint (2 passes, 3,380 traces, seed 0); run on raw rendered text, no Kev heads",
  "layer": 12,
  "pooling": "mean of step token hidden states (output of layer 12 of 24, fine-tuned)",
  "max_tokens": 8192,
@@ -24,5 +24,8 @@
  },
  "sklearn": "1.9.1",
  "adapter": "lora.pt",
- "adapter_source": "seed-0 fine-tune, 600 traces, harm-rule stop"
+ "adapter_source": "seed-0 fine-tune, 2 full passes (scripts/run_ft_full.sh)",
+ "conv": "fla_triton",
+ "head_C": 0.3,
+ "gate_C": 0.003
 }

@@ -27,7 +27,9 @@ def load_model(name):
     """-> (art, feat): feat(state) -> (ks, H [n_steps, d] float32 layer-12 step vectors)."""
     if name == "ft":
         import ft_backbone as FB
-        art = TG.load(FT_DIR); tok, plm = FB.load(f"{FT_DIR}/lora.pt")
+        art = TG.load(FT_DIR)
+        if art["config"].get("conv") == "fla_triton": import fla_conv; fla_conv.patch()   # match the conv path the adapter was trained with
+        tok, plm = FB.load(f"{FT_DIR}/lora.pt")
         def feat(state): ks, X = FB.featurize(plm, tok, state, art["config"]["max_tokens"]); return ks, X.astype(np.float32)
         return art, feat
     from kev.checkpoint import Checkpoint, LoadOptions

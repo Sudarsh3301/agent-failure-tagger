@@ -16,8 +16,8 @@ ld = lambda n: pickle.load(open(f"{ROOT}/local/feats/{n}.pkl", "rb"))
 rows_of = lambda s: [json.loads(l) for l in open(f"{ROOT}/local/rows/{s}.jsonl")]
 
 
-def fit(Ttr, layers, states):
-    li = layers.index(LAYER); tids = list(Ttr); PS = {t: parse_steps(states[t]) for t in states}
+def fit(Ttr, layers, states, C=1, CG=.01, wh=None):   # C: step heads (A, B), CG: gate, wh: hidden-feature weight next to TF-IDF (default WH)
+    wh = WH if wh is None else wh; li = layers.index(LAYER); tids = list(Ttr); PS = {t: parse_steps(states[t]) for t in states}
     txt = lambda t, k: (PS[t][k][0] + " || " + PS[t][k][1]) if k in PS[t] else ""
     vs = TfidfVectorizer(ngram_range=(1, 2), min_df=3, max_features=50000, sublinear_tf=True).fit([txt(t, k) for t in tids for k in Ttr[t]["ks"]])
     Hm = lambda T, t: T[t]["X"][li].astype(np.float32)
@@ -33,21 +33,21 @@ def fit(Ttr, layers, states):
             else: continue
             h.append(H[i]); s.append(S[i]); y.append(yy)
     h, s, y = np.stack(h), sp.vstack(s).tocsr(), np.array(y); scB = StandardScaler().fit(h)
-    mB = LogisticRegression(C=1, max_iter=300).fit(sp.hstack([s, sp.csr_matrix(scB.transform(h) * WH)]).tocsr(), y)
+    mB = LogisticRegression(C=C, max_iter=300).fit(sp.hstack([s, sp.csr_matrix(scB.transform(h) * wh)]).tocsr(), y)
     # gate
     gt = [t for t in tids if Ttr[t]["fe"] is not None]; yg = np.array([P.gold_fe(Ttr[t]) is not None for t in gt])
-    Mg = np.stack([Hm(Ttr, t).mean(0) for t in gt]); scG = StandardScaler().fit(Mg); mG = LogisticRegression(C=.01, max_iter=300).fit(scG.transform(Mg), yg)
+    Mg = np.stack([Hm(Ttr, t).mean(0) for t in gt]); scG = StandardScaler().fit(Mg); mG = LogisticRegression(C=CG, max_iter=300).fit(scG.transform(Mg), yg)
     # step_is_error head
     A, _ = P.step_table(Ttr, li); XA, yA, tA, kA = P.arr(A); scA = StandardScaler().fit(XA)
-    cat = lambda T, t, i: sp.hstack([vs.transform([txt(t, T[t]["ks"][i])]), sp.csr_matrix(scA.transform(Hm(T, t)[i:i + 1]) * WH)]).tocsr()
-    mA = LogisticRegression(C=1, max_iter=500).fit(sp.vstack([cat(Ttr, t, Ttr[t]["ks"].index(k)) for t, k in zip(tA, kA)]), yA)
+    cat = lambda T, t, i: sp.hstack([vs.transform([txt(t, T[t]["ks"][i])]), sp.csr_matrix(scA.transform(Hm(T, t)[i:i + 1]) * wh)]).tocsr()
+    mA = LogisticRegression(C=C, max_iter=500).fit(sp.vstack([cat(Ttr, t, Ttr[t]["ks"].index(k)) for t, k in zip(tA, kA)]), yA)
 
     def predict(T, rows, gate_off=False):  # gate_off: post-hoc diagnostic only (assume the trace has an error)
         S = {t: vs.transform([txt(t, k) for k in T[t]["ks"]]) for t in T}
         gate = {t: float(sig(mG.decision_function(scG.transform(Hm(T, t).mean(0)[None]))[0])) for t in T}
         dist = {}
         for t in T:
-            sc = mB.decision_function(sp.hstack([S[t], sp.csr_matrix(scB.transform(Hm(T, t)) * WH)]).tocsr()); d = P.first_dist(sc, None); dist[t] = d / d.sum()
+            sc = mB.decision_function(sp.hstack([S[t], sp.csr_matrix(scB.transform(Hm(T, t)) * wh)]).tocsr()); d = P.first_dist(sc, None); dist[t] = d / d.sum()
         out = []
         for r in rows:
             m = r["_meta"]; q = next(iter(r["questions"].values())); t = m["trace_id"]

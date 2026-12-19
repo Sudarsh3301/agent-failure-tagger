@@ -4,7 +4,7 @@ h1{font-size:34px}.sub{font-size:19px}.key{font-size:16px}
 .box h3{font-size:24px}.box p{font-size:19px}.lbl{font-size:17px}.tag{font-size:15px}
 </style></head><body data-size="1100x1310">
 <div style="position:absolute;left:40px;top:30px">
-  <h1>From 12% to 46% on one 6 GB GPU</h1>
+  <h1>From 12% to 49% on one 6 GB GPU</h1>
   <div class="sub">How the model was built, step by step. 19 Dec 2026.</div>
 </div>
 <div class="zone green" data-label="TRAINING" style="left:40px;top:170px;width:1020px;height:870px">
@@ -17,19 +17,19 @@ h1{font-size:34px}.sub{font-size:19px}.key{font-size:16px}
   <div class="box" id="c2" data-status="built" data-alone style="left:720px;top:250px;width:260px">
     <h3>44%</h3><p>Same measure.</p></div>
   <div class="box" id="s3" data-status="risk" data-tag="Failed first" style="left:40px;top:460px;width:620px">
-    <h3>LoRA fine-tune</h3><p>20 MB add-on on layers 1–12, 600 runs. The old scoring layer stops fitting.</p></div>
+    <h3>Short LoRA run</h3><p>20 MB add-on on layers 1–12, stopped after 600 runs. The old scoring layer stops fitting.</p></div>
   <div class="box" id="c3" data-status="built" data-alone style="left:720px;top:460px;width:260px">
     <h3>2.01</h3><p>Confidence error rose (lower is better).</p></div>
   <div class="box focus" id="s4" data-status="built"  style="left:40px;top:705px;width:620px">
-    <h3>Retrain the scoring layer</h3><p>On the fine-tuned model.</p></div>
+    <h3>Full run, then retrain the scoring layer</h3><p>Two passes over about 1,700 runs, 50 min. Scoring layer retrained on the new model.</p></div>
   <div class="box" id="c4" data-status="built" data-alone style="left:720px;top:705px;width:260px">
-    <h3>1.60</h3><p>Confidence error, now below 1.68.</p></div>
+    <h3>1.52</h3><p>Confidence error, now below 1.68.</p></div>
 </div>
 <div class="zone" data-label="TEST · NEW TASKS" style="left:40px;top:1110px;width:1020px;height:170px">
   <div class="box" id="s5" data-status="built"  style="left:40px;top:35px;width:620px">
     <h3>Final test, then ship</h3><p>Against the model before fine-tuning, a word-count classifier and Jev.</p></div>
   <div class="box" id="c5" data-status="built" data-alone style="left:720px;top:35px;width:260px">
-    <h3>46%</h3><p>Same measure, on the test.</p></div>
+    <h3>49%</h3><p>Same measure, on the test.</p></div>
 </div>
 <div class="link" data-from="s1" data-to="s2" data-label="then"></div>
 <div class="link" data-from="s2" data-to="s3" data-label="then"></div>

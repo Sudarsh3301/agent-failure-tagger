@@ -19,7 +19,7 @@ svg path{stroke:#9da7b3} marker path{fill:#9da7b3;stroke:none}
 SETUP = """<body data-size="1100x730">
 <div style="position:absolute;left:40px;top:30px">
   <h1>Score every run, then review only the flagged ones</h1>
-  <div class="sub">How a QA agent would use Agent Failure Monitor. 19 Dec 2026.</div>
+  <div class="sub">How a QA agent would use Agent Failure Tagger. 19 Dec 2026.</div>
 </div>
 <div class="zone grey" data-label="YOUR AGENT SYSTEM" style="left:40px;top:190px;width:1020px;height:190px">
   <div class="box" id="run" data-status="built" style="left:40px;top:40px;width:400px">
@@ -27,7 +27,7 @@ SETUP = """<body data-size="1100x730">
   <div class="box" id="qa" data-status="planned" style="left:580px;top:40px;width:400px">
     <h3>QA agent or reviewer</h3><p>Opens only flagged runs, at the listed steps.</p></div>
 </div>
-<div class="zone green" data-label="THE MONITOR" style="left:40px;top:495px;width:1020px;height:190px">
+<div class="zone green" data-label="THE TAGGER" style="left:40px;top:495px;width:1020px;height:190px">
   <div class="box" id="kev" data-status="built" style="left:40px;top:40px;width:400px">
     <h3>Kev-0.8B + 20 MB fine-tune</h3><p>Reads each step: 0.3 s per run, 6 GB GPU.</p></div>
   <div class="box focus" id="score" data-status="built" style="left:580px;top:40px;width:400px">
@@ -45,16 +45,16 @@ def row(i, top, title, text, chip, chiptext, extra=""):
 """
 RECIPE = """<body data-size="1100x1310">
 <div style="position:absolute;left:40px;top:30px">
-  <h1>From 12% to 46% on one 6 GB GPU</h1>
+  <h1>From 12% to 49% on one 6 GB GPU</h1>
   <div class="sub">How the model was built, step by step. 19 Dec 2026.</div>
 </div>
 <div class="zone green" data-label="TRAINING" style="left:40px;top:170px;width:1020px;height:870px">
 """ + row(1,40,"Start: open model + scoring layer","Kev-0.8B, scoring layer trained on tool-use and coding runs.","12%","Exact first bad step, household-task runs.") \
     + row(2,250,"Add 227 labelled runs","From two new benchmarks. Only the scoring layer is retrained.","44%","Same measure.") \
-    + row(3,460,"LoRA fine-tune","20 MB add-on on layers 1–12, 600 runs. The old scoring layer stops fitting.","2.01","Confidence error rose (lower is better).","risk") \
-    + row(4,705,"Retrain the scoring layer","On the fine-tuned model.","1.60","Confidence error, now below 1.68.","focus") + """</div>
+    + row(3,460,"Short LoRA run","20 MB add-on on layers 1–12, stopped after 600 runs. The old scoring layer stops fitting.","2.01","Confidence error rose (lower is better).","risk") \
+    + row(4,705,"Full run, then retrain the scoring layer","Two passes over about 1,700 runs, 50 min. Scoring layer retrained on the new model.","1.52","Confidence error, now below 1.68.","focus") + """</div>
 <div class="zone" data-label="TEST · NEW TASKS" style="left:40px;top:1110px;width:1020px;height:170px">
-""" + row(5,35,"Final test, then ship","Against the model before fine-tuning, a word-count classifier and Jev.","46%","Same measure, on the test.") + """</div>
+""" + row(5,35,"Final test, then ship","Against the model before fine-tuning, a word-count classifier and Jev.","49%","Same measure, on the test.") + """</div>
 <div class="link" data-from="s1" data-to="s2" data-label="then"></div>
 <div class="link" data-from="s2" data-to="s3" data-label="then"></div>
 <div class="link" data-from="s3" data-to="s4" data-label="fix"></div>

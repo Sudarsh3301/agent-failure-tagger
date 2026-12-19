@@ -56,7 +56,7 @@ src = inspect.getsource(PF.fit)
 a, b = src.index("    # step_is_error head"), src.index("    def predict")
 fit_noA = src[:a] + "    mA = None; cat = None; XA = None\n" + src[b:]
 # dev-only traces are all errors -> the gate has one class; use a constant gate (P(error)~1), so V2 gated == which-step
-fit_noA = re.sub(r"mG = LogisticRegression\(C=\.01, max_iter=300\)\.fit\(scG\.transform\(Mg\), yg\)",
+fit_noA = re.sub(r"mG = LogisticRegression\(C=(?:\.01|CG), max_iter=300\)\.fit\(scG\.transform\(Mg\), yg\)",
                  "mG = type('G', (), {'decision_function': lambda s, x: np.array([9.0])})()", fit_noA)
 assert "'G'" in fit_noA
 ns = dict(vars(PF)); exec(fit_noA, ns); fit_dev_only = ns["fit"]

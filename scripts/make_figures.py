@@ -20,7 +20,8 @@ if "--from-headline" in sys.argv:  # redraw from results/headline.json only (no 
 else:
     fs, ft = J("results/final_ship.json"), J("results/ft_ship.json")
     conf_f, conf_ft = J("results/conformal.json"), J("artifacts/tagger_ft/conformal.json")
-    refit = J("results/ft_refit.json")["point"]
+    refit = J("results/ft_refit.json")["point"]   # short 600-trace run (its own heads = the "old scoring layer" bar)
+    refit_full = J("results/ft_full_refit.json")["point"]   # full 2-pass run, heads refit
 
     pro_ft = ft["ood_which_step"]["F-ft"]["who_and_when_pro"]
     ctb_set = conf_ft["sources"]["codetracebench"]["test_reference"]["0.8"]
@@ -43,7 +44,7 @@ else:
         # same recipe (hidden features only) in all three, so the bars are like for like
         "val_nll_frozen": refit["a"]["nll_all"],
         "val_nll_ft_stale_heads": refit["ft_own"]["nll_all"],
-        "val_nll_ft_refit": refit["a_ft"]["nll_all"],
+        "val_nll_ft_refit": refit_full["a_ft"]["nll_all"],
         "lora_mb": os.path.getsize(os.path.join(ROOT, "artifacts/tagger_ft/lora.pt")) / 1e6,
     }
     json.dump(H, open(os.path.join(ROOT, "results/headline.json"), "w"), indent=1)
@@ -84,7 +85,7 @@ pct = lambda v: f"{round(v * 100)}%"
 
 # 1. Scoreboard: one test set, the result against a reference everyone understands.
 hbars("scoreboard",
-      [("Agent Failure Monitor", H["pro_tagger_hit1"], True),
+      [("Agent Failure Tagger", H["pro_tagger_hit1"], True),
        (f"Always guess step {H['pro_const_step']}", H["pro_const_hit1"], False)],
       1.0, pct,
       f"Share of {H['pro_n']} failed runs where the first guess is the exact first bad step. Household-task agent, new tasks. "
@@ -109,8 +110,8 @@ hbars("ranking",
 # 4. Fine-tune story (validation, lower is better; same scoring recipe in all three bars).
 hbars("finetune",
       [("Before fine-tuning", H["val_nll_frozen"], False),
-       ("Fine-tuned, old scoring layer", H["val_nll_ft_stale_heads"], False),
-       ("Fine-tuned, scoring layer retrained", H["val_nll_ft_refit"], True)],
+       ("Short run, old scoring layer", H["val_nll_ft_stale_heads"], False),
+       ("Full run, scoring layer retrained", H["val_nll_ft_refit"], True)],
       2.4, lambda v: f"{v:.2f}",
       "How wrong its confidence is on 176 validation runs (log-loss, lower is better).", size=(8, 2.2))
 

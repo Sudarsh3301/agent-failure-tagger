@@ -11,7 +11,7 @@ exec(compile(open(f"{D}/probe_p2.py", encoding="utf8").read().split("res = {}")[
 import joblib, sklearn, torch
 from sklearn.metrics import roc_auc_score
 import tagger as TG
-FT = os.path.join(ROOT, "artifacts", "tagger_ft"); CK = os.path.expanduser("~/afm/runs/ft_s0"); FC = f"{CK}/feats_last_cap8192.pkl"; FCT = f"{CK}/feats_test_cap8192.pkl"
+FT = os.path.join(ROOT, "artifacts", "tagger_ft"); CK = os.path.expanduser("~/afm/runs/ft_full_s0"); FC = f"{CK}/feats_last_cap8192.pkl"; FCT = f"{CK}/feats_test_cap8192.pkl"
 SRC_IN, SRC_OOD = ["agentprocessbench", "codetracebench"], ["who_and_when", "who_and_when_pro"]
 fe_ok = lambda rows: [r for r in rows if r["_meta"]["qtype"] == "first_error_step" and not r["_meta"]["cut_gold"]]
 ftT = lambda T, F, ids: {t: {**T[t], "ks": F[t][0], "X": F[t][1].astype(np.float16)[None]} for t in ids}
@@ -37,6 +37,7 @@ def cov_size(cal, tst, alpha):
 
 Z = pickle.load(open(FC, "rb")); F = Z["feats"]; Tva = PF.ld("val")["traces"]
 art_F = TG.load()
+HP = json.load(open(f"{ROOT}/results/head_sweep.json"))["best"]; HP = {k: HP[k] for k in ("C", "CG", "wh")}   # head settings chosen on val (scripts/head_sweep.py)
 # ======================================================================= fit
 if MODE == "fit":
     dev_ids = sorted(t for t in tids if t in okt); assert len(Ttr) == 1322 and len(dev_ids) == 227 and all(t in F for t in dev_ids + list(Ttr) + list(Tva))
@@ -45,13 +46,13 @@ if MODE == "fit":
     for t in dev_ids:
         T[t] = Tdev_f[t]
         for i in range(REPS - 1): T[f"{t}#r{i}"] = Tdev_f[t]; states[f"{t}#r{i}"] = states[t]
-    t0 = time.time(); predict = PF.fit(T, LF, states); print("fit s", round(time.time() - t0), flush=True)
+    t0 = time.time(); predict = PF.fit(T, LF, states, **HP); print("fit s", round(time.time() - t0), flush=True)
     os.makedirs(FT, exist_ok=True); joblib.dump(predict.parts, f"{FT}/tagger.joblib", compress=3)
     shutil.copyfile(f"{CK}/last/lora.pt", f"{FT}/lora.pt")
     nsrc = {s: sum(Tdev[t]["source"] == s for t in dev_ids) for s in SRC_OOD}
     cfg = json.load(open(f"{TG.ART}/config.json")); cfg.update(
-        backbone="jaredpalmer/kev-0.8b + LoRA adapter lora.pt", backbone_note="Kev-0.8B cut to its first 12 layers, LoRA r16/alpha32 on all linear projections of those layers (unmerged, loaded with peft); adapter = ft_s0 'last' checkpoint (step 600, seed 0); run on raw rendered text, no Kev heads",
-        adapter="lora.pt", adapter_source="seed-0 fine-tune, 600 traces, harm-rule stop", pooling="mean of step token hidden states (output of layer 12 of 24, fine-tuned)",
+        backbone="jaredpalmer/kev-0.8b + LoRA adapter lora.pt", backbone_note="Kev-0.8B cut to its first 12 layers, LoRA r16/alpha32 on all linear projections of those layers (unmerged, loaded with peft); adapter = ft_full_s0 'last' checkpoint (2 passes, 3,380 traces, seed 0); run on raw rendered text, no Kev heads",
+        adapter="lora.pt", adapter_source="seed-0 fine-tune, 2 full passes (scripts/run_ft_full.sh)", conv="fla_triton", hidden_weight=HP["wh"], head_C=HP["C"], gate_C=HP["CG"], pooling="mean of step token hidden states (output of layer 12 of 24, fine-tuned)",
         training=dict(in_domain_train_traces=len(Ttr), ood_dev_traces=nsrc, ood_dev_weight=REPS, source="final_fit.py recipe on fine-tuned features (scripts/ft_ship.py fit)"), sklearn=sklearn.__version__)
     json.dump(cfg, open(f"{FT}/config.json", "w"), indent=1)
     art = TG.load(FT); rv_ = rv
@@ -79,7 +80,7 @@ if MODE == "fit":
     pickle.dump({"traces": {t: F[t] for t in Tva}}, open(f"{ROOT}/local/feats/val_ft.pkl", "wb"))
     json.dump(res, open(f"{ROOT}/results/ft_ship_val.json", "w"), indent=1)
     f = lambda v: f"{v[0]:.3f} [{v[1]:.3f}, {v[2]:.3f}]"
-    L = ["# F-ft vs F on val (19 Dec, scripts/ft_ship.py fit)", "", "F-ft = F recipe (hidden + TF-IDF, LR heads, gate, dev x7, all dev traces) on the fine-tuned layer-12 features. Val is read, not selected on. 95% group-bootstrap CIs (eval.py, 1000 resamples).", "",
+    L = ["# F-ft vs F on val (19 Dec, scripts/ft_ship.py fit)", "", "F-ft = F recipe (hidden + TF-IDF, LR heads, gate, dev x7, all dev traces) on the fine-tuned layer-12 features. Head settings and the checkpoint were chosen on val (head_sweep.py, ft_full_refit*.md), so these val numbers are optimistic. 95% group-bootstrap CIs (eval.py, 1000 resamples).", "",
          "| source | metric | F | F-ft |", "|---|---|---|---|"]
     for s in SRC_IN:
         for lab, qt, k in (("Hit@1 overall", "first_error_step", "hit1"), ("Hit@1 error traces", "first_error_step", "acc_err"), ("first-error NLL", "first_error_step", "nll"), ("none-rate", "first_error_step", "none_pred"), ("step AUROC", "step_is_error", "auroc")):
@@ -95,7 +96,7 @@ ood = [r for r in ood_all if split[r["_meta"]["trace_id"]] == "test"]
 need = sorted({r["_meta"]["trace_id"] for r in ind + ood})
 if os.path.exists(FCT): Ft = pickle.load(open(FCT, "rb"))
 else:
-    import ft_backbone as FB
+    import ft_backbone as FB, fla_conv; fla_conv.patch()   # same conv path the adapter was trained and its features extracted with
     tok, plm = FB.load(f"{FT}/lora.pt"); Ft = {}; t0 = time.time()
     for n, t in enumerate(need):
         Ft[t] = FB.featurize(plm, tok, states[t])
@@ -158,7 +159,7 @@ worse = [(s, k, v) for s, k, v in checks if v[2] < 0]; J["decision"] = {"ship_ft
 json.dump(J, open(f"{ROOT}/results/ft_ship.json", "w"), indent=1, default=float)
 f = lambda v: f"{v[0]:.2f} ({v[1]:.2f}-{v[2]:.2f})"; d_ = lambda v: f"{v[0]:+.3f} [{v[1]:+.3f}, {v[2]:+.3f}]"
 NM = {"agentprocessbench": "AgentProcessBench", "codetracebench": "CodeTraceBench", "who_and_when": "Who&When test half", "who_and_when_pro": "Who&When Pro test half"}
-L = ["# F-ft one-shot test (19 Dec, scripts/ft_ship.py test)", "", "F-ft = F recipe on the fine-tuned layer-12 features (LoRA, step 600, seed 0). Same test rows and metrics as final_ship.md; F recomputed and checked equal to its stored numbers. Differences are F-ft minus F, 95% paired group-bootstrap CI (2000 resamples, same resamples for both models; groups = task group in-domain, trace OOD). Point (95% CI) elsewhere.", "",
+L = ["# F-ft one-shot test (19 Dec, scripts/ft_ship.py test)", "", f"F-ft = F recipe on the fine-tuned layer-12 features (LoRA ft_full_s0 last, seed 0; heads C={HP['C']}, gate C={HP['CG']}, hidden weight {HP['wh']}). Same test rows and metrics as final_ship.md; F recomputed and checked equal to its stored numbers. Differences are F-ft minus F, 95% paired group-bootstrap CI (2000 resamples, same resamples for both models; groups = task group in-domain, trace OOD). Point (95% CI) elsewhere.", "",
      "## Points", "", "| test set | metric | F | F-ft |", "|---|---|---|---|"]
 for s in SRC_IN:
     for lab, qt, k in (("first-error Hit@1, overall", "first_error_step", "hit1"), ("first-error Hit@1, error traces", "first_error_step", "acc_err"), ("step AUROC", "step_is_error", "auroc"), ("first-error NLL", "first_error_step", "nll")):

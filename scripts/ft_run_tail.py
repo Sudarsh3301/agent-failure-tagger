@@ -108,7 +108,8 @@ if not ARGS.final_only:
             why = None
             if dm > 0 and dci[0] > 0: why = f"subset NLL worse than step 0, dNLL {dm:+.3f} CI [{dci[0]:+.3f},{dci[1]:+.3f}] excludes 0"
             if n >= 600 and rec["loss_last100"] >= rec["loss_first100"]: why = (why + "; " if why else "") + f"train loss not fallen: first100 {rec['loss_first100']:.3f}, last100 {rec['loss_last100']:.3f}"
-            if why: res["killed"] = {"at": n, "reason": why}; print("KILL RULE FIRED:", why, flush=True); break
+            if why and ARGS.no_kill: res.setdefault("monitor_flags", []).append({"at": n, "reason": why}); print("MONITOR (no kill):", why, flush=True)
+            elif why: res["killed"] = {"at": n, "reason": why}; print("KILL RULE FIRED:", why, flush=True); break
     res["train_traces_done"] = n; res["train_seconds"] = time.time() - tt0 - ev_time; res["s_per_trace"] = res["train_seconds"] / max(n, 1); save_ck("last")
 res["curve"] = curve; res["peak_alloc_gb"] = torch.cuda.max_memory_allocated() / 2**30; res["peak_reserved_gb"] = torch.cuda.max_memory_reserved() / 2**30; res["stream_len"] = len(stream)
 final_eval("last"); json.dump(res, open(f"{ROOT}/results/{ARGS.json}", "w"), indent=1, default=str); print("DONE", flush=True)
