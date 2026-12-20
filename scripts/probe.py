@@ -1,5 +1,5 @@
 """Probes on cached frozen Kev-0.8B step vectors (seconds). python probe.py  -> results/probes_val.md
-Selection (layer, C, spectral band) by group-wise CV on the train cache only; val is scored once; test is never read.
+Selection (layer, C, spectral band) by group-wise CV on the train cache only; val is scored only after selection; test is never read.
 Metrics are point estimates with 95% group-bootstrap CIs (groups = _meta.group, 300 resamples)."""
 import os, re, json, pickle, collections, warnings
 import numpy as np

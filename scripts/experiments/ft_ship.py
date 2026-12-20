@@ -1,7 +1,7 @@
 """Package the fine-tuned tagger F-ft (WSL venv, GPU for `test`).
   python ft_ship.py fit   : fit F-ft (final_fit.py recipe on the fine-tuned layer-12 features: train + all dev-half traces x7), save artifacts/tagger_ft/
                             (heads, config, LoRA adapter copy), per-source LAC thresholds from in-domain val, val numbers F-ft vs F -> results/ft_ship_val.{md,json}
-  python ft_ship.py test  : the one test look. Fine-tuned features for in-domain test + OOD test halves, final_eval.py metrics, paired group-bootstrap F-ft - F,
+  python ft_ship.py test  : the test run. Fine-tuned features for in-domain test + OOD test halves, final_eval.py metrics, paired group-bootstrap F-ft - F,
                             in-domain conformal coverage -> results/ft_ship.{md,json}
 Decision rule (fixed before the test run): F-ft becomes the default unless it is worse than F by a 95% CI that excludes zero on Hit@1 (in-domain overall first-error, OOD which-step)
 or on step AUROC, on any of the four test sets."""
@@ -88,7 +88,7 @@ if MODE == "fit":
     L += ["", f"Equivalence check, saved artefact vs PF.predict on val: max |diff| {d:.1e}.", f"Artefact sizes (bytes): {json.dumps({x: os.path.getsize(f'{FT}/{x}') for x in sorted(os.listdir(FT))})}"]
     open(f"{ROOT}/results/ft_ship_val.md", "w", encoding="utf8").write("\n".join(L) + "\n"); print("\n".join(L)); sys.exit()
 
-# ======================================================================= test (the one look)
+# ======================================================================= test 
 assert MODE == "test" and os.path.exists(f"{FT}/tagger.joblib") and not os.path.exists(f"{ROOT}/results/ft_ship.json"), "test already run (or fit not run)"
 art_ft = TG.load(FT)
 ood_all = [r for r in rt if r["_meta"]["ood"]]; ind = [r for r in rt if not r["_meta"]["ood"]]
@@ -159,7 +159,7 @@ worse = [(s, k, v) for s, k, v in checks if v[2] < 0]; J["decision"] = {"ship_ft
 json.dump(J, open(f"{ROOT}/results/ft_ship.json", "w"), indent=1, default=float)
 f = lambda v: f"{v[0]:.2f} ({v[1]:.2f}-{v[2]:.2f})"; d_ = lambda v: f"{v[0]:+.3f} [{v[1]:+.3f}, {v[2]:+.3f}]"
 NM = {"agentprocessbench": "AgentProcessBench", "codetracebench": "CodeTraceBench", "who_and_when": "Who&When test half", "who_and_when_pro": "Who&When Pro test half"}
-L = ["# F-ft one-shot test (19 Dec, scripts/ft_ship.py test)", "", f"F-ft = F recipe on the fine-tuned layer-12 features (LoRA ft_full_s0 last, seed 0; heads C={HP['C']}, gate C={HP['CG']}, hidden weight {HP['wh']}). Same test rows and metrics as final_ship.md; F recomputed and checked equal to its stored numbers. Differences are F-ft minus F, 95% paired group-bootstrap CI (2000 resamples, same resamples for both models; groups = task group in-domain, trace OOD). Point (95% CI) elsewhere.", "",
+L = ["# F-ft test results (19 Dec, scripts/ft_ship.py test)", "", f"F-ft = F recipe on the fine-tuned layer-12 features (LoRA ft_full_s0 last, seed 0; heads C={HP['C']}, gate C={HP['CG']}, hidden weight {HP['wh']}). Same test rows and metrics as final_ship.md; F recomputed and checked equal to its stored numbers. Differences are F-ft minus F, 95% paired group-bootstrap CI (2000 resamples, same resamples for both models; groups = task group in-domain, trace OOD). Point (95% CI) elsewhere.", "",
      "## Points", "", "| test set | metric | F | F-ft |", "|---|---|---|---|"]
 for s in SRC_IN:
     for lab, qt, k in (("first-error Hit@1, overall", "first_error_step", "hit1"), ("first-error Hit@1, error traces", "first_error_step", "acc_err"), ("step AUROC", "step_is_error", "auroc"), ("first-error NLL", "first_error_step", "nll")):

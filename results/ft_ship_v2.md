@@ -1,4 +1,4 @@
-# F-ft one-shot test (19 Dec, scripts/ft_ship.py test)
+# F-ft test results (19 Dec, scripts/ft_ship.py test)
 
 F-ft = F recipe on the fine-tuned layer-12 features (LoRA ft_full_s0 last, seed 0; heads C=0.3, gate C=0.003, hidden weight 0.05). Same test rows and metrics as final_ship.md; F recomputed and checked equal to its stored numbers. Differences are F-ft minus F, 95% paired group-bootstrap CI (2000 resamples, same resamples for both models; groups = task group in-domain, trace OOD). Point (95% CI) elsewhere.
 

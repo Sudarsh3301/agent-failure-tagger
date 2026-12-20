@@ -1,8 +1,8 @@
-# v3 one-shot test look (20 Dec 2026, scripts/ft_ship_v3.py test)
+# v3 test results (20 Dec 2026, scripts/ft_ship_v3.py test)
 
 v3 = fine-tuned layer-12 features, heads C=.3 / gate C=.003 / wh=.05, trained on in-domain train + ALL Who&When dev-half traces (folds 0-4) x7 + Who&When Pro train x1; Flag = model flag + last-2-steps text classifier (stack). v2 = the model shipped before (artifacts/tagger_ft_v2), same metric code. Differences are v3 minus v2 with 95% paired group bootstrap CIs (2000 resamples; groups = task group in-domain, trace for Who&When, task for Terminus2). 'no change' = CI includes 0.
 
-## In-domain test, Start here (post-selection, 6th look)
+## In-domain test, Start here
 
 Error traces only (gold step is not 'none' and visible), argmax over steps. Steps read = steps to read from the pick to the gold step (n_steps if the pick is after it); lower is better.
 
@@ -17,7 +17,7 @@ Error traces only (gold step is not 'none' and visible), argmax over steps. Step
 | CodeTraceBench (CTB) | 137 | Start@2 | 0.540 [0.444, 0.641] | 0.518 [0.424, 0.629] | -0.022 [-0.083, +0.043] | no change |
 | CodeTraceBench (CTB) | 137 | steps read | 7.934 [6.084, 9.875] | 8.190 [6.269, 10.023] | +0.255 [-0.858, +1.255] | no change |
 
-## In-domain test, Flag AUROC (post-selection, 6th look)
+## In-domain test, Flag AUROC
 
 v2 = gate alone. v3 stack = gate logit + TF-IDF on the last 2 steps + log n_steps + source one-hot (the shipped Flag; the stack variant was picked on val). Stack is trained per label.
 

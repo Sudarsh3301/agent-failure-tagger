@@ -1,0 +1,19 @@
+# Versions from the venv the results were produced in (Python 3.12.3, Linux/WSL, RTX 3050 6 GB).
+# Install torch for your CUDA version first (https://pytorch.org/get-started/locally/); the pin below is the version used.
+torch==2.8.0
+triton==3.4.0
+transformers==5.17.0
+tokenizers==0.23.2
+huggingface-hub==1.32.0
+peft==0.21.0
+flash-linear-attention==0.5.2
+fla-core==0.5.2
+scikit-learn==1.9.1
+scipy==1.18.1
+numpy==2.5.3
+pandas==3.0.5
+joblib==1.6.0
+zstandard==0.26.0
+matplotlib==3.11.2
+# Only for --model frozen, cache_feats.py and t2_eval.py's frozen scoring: the `kev` package
+# (Kev-0.8B loader, jaredpalmer/kev-0.8b). It was an editable local install and is not pinned here.

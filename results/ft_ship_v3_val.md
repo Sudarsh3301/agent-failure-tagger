@@ -13,5 +13,5 @@ Heads: C=.3, gate C=.003, wh=.05, layer 12 of ft_full_s0 'last'. Train: 1322 in-
 | run_failed | CTB | 78 (48) | 0.661 | 0.826 |
 | run_failed | pooled | 176 (104) | 0.729 | 0.797 |
 
-Max abs AUROC difference vs fix_review.json (same recipe, fit inside fix_review.py): 0.0071.
+Max abs AUROC difference vs dedup_flag_eval.json (same recipe, fit inside dedup_flag_eval.py): 0.0071.
 Artefact sizes (bytes): {"config.json": 1759, "conformal.json": 1693, "lora.pt": 20488959, "tagger.joblib": 1409385}

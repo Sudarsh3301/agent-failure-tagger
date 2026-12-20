@@ -1,4 +1,4 @@
-"""Step 2: the one-shot test run of final model F (artifacts/tagger) -> results/final_ship.{md,json}.
+"""Step 2: the test run of final model F (artifacts/tagger) -> results/final_ship.{md,json}.
 In-domain test: F vs A (frozen probe, train only; results/final_test.md preds) vs TF-IDF+LR vs Jev. OOD *test halves* (ood_split.json): which-step (gate off, none removed),
 gated first-error, best constant step chosen on the dev halves. python final_eval.py"""
 import os, sys, json, re, collections
@@ -64,8 +64,8 @@ json.dump(J, open(f"{ROOT}/results/final_ship.json", "w"), indent=1)
 f = lambda v: "-" if v is None or v[0] != v[0] else f"{v[0]:.2f} ({v[1]:.2f}-{v[2]:.2f})"
 NM = {"agentprocessbench": "AgentProcessBench (in-domain)", "codetracebench": "CodeTraceBench (in-domain)", "who_and_when": "Who&When test half (OOD)", "who_and_when_pro": "Who&When Pro test half (OOD)"}
 MN = ["F", "A", "TF-IDF+LR", "Jev", "best const (dev)"]
-L = ["# Final model F: one-shot test run (19 Dec)\n", "F = frozen Kev-0.8B layer-12 features + TF-IDF, LR heads, trained on in-domain train + all Who&When / Who&When Pro **dev-half** traces (x7). A = same recipe, in-domain train only. Point (95% group-bootstrap CI). OOD groups are traces.\n",
-     "OOD test halves contain only traces with an error, so the gate (clean-trace detection) is not tested there. Constant = best single step on the dev halves " + json.dumps(const) + ". The in-domain test was scored once before (A, final_test.md); the OOD test halves are scored here for the first time.\n",
+L = ["# Final model F: test results (19 Dec)\n", "F = frozen Kev-0.8B layer-12 features + TF-IDF, LR heads, trained on in-domain train + all Who&When / Who&When Pro **dev-half** traces (x7). A = same recipe, in-domain train only. Point (95% group-bootstrap CI). OOD groups are traces.\n",
+     "OOD test halves contain only traces with an error, so the gate (clean-trace detection) is not tested there. Constant = best single step on the dev halves " + json.dumps(const) + ". The in-domain test was also scored earlier with the in-domain-only model (A); the OOD test halves are scored here for the first time.\n",
      "## Headline\n", "| test set | metric | " + " | ".join(MN) + " |", "|---|---|" + "---|" * len(MN)]
 g = lambda d, *k: d.get(k[0], {}).get(k[1], {}) if d else {}
 for s in SRC[:2]:

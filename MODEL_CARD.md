@@ -26,20 +26,23 @@ Run it with `python scripts/tag_trace.py trace.json [--model ft|frozen]`. It nee
 
 | Data | Use | Licence |
 |---|---|---|
-| AgentProcessBench (1,000 traces) | in-domain train | MIT |
-| CodeTraceBench, mini-SWE-agent and SWE-agent runs (890 usable traces) | in-domain train | MIT |
-| Who&When Pro, alfworld text traces (311 usable, old public release, **dev half only**) | near-domain train, weight x7 (v2, frozen and v3) | CC-BY-4.0 |
-| Who&When Pro, official release (`Leoxx/whowhen_pro`, `results/wwp_gate.md`), train split: 4,265 traces after dropping 221 that share a task with the old test set | near-domain train, weight x1 (v3 only) | Not checked here |
-| Who&When (184 traces, **dev half only**) | near-domain train, weight x7 | **Unknown.** The dataset card gives none; the paper says MIT. Not verified. |
+| AgentProcessBench (1,000 traces; `LulaCola/AgentProcessBench`) | in-domain train | MIT (dataset card) |
+| CodeTraceBench, mini-SWE-agent and SWE-agent runs (890 usable traces; `NJU-LINK/CodeTraceBench`) | in-domain train | MIT (dataset card) |
+| CodeTraceBench, Terminus2 runs (923 runs, same dataset) | zero-shot test only (`scripts/t2_eval.py`) | MIT (the CodeTraceBench dataset card; the licence of the upstream Terminus2 project was not checked) |
+| Who&When Pro, alfworld text traces (311 usable, old public release `tmpxv7/who-when-pro`, **dev half only**) | near-domain train, weight x7 (v2, frozen and v3) | CC-BY-4.0 (dataset card) |
+| Who&When Pro, official release (`Leoxx/whowhen_pro`, `results/wwp_gate.md`), train split: 4,265 traces after dropping 221 that share a task with the old test set | near-domain train, weight x1 (v3 only) | CC-BY-4.0 (dataset card metadata) |
+| Who&When (184 traces, **dev half only**) | near-domain train, weight x7 | **Not stated by the dataset authors** (`Kevin355/Who_and_When`: the Hugging Face card has no licence field). A code repository of the paper's first author carries an MIT licence; that it covers the data is not verified. |
 
-The heads of v2 and of the frozen tagger are fit on 1,322 in-domain traces plus all 227 dev-half traces (87 Who&When, 140 old Who&When Pro). The v3 heads are fit on 1,322 in-domain traces, plus all 227 dev-half traces (87 Who&When, 140 old Who&When Pro) at weight 7, plus 4,265 official Who&When Pro training traces at weight 1. The v3 Flag stack is fitted on out-of-fold scores of the same training data (5 folds, grouped by task). The LoRA fine-tune trained on the same 1,322 in-domain traces plus 184 of the dev-half traces; 43 dev traces (fold 0) were held out to watch for harm out of domain. The test halves and the in-domain test split are never used for fitting. Check the Who&When licence before publishing the artefacts.
+The heads of v2 and of the frozen tagger are fit on 1,322 in-domain traces plus all 227 dev-half traces (87 Who&When, 140 old Who&When Pro). The v3 heads are fit on 1,322 in-domain traces, plus all 227 dev-half traces (87 Who&When, 140 old Who&When Pro) at weight 7, plus 4,265 official Who&When Pro training traces at weight 1. The v3 Flag stack is fitted on out-of-fold scores of the same training data (5 folds, grouped by task). The LoRA fine-tune trained on the same 1,322 in-domain traces plus 184 of the dev-half traces; 43 dev traces (fold 0) were held out to watch for harm out of domain. The test halves and the in-domain test split are never used for fitting.
+
+Licences were read from the dataset cards on Hugging Face on 21 Dec 2026. No dataset is redistributed in this repository, except one short AgentProcessBench trace in `examples/` (MIT). The artefacts contain fitted models, not data. Because the Who&When licence is not stated, check it before reusing the Who&When-trained artefacts commercially.
 
 Backbone licences (Kev, Qwen3.5-0.8B-Base) have not been checked here.
 
 
 ## Results, v3 (test sets)
 
-Scored with `scripts/ft_ship_v3.py test` (`results/ft_ship_v3.md`). A dry run of the same code on validation data came first. Intervals are 95% intervals: group bootstrap for single numbers; for differences, a paired bootstrap of v3 minus v2 with the same resamples, 2,000 resamples. "No change" means the interval of the difference includes 0. The decisions about the Who&When Pro training data, the Flag stack and the head settings were made on validation data and dev halves. The Flag stack variant was picked on validation.
+Scored with `scripts/ft_ship_v3.py test` (`results/ft_ship_v3.md`). The same code was first run on validation and development data, not test data. Intervals are 95% intervals: group bootstrap for single numbers; for differences, a paired bootstrap of v3 minus v2 with the same resamples, 2,000 resamples. "No change" means the interval of the difference includes 0. The decisions about the Who&When Pro training data, the Flag stack and the head settings were made on validation data and dev halves. The Flag stack variant was picked on validation.
 
 ### Start here, in domain
 
@@ -99,7 +102,7 @@ Pooled differences (paired bootstrap by trace):
 | v3 - TF-IDF baseline | -.034 [-.057, -.011], worse | +.015 [-.004, +.033], no change |
 | TF-IDF baseline - best rule | +.272 [+.242, +.300] | +.185 [+.157, +.211] |
 
-What this shows: v3 beats position rules, and a plain text classifier does as well. The model is not shown to add anything over the text on this data. Per framework the picture is mixed: v3 is ahead of the text baseline on Start@2 in debate, macnet, mathchat and smolagents and behind it in dylan and magentic-one, and the per-framework samples are small (dylan 20, metagpt 13). The macnet "first step" rule has Start@2 1.000 against v3's .789; no rule override was applied (the pre-set rule fails it on Hit@1; see `results/fix_review.md`).
+What this shows: v3 beats position rules, and a plain text classifier does as well. The model is not shown to add anything over the text on this data. Per framework the picture is mixed: v3 is ahead of the text baseline on Start@2 in debate, macnet, mathchat and smolagents and behind it in dylan and magentic-one, and the per-framework samples are small (dylan 20, metagpt 13). The macnet "first step" rule has Start@2 1.000 against v3's .789; no rule override was applied (the pre-set rule fails it on Hit@1; see `results/dedup_flag_eval.md`).
 
 ### Terminus2, zero-shot
 
@@ -139,6 +142,19 @@ v3 is lower than v2 on Hit@1 and Top-3 here, and level on the rest (Hit@1 is bor
 ## Results of the previous model, v2 (test sets)
 
 These are the v2 results as scored on 19 Dec; the frozen tagger, baselines and Jev were not re-run for v3. The Hit@1 here is the older, stricter version (a miss when the top answer is "no error"). The simple rules (no model) were scored separately on the in-domain test split: `results/rules_test.md`.
+
+### Results in detail, v2 (previous release)
+
+How often the first guess is the exact first bad step, on failed test runs, with the v2 model. These tables use the older score, which counts a miss when the model's top answer is "no error". The v3 tables above make the model always pick a step, so the same v2 model shows .49 and .51 there (coding and tool-use) and 35% and 36% here.
+
+| Test runs | Fine-tuned (this model) | Before fine-tuning | Word-count classifier | Jev (hosted) |
+|---|---|---|---|---|
+| Coding agents (CodeTraceBench, 137 failed runs) | **35%** | 26% | 15% | 12% |
+| Tool-use agents (AgentProcessBench, 111 failed runs) | 36% | 37% | 37% | **48%** |
+| Multi-agent assistants (Who&When, 87 failed runs) | 30% | 30% | 11% | 25% |
+| Household-task agent (Who&When Pro, 171 failed runs) | **49%** | 44% | 5% | 26% |
+
+In the two Who&When rows, every run failed, the model is told so, and it only picks the step. The word-count classifier and Jev did not get the labelled Who&When runs. Jev is best on tool-use runs. Intervals and the full tables are below.
 
 First-error Hit@1 with 95% group-bootstrap CIs. Full tables: `results/ft_ship_v2.md` (v2 against frozen) and `results/final_ship.md` (frozen tagger and baselines). "In-domain only" is the frozen recipe trained without any Who&When traces ("A" in the logs).
 

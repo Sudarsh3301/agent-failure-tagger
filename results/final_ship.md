@@ -1,8 +1,8 @@
-# Final model F: one-shot test run (19 Dec)
+# Final model F: test results (19 Dec)
 
 F = frozen Kev-0.8B layer-12 features + TF-IDF, LR heads, trained on in-domain train + all Who&When / Who&When Pro **dev-half** traces (x7). A = same recipe, in-domain train only. Point (95% group-bootstrap CI). OOD groups are traces.
 
-OOD test halves contain only traces with an error, so the gate (clean-trace detection) is not tested there. Constant = best single step on the dev halves {"who_and_when": 2, "who_and_when_pro": 3}. The in-domain test was scored once before (A, final_test.md); the OOD test halves are scored here for the first time.
+OOD test halves contain only traces with an error, so the gate (clean-trace detection) is not tested there. Constant = best single step on the dev halves {"who_and_when": 2, "who_and_when_pro": 3}. The in-domain test was also scored earlier with the in-domain-only model (A); the OOD test halves are scored here for the first time.
 
 ## Headline
 

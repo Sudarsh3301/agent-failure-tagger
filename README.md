@@ -138,7 +138,7 @@ Step-finding held steady on both test sets; the failure Flag improved. v3 trains
 
 </details>
 
-The v2 results, with the baselines and Jev, are in [Results in detail, v2](#results-in-detail-v2-previous-release). v3 was not scored against the trained baselines or Jev; the simple rules are scored above.
+The v2 results, with the baselines and Jev, are in [MODEL_CARD.md](MODEL_CARD.md#results-in-detail-v2-previous-release). v3 was not scored against the trained baselines or Jev; the simple rules are scored above.
 
 ### How to read the intervals
 
@@ -171,20 +171,36 @@ Intervals in brackets are 95% confidence intervals. A "v3 - v2" interval comes f
 
 On the test, fine-tuning helped most on coding-agent runs: the first guess is the exact first bad step in 35% of failed runs, against 26% before fine-tuning. On both tool-use and coding runs its confidence is more accurate. No test set showed it worse, so it ships as the default. On new kinds of agents, most of the gain still comes from the labelled runs.
 
-## Results in detail, v2 (previous release)
+The v2 (previous release) results, with the baselines and Jev, are in [MODEL_CARD.md](MODEL_CARD.md#results-in-detail-v2-previous-release).
 
-These are the v2 numbers, from before v3. How often the first guess is the exact first bad step, on failed test runs. These v2 tables use the older score, which counts a miss when the model's top answer is "no error". The v3 tables above make the model always pick a step, so the same v2 model shows .49 and .51 there (coding and tool-use) and 35% and 36% here.
+## What didn't work, and what I learned
 
-| Test runs | Fine-tuned (this model) | Before fine-tuning | Word-count classifier | Jev (hosted) |
-|---|---|---|---|---|
-| Coding agents (CodeTraceBench, 137 failed runs) | **35%** | 26% | 15% | 12% |
-| Tool-use agents (AgentProcessBench, 111 failed runs) | 36% | 37% | 37% | **48%** |
-| Multi-agent assistants (Who&When, 87 failed runs) | 30% | 30% | 11% | 25% |
-| Household-task agent (Who&When Pro, 171 failed runs) | **49%** | 44% | 5% | 26% |
-
-In the two Who&When rows, every run failed, the model is told so, and it only picks the step. The word-count classifier and Jev did not get the labelled Who&When runs. Jev is best on tool-use runs. Intervals, calibration, the shortlist method and every limit are in [MODEL_CARD.md](MODEL_CARD.md).
+1. **A short fine-tune made the model worse until the scoring layer was retrained.** The first, short run raised validation log-loss from 1.68 to 2.01, because the scoring layer was still trained on the old features (step 3 above). With it retrained on the new features, the full run scores 1.52. After changing the backbone, refit everything that reads it before judging the change.
+2. **Giving the model full step text instead of clipped text did not help.** On validation, Start@2 changed by -.008 [-.081, +.065], no change. The model was trained on clipped input, so clipped input stays.
+3. **Mixing the frozen and the fine-tuned model, or using several layers, gave no gain under cross-validation, so the simpler model ships.** A 0.7 / 0.3 mix scored -.020 [-.034, -.008] on pooled Start@2 against the fine-tuned model alone (+.016 [-.023, +.055] on the runs the fine-tune never saw). Three frozen layers instead of one gave +.014 [-.009, +.036]. Table: `results/archive/cv_v3.md`.
+4. **Every alfagent trace in the new Who&When Pro release copies older data**, with the same task and step text overlap of 0.9 or more, so they are excluded from scoring (61 test traces).
+5. **A plain text baseline ties the model on Who&When Pro** (Start@2 +.015 [-.004, +.033] for v3), so that result is not claimed as model skill.
 
 ## Usage
+
+### Quickstart
+
+On a Linux (or WSL) machine with an NVIDIA GPU (6 GB is enough). Install torch for your CUDA version first, then:
+
+```
+pip install -r requirements.txt
+python scripts/tag_trace.py examples/sample_trace.json --model ft --source agentprocessbench --coverage 0.8
+```
+
+The model downloads the Kev-0.8B backbone from Hugging Face on first use. The output (`examples/sample_output.json`, values rounded here) says the run probably has an error, puts the first bad step at step 1, gives the Flag (probability the run failed) and a short list of steps to check:
+
+```
+{"has_error": 0.70, "first_error_step": 1, "flag": 0.31, "candidate_steps": [1, 2, 4, "none"], "n_steps": 4, ...}
+```
+
+The sample is one short AgentProcessBench test trace (MIT licensed); `examples/README.md` says how it was chosen. The top pick matches the labelled first bad step on this trace, not on every trace.
+
+### More options
 
 On a Linux (or WSL) venv with a GPU:
 
@@ -211,20 +227,13 @@ Input formats (`--format auto` picks one): normalised `{"task", "steps": [{"acto
 | `artifacts/tagger/` | Frozen tagger (before fine-tuning): fitted heads, TF-IDF vectoriser, `config.json`, `conformal.json` (1.2 MB) |
 | `artifacts/tagger_ft/` | Fine-tuned tagger v3 (default): heads, TF-IDF vectoriser, Flag stack, `config.json`, `conformal.json` (in-domain only) and the LoRA adapter `lora.pt` (about 22 MB total) |
 | `assets/` | README charts, light and dark, drawn by `scripts/make_figures.py`; `setup*.png`, `recipe*.png` and `lora-*.png` diagrams, with their sources in `assets/diagrams/` |
-| `scripts/render.py`, `build_rows.py`, `split_ood.py`, `dl_ctb.py` | Trace renderer, question-row builder, out-of-domain dev/test split, CodeTraceBench download |
-| `scripts/eval.py`, `baselines.py`, `jev_judge.py` | Metrics with group-bootstrap CIs, TF-IDF and constant baselines, Jev baseline |
-| `scripts/cache_feats.py`, `probe.py`, `probe_final.py`, `probe_p2.py` | Frozen step features, probe heads, near-domain folds |
-| `scripts/final_fit.py`, `final_eval.py`, `final_dupcheck.py` | Fit the frozen tagger, its test run, duplicate and leak checks |
-| `scripts/train_p3.py`, `ft_run_tail.py`, `ft_backbone.py`, `fla_conv.py` | LoRA fine-tune (first 12 layers), the fine-tuned backbone loader, and fla's Triton conv kernel (about 10% faster) |
-| `scripts/controls_ft.py`, `ft_compare.py`, `ft_refit.py`, `head_sweep.py`, `ft_ship.py` | Frozen controls, fine-tune comparison, scoring-layer refit, scoring-layer settings sweep, fit and test of the v2 fine-tuned tagger |
-| `scripts/ft_ship_v3.py` (+ `.sh`) | v3: `fit` builds `artifacts/tagger_ft/` (heads and Flag stack); `dry` runs the test code on non-test data; `test` scores v3 against v2 |
-| `scripts/wwp_official.py`, `wwp_build.py`, `p2_extract.py`, `p2_wwp.py`, `fix_review.py` | Who&When Pro official-release converter and gate, step-vector extraction, the Who&When Pro training recipe and the four fixes |
-| `scripts/eval_v3.py`, `flag_v2.py`, `t2_eval.py`, `rules_test.py` | Start here evaluation, Flag variants, Terminus2 zero-shot set and scoring, simple rules on the test set |
-| `scripts/conformal.py`, `export_conformal.py` | Shortlists (conformal first-error sets) and the thresholds in `artifacts/` |
-| `scripts/tagger.py`, `tag_trace.py` | Applies the artefacts; the CLI |
+| `scripts/` | The current v3 pipeline, one script per step. Data build: `render.py`, `build_rows.py`, `split_ood.py`, `dl_ctb.py`, `wwp_official.py`, `wwp_build.py`. Metrics and baselines: `eval.py`, `baselines.py` (also the step parser), `eval_v3.py`, `rules_test.py`. Features and heads: `cache_feats.py`, `probe.py`, `probe_final.py`, `probe_p2.py`, `p2_extract.py`, `p2_wwp.py`, `dedup_flag_eval.py`. Fine-tune: `train_p3.py`, `ft_run_tail.py`, `ft_backbone.py`, `fla_conv.py`, `ft_refit.py`, `controls_ft.py`. v3 fit and test: `ft_ship_v3.py` (`fit` builds `artifacts/tagger_ft/`; `dry` runs the test code on non-test data; `test` scores v3 against v2), `t2_eval.py`. Use: `tagger.py`, `tag_trace.py` |
 | `scripts/make_figures.py` | Writes `results/headline.json` from the result files and draws `assets/` |
+| `scripts/experiments/` | Earlier experiments kept for the record: frozen tagger fit, baselines, Jev, shortlists, head sweep, v2 fit. See its README |
+| `examples/` | One sample trace and the real output of `tag_trace.py` on it |
+| `LICENSE`, `requirements.txt` | MIT licence; package versions used |
 | `scripts/*.sh` | WSL runners for the steps below. They assume the repo at `/mnt/d/repo/agent-failure-monitor` and a venv at `~/afm/.venv`; edit the paths for your machine |
-| `results/` | Baselines, test runs of the taggers (`final_ship.*`, `ft_ship_v2.*`, and `ft_ship_v3.*` for the current model; the short run's are `ft_ship_v1.*`), v3 design results (`eval_v3.*`, `rules_test.*`, `fix_review.*`, `p2.*`, `wwp_gate.*`, `t2_eval.*`), val runs, full-run refits (`ft_full_refit*.*`), scoring-layer sweep (`head_sweep.*`), fine-tune comparison, head refit, shortlists, leak checks, `headline.json` |
+| `results/` | Test runs of the taggers (`final_ship.*` frozen, `ft_ship_v2.*`, and `ft_ship_v3.*` for the current model; the short run's are `ft_ship_v1.*`), v3 design results (`eval_v3.*`, `rules_test.*`, `dedup_flag_eval.*`, `p2.*`, `wwp_gate.*`, `t2_eval.*`), val runs, full-run refits (`ft_full_refit*.*`), scoring-layer sweep (`head_sweep.*`), `conformal.*`, `headline.json`. `results/archive/` holds baselines and other files the text does not rely on |
 | `local/` | Data, rows, features and predictions (git-ignored) |
 
 </details>
@@ -241,25 +250,18 @@ Run from `scripts/`. On Windows, set `PYTHONUTF8=1` first; the data is UTF-8.
 | Build question rows | `python build_rows.py` (`--check` for asserts) | `local/rows/{train,val,test}.jsonl`, `splits.json`, `stats.json` |
 | Out-of-domain split | `python split_ood.py` | `local/rows/ood_split.json` |
 | Evaluate predictions | `python eval.py preds.jsonl ../local/rows/test.jsonl` (`--check` for asserts) | metrics with 95% group-bootstrap CIs |
-| Baselines | `python baselines.py` (about 40 s, CPU) | `local/preds/*.jsonl`, `results/baselines.{md,json}` |
-| Jev judge baseline | `python jev_judge.py` (reads the `jev` API key from `.env`; about $0.03) | `local/preds/jev_*.jsonl`, `results/jev_*.txt` |
-| Cache step features | `cache_feats.py` (frozen Kev-0.8B, about 0.35 s per trace) | `local/feats/{train,val,test}.pkl` |
-| Fit the frozen tagger | `bash run_final.sh final_fit.py` (about 1 min) | `artifacts/tagger/` |
-| Test the frozen tagger | `bash run_final.sh final_eval.py`, then `final_dupcheck.py` | `results/final_ship.{md,json}`, `results/final_dupcheck.json` |
-| Shortlists | `python conformal.py`, then `python export_conformal.py` | `results/conformal.*`, `artifacts/tagger/conformal.json` |
+| Cache step features | `python cache_feats.py val` (frozen Kev-0.8B, about 0.35 s per trace) | `local/feats/{train,val,test}.pkl` |
 | LoRA fine-tune | `bash run_ft_full.sh` (2 passes, about 50 min on an RTX 3050; `--sanity` for a 5 min check, `--resume` after an interruption) | checkpoints in `~/afm/runs/ft_full_s0/`, `results/ft_full_s0.log` |
-| Compare with frozen controls (short run) | `bash run_ft_compare_s0.sh` | `results/ft_run_s0_compare.{md,json}` |
 | Scoring-layer refit | `bash ft_refit_full.sh extract`, then `bash ft_refit_full.sh eval` | `results/ft_full_refit.{md,json}` |
-| Scoring-layer settings | `bash head_sweep.sh` (CPU, about 10 min) | `results/head_sweep.{md,json}` |
-| Fit and test the fine-tuned tagger (v2, for reference) | `bash ft_ship.sh fit`, then `bash ft_ship.sh test` | `results/ft_ship_val.*`, `results/ft_ship_v2.*` (the script writes `ft_ship.*`) |
 | Who&When Pro official data | `bash wwp_build.sh` (`wwp_official.py` converts the release) | `results/wwp_gate.{md,json}` |
 | Who&When Pro step vectors | `bash p2_extract.sh` (GPU); `bash p2_extract.sh test` for the test split | `~/afm/runs/ft_full_s0/feats_*wwp2*.pkl` |
-| v3 recipe and fixes | `bash p2_wwp.sh`, `bash eval_v3.sh`, `bash fix_review.sh`, `python flag_v2.py` (CPU) | `results/p2.*`, `results/eval_v3.*`, `results/fix_review.*` |
+| v3 recipe and checks | `bash p2_wwp.sh`, `bash eval_v3.sh`, `bash dedup_flag_eval.sh` (CPU) | `results/p2.*`, `results/eval_v3.*`, `results/dedup_flag_eval.*` |
 | Terminus2 zero-shot set | `bash t2_eval.sh build`, then `bash t2_eval.sh score` | `results/t2_eval.{md,json}` |
 | Fit and test v3 | `bash ft_ship_v3.sh fit`, `bash ft_ship_v3.sh dry`, then `bash ft_ship_v3.sh test` | `artifacts/tagger_ft/`, `results/ft_ship_v3_val.*`, `results/ft_ship_v3.*` |
 | v3 self-check | `bash ft_selfcheck_v3.sh` (GPU) | a log in `results/` |
 | Simple rules on test | `bash rules_test.sh` (CPU, no model) | `results/rules_test.{md,json}` |
 | README figures | `python make_figures.py` | `results/headline.json`, `assets/*.png` |
+| Earlier experiments | frozen tagger fit, baselines, Jev, shortlists, head sweep, v2 fit: `scripts/experiments/README.md` | `results/archive/`, `results/final_ship.*`, `results/conformal.*`, `results/ft_ship_v2.*` |
 
 Rebuilding the rows needs inputs that are not in git:
 - `local/data/`: AgentProcessBench, Who&When and the CodeTraceBench manifests.
@@ -295,4 +297,4 @@ Further terms (gate, none-rate, NLL, frozen and fine-tuned tagger, dev and test 
 
 Downloaded datasets go in `local/data/`, which is git-ignored. Sources and licences are listed in `MODEL_CARD.md`.
 
-Note: in the public Who&When Pro release (`tmpxv7/who-when-pro`), only the 311 alfworld text traces are real files; the other 5,946 are broken links. v2 used those 311. v3 also uses the official release (`Leoxx/whowhen_pro`), converted by `scripts/wwp_official.py` (`results/wwp_gate.md`): 4,265 training traces after dropping 221 that share a task with the old test set. Its licence has not been checked here.
+Note: in the public Who&When Pro release (`tmpxv7/who-when-pro`), only the 311 alfworld text traces are real files; the other 5,946 are broken links. v2 used those 311. v3 also uses the official release (`Leoxx/whowhen_pro`), converted by `scripts/wwp_official.py` (`results/wwp_gate.md`): 4,265 training traces after dropping 221 that share a task with the old test set. Its dataset card gives CC-BY-4.0. The licences of all datasets used are in `MODEL_CARD.md` (checked 21 Dec 2026).

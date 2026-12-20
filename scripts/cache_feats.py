@@ -69,7 +69,7 @@ if __name__ == "__main__":
     self_check()
     ap = argparse.ArgumentParser(); ap.add_argument("split"); ap.add_argument("--per-source-train", type=int, default=200); ap.add_argument("--all", action="store_true")
     a = ap.parse_args()
-    assert a.split in ("val", "train", "test")   # test only for the one-shot final run
+    assert a.split in ("val", "train", "test")   # test only for the final run
     traces = load_rows(a.split)
     reuse = {}
     if a.split == "train" and a.all:   # every train trace; reuse already-cached ones

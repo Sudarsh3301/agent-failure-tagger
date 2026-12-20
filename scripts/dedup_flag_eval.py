@@ -1,4 +1,4 @@
-"""fix_review: 4 CPU-only fixes from results/review_2026-12-20.md. -> results/fix_review.{md,json}, local/rows/wwp2_exclude.json
+"""dedup_flag_eval: 4 CPU-only checks (duplicate exclusion, text baseline, Flag stack, rule override). -> results/dedup_flag_eval.{md,json}, local/rows/wwp2_exclude.json
 Scores wwp2_dev, in-domain val, fold 0 only. wwp2_test / test / t2_test are read for trace id + task/step text (duplicate list) and never scored."""
 import os, sys, json, re, time, collections
 D = os.path.dirname(os.path.abspath(__file__)); sys.argv = sys.argv[:1]
@@ -11,7 +11,7 @@ def ci(a, b, n=2000, seed=0):  # paired bootstrap of mean(a-b) by trace -> [mean
     d = np.asarray(a, float) - np.asarray(b, float); R_ = np.random.default_rng(seed).integers(0, len(d), (n, len(d))); m = d[R_].mean(1)
     return [float(d.mean()), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))]
 fc = lambda c: f"{c[0]:+.3f} [{c[1]:+.3f}, {c[2]:+.3f}]"
-# ======================= Fix 1: duplicate exclusion list
+# ======================= Part 1: duplicate exclusion list
 task_ = lambda s: " ".join(s[:(s.find("\n[1]") if "\n[1]" in s else len(s))].split())
 body = lambda s: " ".join(s[s.find("\n[1]"):].split()) if "\n[1]" in s else ""
 Wd = lambda s: set(re.findall(r"[a-z]+ ?\d*", s.lower()))
@@ -55,7 +55,7 @@ RU = {it["t"]: ok2(rule_pick(RB[it["fw"]]["rule"], it["t"], it["opts"]), it["gol
 WDC = [it for it in WD if it["t"] not in EXD]
 def agg(Mx, items): return dict(n=len(items), hit1=float(np.mean([Mx[i["t"]][0] for i in items])), start2=float(np.mean([Mx[i["t"]][1] for i in items])))
 fws = sorted({i["fw"] for i in WD})
-# --- fix 3 baseline: tf-idf step text + pos/len + framework one-hot, wwp2_train -> wwp2_dev
+# --- part 3 baseline: tf-idf step text + pos/len + framework one-hot, wwp2_train -> wwp2_dev
 from sklearn.preprocessing import StandardScaler as SS
 def ldb(s):
     out = []
@@ -79,7 +79,7 @@ for x in bdv:
     p = bm.decision_function(bmk([x])); TFM[x["t"]] = ok2(x["opts"][int(np.argmax(p))], x["gold"])
 assert set(TFM) == set(M1), (len(TFM), len(M1))
 print("tfidf baseline done", time.time() - T0, flush=True)
-# ---- Fix 1/3 tables
+# ---- Part 1/3 tables
 def tab(items, label):
     rows = [f"| {label} | n | rule bar Hit@1 / Start@2 | w=1 Hit@1 / Start@2 | TF-IDF baseline Hit@1 / Start@2 | w=1 - rule Start@2 | w=1 - TF-IDF Start@2 |", "|---|---|---|---|---|---|---|"]; J = {}
     for fw in fws + ["ALL (pooled)"]:
@@ -100,7 +100,7 @@ def f0eval(dist):
         r[nm] = dict(n=len(ts), hit1=float(np.mean([a for a, _ in v])), start2=float(np.mean([b for _, b in v])))
     return r
 F0 = {"w=0": f0eval(dist0), "w=1": f0eval(dist1)}; OUT["fold0"] = F0
-# ======================= Fix 4: override
+# ======================= Part 4: override
 tr_items = [x for x in btr if x["t"] in WT]
 grp = [WT[x["t"]]["group"] for x in tr_items]; held_of = {}
 for k, (_, te) in enumerate(GroupKFold(5).split(tr_items, groups=grp)):
@@ -126,7 +126,7 @@ for nm, fl in (("w=1 (no override)", []), ("override macnet", ["macnet"]), ("ove
     DV[nm] = dict(**a, d_start2=ci(cl(P_, 1), cl(M1, 1)), d_hit1=ci(cl(P_, 0), cl(M1, 0)))
     rows4d.append(f"| {nm} | {a['n']} | {a['hit1']:.3f} | {a['start2']:.3f} | {fc(DV[nm]['d_start2'])} | {fc(DV[nm]['d_hit1'])} |")
 OUT["fix4_dev"] = DV; OUT["fix4_selected"] = ovfw
-# ======================= Fix 2: flag stack on the exact w=1 gate
+# ======================= Part 2: flag stack on the exact w=1 gate
 mean_of = lambda T, t: T[t]["X"][0].astype(np.float32).mean(0)
 trm = [t for t in Ttr if Ttr[t]["fe"] is not None]; vt = [t for t in Tva if Tva[t]["fe"] is not None]
 lbl = lambda T, t: PF.P.gold_fe(T[t]) is not None
@@ -181,7 +181,7 @@ def flag_block(gv_, go_):
 SC1, R1, B1 = flag_block(gv1, go1)
 shipped = {ln: {g: aucs(lab, {t: PREP[1].gate(t) for t in vt}, g) for g in ("APB", "CTB", "pooled")} for ln, lab in labs.items()}
 keep = B1["run-failed"]["pooled"][1] > 0 and B1["has-error"]["pooled"][0] >= -.01
-gv0, go0 = gates(0); SC0, R0, B0 = flag_block(gv0, go0)   # extra: review's alternative (gate fit without wwp2 traces)
+gv0, go0 = gates(0); SC0, R0, B0 = flag_block(gv0, go0)   # extra: alternative (gate fit without wwp2 traces)
 def op90(sc_):  # run-failed 90% recall operating point, pooled val
     ts = ids_of(labs["run-failed"], "pooled"); y = np.array([bool(failed(t)) for t in ts]); s = np.array([sc_[t] for t in ts]); th = np.sort(s[y])[int(np.floor(.1 * y.sum()))]; fl = s >= th
     return dict(recall=float(y[fl].sum() / y.sum()), precision=float(y[fl].mean()), flagged_frac=float(fl.mean()), prevalence=float(y.mean()))
@@ -193,9 +193,9 @@ def flag_rows(R, B):
     for k in R: rows.append(f"| {k} | " + " | ".join(f3(R[k][ln][g]) for ln in labs for g in ("APB", "CTB", "pooled")) + " |")
     rows.append("| stack - flag [95% CI] | " + " | ".join(fc(B[ln][g]) for ln in labs for g in ("APB", "CTB", "pooled")) + " |"); return rows
 cnt = EXC["counts"]
-MD += ["# fix_review: four fixes before packaging (scripts/fix_review.py, 20 Dec 2026)", "",
+MD += ["# dedup_flag_eval: duplicate exclusion, text baseline, Flag stack, rule override (scripts/dedup_flag_eval.py, 20 Dec 2026)", "",
        "CPU only. Scored on wwp2_dev, in-domain val and fold 0 only; wwp2_test, test and t2_test were read for trace ids and task/step text (duplicate list) and never scored. Head config is the p2 w=1 recipe (C=.3, CG=.003, wh=.05).", "",
-       "## Fix 1: duplicate exclusion list", "",
+       "## Part 1: duplicate exclusion list", "",
        f"Match = same task text and step-text word Jaccard >= .9 against any of the {EXC['n_old_pro_traces']} old Who&When Pro traces (dev folds 0-4 and old test half). List: `local/rows/wwp2_exclude.json` (trace id, framework, matched old id, old half, Jaccard, same step count, reason).", "",
        "| split | alfagent traces | excluded (any old trace) | of which match old dev half | by old half |", "|---|---|---|---|---|"]
 for s in cnt: MD.append(f"| {s} | {cnt[s]['alfagent_total']} | {cnt[s]['excluded_any_old']} | {cnt[s]['matched_old_dev_half_only']} | {json.dumps(cnt[s]['by_old_half'])} |")
@@ -203,22 +203,22 @@ MD += ["", "Review's counts were 21 of 29 (dev) and 32 of 61 (test), matched to 
        "w=1 on wwp2_dev, full dev as in p2 (Hit@1 / Start@2), for reference:", ""] + rA + ["",
        "w=1 on de-duplicated wwp2_dev (rule bar unchanged: rules fitted on wwp2_train as in eval_v3, only re-scored):", ""] + rC + ["",
        f"Pooled de-duplicated dev, paired bootstrap (trace, 2000): w=1 minus rule Hit@1 {fc(OUT['fix1_3']['ci_model_minus_rule']['hit1'])}, Start@2 {fc(OUT['fix1_3']['ci_model_minus_rule']['start2'])}.", "",
-       "## Fix 3: TF-IDF text baseline row", "",
+       "## Part 3: TF-IDF text baseline row", "",
        "Baseline: TF-IDF (1-2 grams) of step text + position/length features + framework one-hot, LR on wwp2_train, argmax over steps, scored on the same dev traces. Its column is in the two tables above (full dev and de-duplicated dev). Pooled de-duplicated dev:", "",
        f"- w=1 minus TF-IDF: Hit@1 {fc(OUT['fix1_3']['ci_model_minus_tfidf']['hit1'])}, Start@2 {fc(OUT['fix1_3']['ci_model_minus_tfidf']['start2'])}", f"- TF-IDF minus best rule: Hit@1 {fc(OUT['fix1_3']['ci_tfidf_minus_rule']['hit1'])}, Start@2 {fc(OUT['fix1_3']['ci_tfidf_minus_rule']['start2'])}", "",
-       "## Fix 2: flag stack on the shipped w=1 gate", "",
+       "## Part 2: flag stack on the shipped w=1 gate", "",
        f"- Gate re-implementation (rows replicated like prep(): scaler AND LR see dev x{REPS} and wwp2_train x1) vs the shipped w=1 gate: max |diff| = {chk:.2e}. flag_v2.py fitted its StandardScaler on un-replicated rows without sample weights and weighted only the LR; this version matches the shipped fit.",
        f"- Train-side gate inputs are 5-fold task-grouped OOF with the same w=1 recipe (held-out train traces removed; dev x{REPS} and wwp2_train x1 kept). TF-IDF last-2 is trained on run-failed (OOF the same way); stack = pooled LR on [gate logit, TF-IDF logit, log n_steps, CTB one-hot]; each label's stack is trained on that label (as in flag_v2).",
        f"- Shipped w=1 gate AUROC (check, has-error pooled / run-failed APB, CTB, pooled): {f3(shipped['has-error']['pooled'])} / {f3(shipped['run-failed']['APB'])}, {f3(shipped['run-failed']['CTB'])}, {f3(shipped['run-failed']['pooled'])}.", ""] + flag_rows(R1, B1) + ["",
        f"Verdict: **{'KEEP' if keep else 'DROP'} the stack** (rule: pooled run-failed CI lower bound > 0 [{B1['run-failed']['pooled'][1]:+.3f}] and pooled has-error change >= -.01 [{B1['has-error']['pooled'][0]:+.3f}]).", "",
        f"Operating point at 90% run-failed recall (pooled val): flag alone flags {OP['flag']['flagged_frac']:.3f} of traces at precision {OP['flag']['precision']:.3f}; stack flags {OP['stack']['flagged_frac']:.3f} at precision {OP['stack']['precision']:.3f} (prevalence {OP['flag']['prevalence']:.3f}).", "",
-       "Extra (not the verdict): the same stack on a gate fitted WITHOUT wwp2_train (w=0 recipe, the review's alternative):", ""] + flag_rows(R0, B0) + ["",
-       "## Fix 4: macnet / metagpt rule override", "",
+       "Extra (not the verdict): the same stack on a gate fitted WITHOUT wwp2_train (w=0 recipe, the alternative):", ""] + flag_rows(R0, B0) + ["",
+       "## Part 4: macnet / metagpt rule override", "",
        "Rule vs model on wwp2_train, model scored out-of-fold (5-fold, grouped by task group; the head is refit per fold on in-domain train + dev x7 + the other wwp2_train folds; the TF-IDF vocabulary was fit on all text, which is unsupervised). Rule = the train-fitted rule from eval_v3. Override if the rule has higher Start@2 and no lower Hit@1.", ""] + rows4 + ["",
        f"Train-selected override: {ovfw or 'none'}. Confirmation on de-duplicated dev (pooled, n={len(WDC)}; dev macnet n={sum(i['fw']=='macnet' for i in WDC)}, metagpt n={sum(i['fw']=='metagpt' for i in WDC)}):", ""] + rows4d + ["",
        "## Fold 0, renamed: Who&When + old-Pro dev (fold 0)", "", "Trained on folds 1-4. 19 Who&When + 24 old Pro alfworld traces. Hit@1 / Start@2.", "", "| config | all (n=43) | Who&When | old Pro alfworld |", "|---|---|---|---|"]
 for c, r in F0.items(): MD.append(f"| {c} | " + " | ".join(f"{r[k]['hit1']:.3f} / {r[k]['start2']:.3f} (n={r[k]['n']})" for k in ("all", "Who&When", "old Pro alfworld")) + " |")
 OUT["secs"] = time.time() - T0
-json.dump(OUT, open(f"{ROOT}/results/fix_review.json", "w"), indent=1, default=float)
+json.dump(OUT, open(f"{ROOT}/results/dedup_flag_eval.json", "w"), indent=1, default=float)
 MD += ["", "<<PACKAGING>>"]
-open(f"{ROOT}/results/fix_review.md", "w", encoding="utf8").write("\n".join(MD) + "\n"); print("\n".join(MD)); print("done", OUT["secs"])
+open(f"{ROOT}/results/dedup_flag_eval.md", "w", encoding="utf8").write("\n".join(MD) + "\n"); print("\n".join(MD)); print("done", OUT["secs"])

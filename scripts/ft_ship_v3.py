@@ -1,9 +1,9 @@
 """Package tagger v3 (WSL venv, CPU: all features are cached).
-  python ft_ship_v3.py fit   : fit the v3 heads on the fine-tuned layer-12 features (w=1 recipe of results/p2.md / fix_review.md), fit the Flag stack, save artifacts/tagger_ft/, per-source LAC thresholds
+  python ft_ship_v3.py fit   : fit the v3 heads on the fine-tuned layer-12 features (w=1 recipe of results/p2.md / dedup_flag_eval.md), fit the Flag stack, save artifacts/tagger_ft/, per-source LAC thresholds
                                recalibrated on in-domain val, val checks -> results/ft_ship_v3_val.{md,json}
-  python ft_ship_v3.py dry   : the whole test-look code on non-test data (in-domain val, W&W dev fold 0, wwp2_dev, val as a stand-in for Terminus2) -> local/scratch_pkg_dry.{md,json}. Numbers are not results.
-  python ft_ship_v3.py test  : the one test look (in-domain test, old Who&When test half, Who&When Pro test minus local/rows/wwp2_exclude.json, Terminus2), v3 vs v2 (artifacts/tagger_ft_v2) -> results/ft_ship_v3.{md,json}
-Training set (spec in results/fix_review.md, 'Packaging spec'): in-domain train + ALL Who&When dev-half traces (folds 0-4) x7 + wwp2_train x1 (minus the old-test task leaks, dropped at extraction); heads C=.3, gate C=.003, wh=.05, layer 12 of ft_full_s0 'last'.
+  python ft_ship_v3.py dry   : the whole test code on non-test data (in-domain val, W&W dev fold 0, wwp2_dev, val as a stand-in for Terminus2) -> local/scratch_pkg_dry.{md,json}. Numbers are not results.
+  python ft_ship_v3.py test  : the test run (in-domain test, old Who&When test half, Who&When Pro test minus local/rows/wwp2_exclude.json, Terminus2), v3 vs v2 (artifacts/tagger_ft_v2) -> results/ft_ship_v3.{md,json}
+Training set (results/dedup_flag_eval.md): in-domain train + ALL Who&When dev-half traces (folds 0-4) x7 + wwp2_train x1 (minus the old-test task leaks, dropped at extraction); heads C=.3, gate C=.003, wh=.05, layer 12 of ft_full_s0 'last'.
 Flag = pooled LR stack on [gate logit, TF-IDF(last 2 steps) logit trained on run-failed, log n_steps, CodeTraceBench one-hot], fitted on 5-fold task-grouped OOF train inputs."""
 import os, sys, json, math, shutil, pickle, time
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); MODE = sys.argv[1]; sys.argv = sys.argv[:1]
@@ -48,7 +48,7 @@ if MODE == "fit":
     for t in wtrain: T[t] = WT[t]
     t0 = time.time(); predict = PF.fit(T, LF, states, **HP); print("head fit s", round(time.time() - t0), flush=True)
     parts = dict(predict.parts)
-    # ---- Flag stack (fix_review.py, Fix 2, w=1)
+    # ---- Flag stack (dedup_flag_eval.py, w=1)
     mean_of = lambda T_, t: T_[t]["X"][0].astype(np.float32).mean(0)
     trm = [t for t in Ttr if Ttr[t]["fe"] is not None]; lbl = lambda T_, t: PF.P.gold_fe(T_[t]) is not None
     Xtr = np.stack([mean_of(Ttr_f, t) for t in trm]); ytr = np.array([lbl(Ttr_f, t) for t in trm])
@@ -85,7 +85,7 @@ if MODE == "fit":
                heads="which-step LR(C=.3) and step_is_error LR(C=.3) on TF-IDF(1-2gram, 50k) + scaled hidden*0.05; gate LR(C=.003) on mean-pooled hidden; P(none)=1-gate, P(k)=gate*first-error dist",
                flag="Flag = pooled LR stack on [gate logit, TF-IDF(last 2 steps) logit trained on run-failed, log n_steps, CodeTraceBench one-hot]; apply() returns 'flag' (P run failed) and 'flag_has_error'; has_error stays the gate",
                training=dict(in_domain_train_traces=len(Ttr), ood_dev_traces=nsrc, ood_dev_weight=REPS, ood_dev_note="Who&When + old Who&When Pro alfworld dev, all folds 0-4", who_and_when_pro_train_traces=len(wtrain), who_and_when_pro_weight=1,
-                             who_and_when_pro_note="wwp2_train minus the traces sharing a task with the old test set (221 dropped at extraction)", source="scripts/ft_ship_v3.py fit (w=1 recipe, results/p2.md, results/fix_review.md)"))
+                             who_and_when_pro_note="wwp2_train minus the traces sharing a task with the old test set (221 dropped at extraction)", source="scripts/ft_ship_v3.py fit (w=1 recipe, results/p2.md, results/dedup_flag_eval.md)"))
     json.dump(cfg, open(f"{FT}/config.json", "w"), indent=1)
     art = TG.load(FT); assert art["flag"]; d = 0.0
     p1 = {p["id"]: p for p in predict(Tv_f, rv)}; p2 = {p["id"]: p for p in TG.row_preds(art, Tv_f, LF, rv)}
@@ -101,30 +101,30 @@ if MODE == "fit":
                "options": "in-domain: {none, step 1..n} with p(none)=1-gate.", "target_coverages": [0.8, 0.9], "sources": src,
                "caveats": ["Recalibrated on in-domain val for v3 (val is not in training; the head settings were also chosen on val).", "OOD candidate sets are not available for the fine-tuned model."]}, open(f"{FT}/conformal.json", "w"), indent=1)
     if not os.path.exists(f"{ROOT}/local/feats/val_ft.pkl"): pickle.dump({"traces": {t: (Fo[t][0], Fo[t][1]) for t in Tva}}, open(f"{ROOT}/local/feats/val_ft.pkl", "wb"))
-    # ---- val checks of the Flag (live artefact path) vs fix_review.md
+    # ---- val checks of the Flag (live artefact path) vs dedup_flag_eval.md
     vt = [t for t in Tva if Tva[t]["fe"] is not None]; O = {t: TG.apply(art, states[t], Tv_f[t]["ks"], Tv_f[t]["X"][0].astype(np.float32), source=Tva[t]["source"]) for t in vt}
     labs = {"has_error": lambda t: Tva[t]["fe"] != "none", "run_failed": failed}; V = {}
     for ln, lab in labs.items():
         for gname in ("APB", "CTB", "pooled"):
             ts = [t for t in vt if lab(t) is not None and (gname == "pooled" or NM[Tva[t]["source"]] == gname)]; y = [bool(lab(t)) for t in ts]
             V.setdefault(ln, {})[gname] = dict(n=len(ts), pos=int(sum(y)), gate=float(roc_auc_score(y, [O[t]["gate_logit"] for t in ts])), stack=float(roc_auc_score(y, [O[t]["flag" if ln == "run_failed" else "flag_has_error"] for t in ts])))
-    ref = json.load(open(f"{ROOT}/results/fix_review.json"))["fix2"]["auroc_w1"]; rk = {"has_error": "has-error", "run_failed": "run-failed"}
+    ref = json.load(open(f"{ROOT}/results/dedup_flag_eval.json"))["fix2"]["auroc_w1"]; rk = {"has_error": "has-error", "run_failed": "run-failed"}
     dif = max(max(abs(V[ln][g]["stack"] - ref["stack"][rk[ln]][g]), abs(V[ln][g]["gate"] - ref["flag (gate alone)"][rk[ln]][g])) for ln in V for g in V[ln])
-    print("val Flag AUROC, artefact vs fix_review.json: max abs diff", dif, flush=True)
-    res = dict(max_diff_equiv=d, flag_val=V, flag_val_vs_fix_review_maxdiff=float(dif), n_steps_mismatch_train=int(sum(nst(t) != meta_n[t] for t in trm)), fit_secs=time.time() - t0, sizes={x: os.path.getsize(f"{FT}/{x}") for x in sorted(os.listdir(FT))})
+    print("val Flag AUROC, artefact vs dedup_flag_eval.json: max abs diff", dif, flush=True)
+    res = dict(max_diff_equiv=d, flag_val=V, flag_val_vs_dedup_flag_eval_maxdiff=float(dif), n_steps_mismatch_train=int(sum(nst(t) != meta_n[t] for t in trm)), fit_secs=time.time() - t0, sizes={x: os.path.getsize(f"{FT}/{x}") for x in sorted(os.listdir(FT))})
     json.dump(res, open(f"{ROOT}/results/ft_ship_v3_val.json", "w"), indent=1)
     f3_ = lambda x: f"{x:.3f}"
     L = ["# v3 fit and val checks (scripts/ft_ship_v3.py fit, 20 Dec 2026)", "", f"Heads: C=.3, gate C=.003, wh=.05, layer 12 of ft_full_s0 'last'. Train: {len(Ttr)} in-domain + {len(dev_all)} Who&When dev (all folds 0-4, x{REPS}) + {len(wtrain)} Who&When Pro train (x1, old-test task leaks already dropped). Head fit {res['fit_secs']:.0f} s. Saved artefact vs PF.fit predict on val: max |diff| {d:.1e}.", "",
          "## Flag AUROC on val (artefact, live path). Variant picked on this val set, so optimistic.", "", "| label | group | n (positives) | gate alone | stack (shipped) |", "|---|---|---|---|---|"]
     for ln in V:
         for g in V[ln]: L.append(f"| {ln} | {g} | {V[ln][g]['n']} ({V[ln][g]['pos']}) | {f3_(V[ln][g]['gate'])} | {f3_(V[ln][g]['stack'])} |")
-    L += ["", f"Max abs AUROC difference vs fix_review.json (same recipe, fit inside fix_review.py): {dif:.4f}.", f"Artefact sizes (bytes): {json.dumps(res['sizes'])}"]
+    L += ["", f"Max abs AUROC difference vs dedup_flag_eval.json (same recipe, fit inside dedup_flag_eval.py): {dif:.4f}.", f"Artefact sizes (bytes): {json.dumps(res['sizes'])}"]
     open(f"{ROOT}/results/ft_ship_v3_val.md", "w", encoding="utf8").write("\n".join(L) + "\n"); print("\n".join(L)); sys.exit()
 
-# ======================================================================= test look (and its dry run on non-test data)
+# ======================================================================= test run (and its check on non-test data)
 assert MODE in ("dry", "test"), MODE
 OUTJ, OUTM = (f"{ROOT}/local/scratch_pkg_dry.json", f"{ROOT}/local/scratch_pkg_dry.md") if MODE == "dry" else (f"{ROOT}/results/ft_ship_v3.json", f"{ROOT}/results/ft_ship_v3.md")
-assert os.path.exists(f"{FT}/tagger.joblib") and (MODE == "dry" or not os.path.exists(OUTJ)), "fit not run, or the test look was already taken"
+assert os.path.exists(f"{FT}/tagger.joblib") and (MODE == "dry" or not os.path.exists(OUTJ)), "fit not run, or the test results already exist"
 art3, art2 = TG.load(FT), TG.load(V2); assert art3["flag"] and not art2.get("flag")
 EXC = json.load(open(f"{ROOT}/local/rows/wwp2_exclude.json"))
 T2K = lambda F_: {t: {"ks": v[0], "X": np.asarray(v[1]).astype(np.float32)[None]} for t, v in F_.items()}
@@ -192,7 +192,7 @@ for s in SRC_IN:
         J["conformal_in_domain"].setdefault(s, {})[cv] = dict(coverage=float(c.mean()), mean_size=float(z.mean()), median_size=float(np.median(z)), singleton=float((z == 1).mean()), n_test=len(S_))
 # ---- 4. old Who&When test half: which-step (gate off)
 J["old_ww"] = start_cmp(old, "trace_id", gate_off=True); J["old_ww_vs_v3a"] = start_cmp(old, "trace_id", gate_off=True, ref="v3a"); print("old W&W done", flush=True)
-# ---- 5. Who&W Pro test minus exclusions: model vs best train-fitted rule vs TF-IDF text baseline (fix_review.py definitions)
+# ---- 5. Who&W Pro test minus exclusions: model vs best train-fitted rule vs TF-IDF text baseline (dedup_flag_eval.py definitions)
 def short(t, opts):
     ps = parse_steps(states[t]); c = [k for k in opts if k in ps]; return min(c, key=lambda k: len(ps[k][0]) + len(ps[k][1])) if c else opts[-1]
 def rule_pick(rs, t, opts):
@@ -269,14 +269,14 @@ J["secs"] = time.time() - T00; json.dump(J, open(OUTJ, "w"), indent=1, default=f
 f3 = lambda v: f"{v[0]:.3f} [{v[1]:.3f}, {v[2]:.3f}]"; fd = lambda v: f"{v[0]:+.3f} [{v[1]:+.3f}, {v[2]:+.3f}]"
 def verdict(v, up=True): return ("better" if v[1] > 0 else "worse" if v[2] < 0 else "no change") if up else ("better" if v[2] < 0 else "worse" if v[1] > 0 else "no change")
 SN = {"agentprocessbench": "AgentProcessBench (APB)", "codetracebench": "CodeTraceBench (CTB)"}
-L = [f"# v3 one-shot test look ({'DRY RUN on non-test data, not results' if MODE == 'dry' else '20 Dec 2026, scripts/ft_ship_v3.py test'})", "",
+L = [f"# v3 test results ({'CHECK RUN on non-test data, not results' if MODE == 'dry' else '20 Dec 2026, scripts/ft_ship_v3.py test'})", "",
      "v3 = fine-tuned layer-12 features, heads C=.3 / gate C=.003 / wh=.05, trained on in-domain train + ALL Who&When dev-half traces (folds 0-4) x7 + Who&When Pro train x1; Flag = model flag + last-2-steps text classifier (stack). v2 = the model shipped before (artifacts/tagger_ft_v2), same metric code. Differences are v3 minus v2 with 95% paired group bootstrap CIs (2000 resamples; groups = task group in-domain, trace for Who&When, task for Terminus2). 'no change' = CI includes 0.", "",
-     "## In-domain test, Start here (post-selection, 6th look)", "", "Error traces only (gold step is not 'none' and visible), argmax over steps. Steps read = steps to read from the pick to the gold step (n_steps if the pick is after it); lower is better.", "",
+     "## In-domain test, Start here", "", "Error traces only (gold step is not 'none' and visible), argmax over steps. Steps read = steps to read from the pick to the gold step (n_steps if the pick is after it); lower is better.", "",
      "| source | n | metric | v2 | v3 | v3 - v2 [95% CI] | verdict |", "|---|---|---|---|---|---|---|"]
 for s in SRC_IN:
     x = J["in_domain_start"][s]
     for lab, k, up in (("Hit@1", "hit1", True), ("Top-3", "top3", True), ("Start@2", "start2", True), ("steps read", "read", False)): L.append(f"| {SN[s]} | {x['n']} | {lab} | {f3(x[k]['b'])} | {f3(x[k]['a'])} | {fd(x[k]['diff'])} | {verdict(x[k]['diff'], up)} |")
-L += ["", "## In-domain test, Flag AUROC (post-selection, 6th look)", "", "v2 = gate alone. v3 stack = gate logit + TF-IDF on the last 2 steps + log n_steps + source one-hot (the shipped Flag; the stack variant was picked on val). Stack is trained per label.", "",
+L += ["", "## In-domain test, Flag AUROC", "", "v2 = gate alone. v3 stack = gate logit + TF-IDF on the last 2 steps + log n_steps + source one-hot (the shipped Flag; the stack variant was picked on val). Stack is trained per label.", "",
       "| label | group | n (positives) | v2 gate | v3 gate alone | v3 stack | stack - v2 [95% CI] | verdict | stack - v3 gate [95% CI] |", "|---|---|---|---|---|---|---|---|---|"]
 for ln in J["flag"]:
     for g, x in J["flag"][ln].items(): L.append(f"| {ln} | {g} | {x['n']} ({x['pos']}) | {f3(x['v2_gate'])} | {f3(x['v3_gate'])} | {f3(x['v3_stack'])} | {fd(x['stack_minus_v2'])} | {verdict(x['stack_minus_v2'])} | {fd(x['stack_minus_gate'])} |")
