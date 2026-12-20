@@ -81,7 +81,7 @@ if MODE == "fit":
                          n_train_run_failed=len(tl), n_train_has_error=len(he))
     os.makedirs(FT, exist_ok=True); joblib.dump(parts, f"{FT}/tagger.joblib", compress=3); shutil.copyfile(f"{CK}/last/lora.pt", f"{FT}/lora.pt")
     cfg = json.load(open(f"{V2}/config.json")); nsrc = {s: sum(Tdev[t]["source"] == s for t in dev_all) for s in ("who_and_when", "who_and_when_pro")}
-    cfg.update(version="v3", hidden_weight=HP["wh"], head_C=HP["C"], gate_C=HP["CG"], sklearn=sklearn.__version__,
+    cfg.update(version="v3", hidden_weight=HP["wh"], head_C=HP["C"], gate_C=HP["CG"], sklearn={"version": sklearn.__version__},
                heads="which-step LR(C=.3) and step_is_error LR(C=.3) on TF-IDF(1-2gram, 50k) + scaled hidden*0.05; gate LR(C=.003) on mean-pooled hidden; P(none)=1-gate, P(k)=gate*first-error dist",
                flag="Flag = pooled LR stack on [gate logit, TF-IDF(last 2 steps) logit trained on run-failed, log n_steps, CodeTraceBench one-hot]; apply() returns 'flag' (P run failed) and 'flag_has_error'; has_error stays the gate",
                training=dict(in_domain_train_traces=len(Ttr), ood_dev_traces=nsrc, ood_dev_weight=REPS, ood_dev_note="Who&When + old Who&When Pro alfworld dev, all folds 0-4", who_and_when_pro_train_traces=len(wtrain), who_and_when_pro_weight=1,

@@ -22,5 +22,5 @@
   "ood_dev_weight": 7,
   "source": "probe_final PF config + probe_p2 V3 recipe"
  },
- "sklearn": "1.9.1"
+ "sklearn": {"version": "1.9.1"}
 }

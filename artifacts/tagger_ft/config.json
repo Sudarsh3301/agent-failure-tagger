@@ -26,7 +26,7 @@
   "who_and_when_pro_note": "wwp2_train minus the traces sharing a task with the old test set (221 dropped at extraction)",
   "source": "scripts/ft_ship_v3.py fit (w=1 recipe, results/p2.md, results/fix_review.md)"
  },
- "sklearn": "1.9.1",
+ "sklearn": {"version": "1.9.1"},
  "adapter": "lora.pt",
  "adapter_source": "seed-0 fine-tune, 2 full passes (scripts/run_ft_full.sh)",
  "conv": "fla_triton",
