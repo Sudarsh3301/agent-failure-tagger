@@ -5,17 +5,17 @@
  "ctb_firstk_coverage": 0.786096256684492,
  "ctb_firstk_mean_size": 15.229946524064172,
  "ctb_reading_factor": 4.169838945827233,
- "val": {
-  "APB val": {
-   "n": 69,
-   "model": 0.6231884057971014,
-   "rule": 0.43478260869565216,
+ "test_rules": {
+  "APB": {
+   "n": 111,
+   "model": 0.4954954954954955,
+   "rule": 0.34234234234234234,
    "rule_name": "keyword rule"
   },
-  "CTB val": {
-   "n": 55,
-   "model": 0.4727272727272727,
-   "rule": 0.14545454545454545,
+  "CTB": {
+   "n": 137,
+   "model": 0.45255474452554745,
+   "rule": 0.11678832116788321,
    "rule_name": "keyword rule"
   }
  },

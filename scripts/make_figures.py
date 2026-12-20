@@ -21,13 +21,9 @@ else:
     v3 = J("results/ft_ship_v3.json")
     conf = v3["conformal_in_domain"]["codetracebench"]["0.8"]   # v3 short list on test, 80% target
     firstk = next(v for k, v in J("results/conformal.json")["in_domain_persource_cal"]["0.2"]["codetracebench"].items() if k.startswith("first-k"))
-    ev = J("results/eval_v3.json")["start"]   # validation set: model and simple rules, error traces only
-    rules = ["first step", "last step", "best constant", "keyword rule"]
-    val = {}
-    for src in ("APB val", "CTB val"):
-        best = max(rules, key=lambda r: ev[r][src]["hit1"])
-        val[src] = dict(n=int(ev["model (fine-tuned feats)"][src]["n"]), model=ev["model (fine-tuned feats)"][src]["hit1"],
-                        rule=ev[best][src]["hit1"], rule_name=best)
+    rt = J("results/rules_test.json")   # in-domain test error traces: v3 and the simple rules (scripts/rules_test.py)
+    val = {src: dict(n=rt["v3"][src]["n"], model=rt["v3"][src]["hit1"], rule=rt["rules"][rt["best_rule_by_hit1"][src]][src]["hit1"],
+                     rule_name=rt["best_rule_by_hit1"][src]) for src in ("APB", "CTB")}
     rf = v3["flag"]["run_failed"]
     refit = J("results/ft_refit.json")["point"]   # short 600-trace run (its own heads = the "old scoring layer" bar)
     refit_full = J("results/ft_full_refit.json")["point"]   # full 2-pass run, heads refit
@@ -38,7 +34,7 @@ else:
         "ctb_firstk_coverage": firstk["coverage"],
         "ctb_firstk_mean_size": firstk["mean_size"],
         "ctb_reading_factor": firstk["mean_size"] / conf["mean_size"],
-        "val": val,
+        "test_rules": val,
         "flag_run_failed": {k: dict(n=rf[k]["n"], v2=rf[k]["v2_gate"][0], v3=rf[k]["v3_stack"][0]) for k in ("pooled", "CTB")},
         "t2_step_auroc": v3["t2"]["metrics"]["v3"]["all"]["step_is_error"]["auroc"][0],
         "t2_n_steps": v3["t2"]["metrics"]["v3"]["all"]["step_is_error"]["n"],
@@ -63,11 +59,11 @@ def style(ax, c):
         s.set_visible(False)
 
 
-def save(fig, name, theme, c, note, size):
+def save(fig, name, theme, c, note, size, top=1.0):
     note = textwrap.fill(note, 125)
     bottom = (0.17 * (note.count("\n") + 1) + 0.05) / size[1]
     fig.text(0.01, 0.03, note, color=c["muted"], fontsize=9, va="bottom")
-    fig.tight_layout(rect=(0, bottom, 1, 1))
+    fig.tight_layout(rect=(0, bottom, 1, top))
     fig.savefig(os.path.join(ROOT, f"assets/{name}-{theme}.png"), facecolor=c["bg"])
     plt.close(fig)
 
@@ -88,8 +84,8 @@ def hbars(name, rows, xmax, fmt, scale_note, size=(8, 1.75), title=None):
         ax.tick_params(axis="y", colors=c["fg"], labelsize=12, length=0)
         ax.xaxis.set_visible(False)
         if title:
-            ax.set_title(title, color=c["fg"], fontsize=14, fontweight="bold", loc="left")
-        save(fig, name, theme, c, scale_note, size)
+            fig.text(0.01, 0.97, title, color=c["fg"], fontsize=14, fontweight="bold", va="top")
+        save(fig, name, theme, c, scale_note, size, top=0.86 if title else 1.0)
 
 
 def grouped(name, groups, series, ymax, fmt, title, note, size=(8, 3.4), hline=None, ylabel=None):
@@ -107,7 +103,7 @@ def grouped(name, groups, series, ymax, fmt, title, note, size=(8, 3.4), hline=N
                         color=c["accent"] if res else c["muted"], fontsize=13, fontweight="bold" if res else "normal")
         if hline is not None:
             ax.axhline(hline, color=c["muted"], lw=1, ls="--")
-            ax.text(len(groups) - 0.45, hline + ymax * 0.012, "chance 0.5", color=c["muted"], fontsize=9, ha="right")
+            ax.text(len(groups) - 0.45, hline + ymax * 0.03, "chance 0.5", color=c["muted"], fontsize=9, ha="right")
         ax.set_xticks(range(len(groups))); ax.set_xticklabels(groups)
         ax.set_ylim(0, ymax)
         ax.tick_params(axis="x", colors=c["fg"], labelsize=11, length=0)
@@ -124,59 +120,43 @@ fac = H["ctb_reading_factor"]
 
 # 1. Scoreboard: steps a reviewer reads to find the first error (CodeTraceBench test, 80% target).
 hbars("scoreboard",
-      [("Agent Failure Tagger v3 short list", H["ctb_set_mean_size"], True),
+      [("Agent Failure Tagger short list", H["ctb_set_mean_size"], True),
        ("Reading from the top", H["ctb_firstk_mean_size"], False)],
       22, lambda v: f"{v:.1f} steps",
-      f"Steps a reviewer reads per run to find the first error, fewer is better. {H['ctb_n']} CodeTraceBench test runs, 80% coverage target. "
-      f"Coverage reached: short list {pct(H['ctb_set_coverage'])}, reading from the top {pct(H['ctb_firstk_coverage'])}.",
-      size=(8, 2.2), title=f"The tagger cuts reading about {fac:.0f}x")
+      f"Steps a reviewer reads per run, fewer is better. Both find the first error in about 3 of 4 runs ({pct(H['ctb_set_coverage'])} and {pct(H['ctb_firstk_coverage'])}). "
+      f"{H['ctb_n']} coding-agent test runs.",
+      size=(8, 2.2), title=f"{fac:.0f}x less reading to find the first error")
 
-# 2. Start here against the best simple rule (validation set: rule numbers exist only there).
-V = H["val"]
-grouped("shortlist", [f"AgentProcessBench (n={V['APB val']['n']})", f"CodeTraceBench (n={V['CTB val']['n']})"],
-        [("Best simple rule", [V["APB val"]["rule"], V["CTB val"]["rule"]], False),
-         ("Agent Failure Tagger", [V["APB val"]["model"], V["CTB val"]["model"]], True)],
-        0.85, pct, "Start here vs simple rules (validation set)",
-        "Share of failed runs where the first guess is the exact first bad step (Hit@1), validation set. "
-        "Best simple rule for both sources: the first step that mentions an error.")
+# 2. Start here against the best simple rule (test set, error traces; scripts/rules_test.py).
+V = H["test_rules"]
+RN = {"keyword rule": "the first step that mentions an error"}
+names = {V[k]["rule_name"] for k in V}
+rule_txt = RN.get(names.pop(), "the best rule") if len(names) == 1 else "the best rule per source"
+grouped("shortlist", [f"AgentProcessBench (n={V['APB']['n']})", f"CodeTraceBench (n={V['CTB']['n']})"],
+        [("Best simple rule", [V["APB"]["rule"], V["CTB"]["rule"]], False),
+         ("Agent Failure Tagger", [V["APB"]["model"], V["CTB"]["model"]], True)],
+        0.85, pct, "Its first guess is right far more often than a simple rule",
+        "Share of failed test runs where the first guess is the exact first bad step (test set). "
+        f"Best simple rule on both: {rule_txt}.")
 
-# 3. Flag: run-failed AUROC, v2 against v3 (test), with Terminus2 zero-shot in a second panel.
+# 3. Flag: run-failed AUROC, previous version against v3 (test). 4. Terminus2 zero-shot step ranking.
 F = H["flag_run_failed"]
-for theme, c in THEMES.items():
-    size = (8, 3.4)
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=size, dpi=200, gridspec_kw=dict(width_ratios=[2.1, 1]))
-    fig.patch.set_facecolor(c["bg"]); style(a1, c); style(a2, c)
-    grp = [("Both pooled", "pooled"), ("CodeTraceBench", "CTB")]
-    w = 0.38
-    for i, (nm, key, res) in enumerate([("v2", "v2", False), ("v3 Flag", "v3", True)]):
-        xs = [g + (i - 0.5) * w for g in range(2)]
-        vals = [F[k][key] for _, k in grp]
-        bars = a1.bar(xs, vals, width=w * 0.92, color=c["accent"] if res else c["ref"], label=nm)
-        for b, v in zip(bars, vals):
-            a1.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", color=c["accent"] if res else c["muted"],
-                    fontsize=13, fontweight="bold" if res else "normal")
-    a1.axhline(0.5, color=c["muted"], lw=1, ls="--"); a1.text(1.78, 0.512, "chance 0.5", color=c["muted"], fontsize=9, ha="right"); a1.set_xlim(-0.6, 1.8)
-    a1.set_xticks(range(2)); a1.set_xticklabels([f"{g}\n(n={F[k]['n']})" for g, k in grp]); a1.set_ylim(0, 1.18)
-    a1.tick_params(axis="x", colors=c["fg"], labelsize=10, length=0); a1.yaxis.set_visible(False)
-    a1.set_title("Flagging failed runs (test)", color=c["fg"], fontsize=13, fontweight="bold", loc="left")
-    lg = a1.legend(frameon=False, fontsize=10, loc="upper left", ncol=2)
-    for t in lg.get_texts(): t.set_color(c["fg"])
-    bars = a2.bar([0], [H["t2_step_auroc"]], width=0.55, color=c["accent"])
-    a2.text(0, H["t2_step_auroc"] + 0.015, f"{H['t2_step_auroc']:.2f}", ha="center", color=c["accent"], fontsize=13, fontweight="bold")
-    a2.axhline(0.5, color=c["muted"], lw=1, ls="--"); a2.text(0.78, 0.512, "chance 0.5", color=c["muted"], fontsize=9, ha="right")
-    a2.set_xlim(-0.5, 0.8); a2.set_ylim(0, 1.18); a2.set_xticks([0]); a2.set_xticklabels(["Terminus2 steps\n(never trained on)"])
-    a2.tick_params(axis="x", colors=c["fg"], labelsize=10, length=0); a2.yaxis.set_visible(False)
-    a2.set_title("Ranking bad steps", color=c["fg"], fontsize=13, fontweight="bold", loc="left")
-    save(fig, "ranking", theme, c,
-         f"AUROC (0.5 = coin flip, 1.0 = perfect). Left: does the run fail, in-domain test, v2 model flag vs v3 Flag (model flag + last-2-steps text classifier). "
-         f"Right: a bad step ranked above a good one, zero-shot, {H['t2_n_steps']} Terminus2 steps.", size)
+grouped("flag", ["Both test sets pooled", "Coding agents (CodeTraceBench)"],
+        [("Previous version", [F["pooled"]["v2"], F["CTB"]["v2"]], False), ("Agent Failure Tagger v3", [F["pooled"]["v3"], F["CTB"]["v3"]], True)],
+        1.18, lambda v: f"{v:.2f}", "It tells failed runs from good ones better",
+        f"AUROC: how well the failure score ranks failed runs above good ones (0.5 = coin flip, 1.0 = perfect). Test runs: {F['pooled']['n']} pooled, {F['CTB']['n']} CodeTraceBench.",
+        hline=0.5)
+hbars("zeroshot", [("Agent Failure Tagger", H["t2_step_auroc"], True), ("Coin flip", 0.5, False)], 1.0, lambda v: f"{v:.2f}",
+      f"Chance a bad step is ranked above a good one, on Terminus2 ({H['t2_n_steps']:,} steps; never used in training). 0.5 = coin flip, 1.0 = perfect.",
+      size=(8, 2.2), title="It works on an agent framework it never saw")
 
-# 4. Fine-tune story (validation, lower is better; same scoring recipe in all three bars).
+# 5. Fine-tune story (validation, lower is better; same scoring recipe in all three bars).
 hbars("finetune",
       [("Before fine-tuning", H["val_nll_frozen"], False),
        ("Short run, old scoring layer", H["val_nll_ft_stale_heads"], False),
        ("Full run, scoring layer retrained", H["val_nll_ft_refit"], True)],
       2.4, lambda v: f"{v:.2f}",
-      "How wrong its confidence is on 176 validation runs (log-loss, lower is better).", size=(8, 2.2))
+      "How far off its confidence is, lower is better. 176 validation runs.", size=(8, 2.4),
+      title="Retraining the scoring layer turned a worse fine-tune into a better one")
 
 print(json.dumps(H, indent=1))

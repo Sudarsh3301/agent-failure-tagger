@@ -138,7 +138,7 @@ v3 is lower than v2 on Hit@1 and Top-3 here, and level on the rest (Hit@1 is bor
 
 ## Results of the previous model, v2 (test sets)
 
-These are the v2 results as scored on 19 Dec; the frozen tagger, baselines and Jev were not re-run for v3. The Hit@1 here is the older, stricter version (a miss when the top answer is "no error").
+These are the v2 results as scored on 19 Dec; the frozen tagger, baselines and Jev were not re-run for v3. The Hit@1 here is the older, stricter version (a miss when the top answer is "no error"). The simple rules (no model) were scored separately on the in-domain test split: `results/rules_test.md`.
 
 First-error Hit@1 with 95% group-bootstrap CIs. Full tables: `results/ft_ship_v2.md` (v2 against frozen) and `results/final_ship.md` (frozen tagger and baselines). "In-domain only" is the frozen recipe trained without any Who&When traces ("A" in the logs).
 
