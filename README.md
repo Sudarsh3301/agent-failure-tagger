@@ -198,7 +198,7 @@ The v2 (previous release) results, with the baselines and Jev, are in [MODEL_CAR
 ## What didn't work, and what I learned
 
 1. **A short fine-tune made the model worse until the scoring layer was retrained.** The first, short run raised validation log-loss from 1.68 to 2.01, because the scoring layer was still trained on the old features (step 3 above). With it retrained on the new features, the full run scores 1.52. After changing the backbone, refit everything that reads it before judging the change.
-2. **Giving the model full step text instead of clipped text did not help.** On validation, Start@2 changed by -.008 [-.081, +.065], no change. The model was trained on clipped input, so clipped input stays.
+2. **Giving the model full step text instead of clipped text did not help.** On validation, Start@2 changed by -.008 [-.081, +.065], no change. The model was trained on clipped input, so clipped input stays. (`results/p2e.md`)
 3. **Mixing the frozen and the fine-tuned model, or using several layers, gave no gain under cross-validation, so the simpler model ships.** A 0.7 / 0.3 mix scored -.020 [-.034, -.008] on pooled Start@2 against the fine-tuned model alone (+.016 [-.023, +.055] on the runs the fine-tune never saw). Three frozen layers instead of one gave +.014 [-.009, +.036]. Table: `results/cv_v3.md`; script: `scripts/experiments/cv_v3.py`.
 4. **Every alfagent trace in the new Who&When Pro release copies older data**, with the same task and step text overlap of 0.9 or more, so they are excluded from scoring (61 test traces).
 5. **A plain text baseline ties the model on Who&When Pro** (Start@2 +.015 [-.004, +.033] for v3), so that result is not claimed as model skill.
