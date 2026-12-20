@@ -137,9 +137,8 @@ grouped("shortlist", [f"AgentProcessBench (n={V['APB val']['n']})", f"CodeTraceB
         [("Best simple rule", [V["APB val"]["rule"], V["CTB val"]["rule"]], False),
          ("Agent Failure Tagger", [V["APB val"]["model"], V["CTB val"]["model"]], True)],
         0.85, pct, "Start here vs simple rules (validation set)",
-        "Share of failed runs where the first guess is the exact first bad step (Hit@1). Validation set, error traces only; simple-rule numbers "
-        "exist only on validation. Best rule: " + ", ".join(f"{k.split()[0]} {v['rule_name']}" for k, v in V.items()) +
-        ". Model is the fine-tuned-features run from results/eval_v3.md, trained on Who&When dev folds 1-4, not the final v3.")
+        "Share of failed runs where the first guess is the exact first bad step (Hit@1), validation set. "
+        "Best simple rule for both sources: the first step that mentions an error.")
 
 # 3. Flag: run-failed AUROC, v2 against v3 (test), with Terminus2 zero-shot in a second panel.
 F = H["flag_run_failed"]
@@ -164,8 +163,8 @@ for theme, c in THEMES.items():
     for t in lg.get_texts(): t.set_color(c["fg"])
     bars = a2.bar([0], [H["t2_step_auroc"]], width=0.55, color=c["accent"])
     a2.text(0, H["t2_step_auroc"] + 0.015, f"{H['t2_step_auroc']:.2f}", ha="center", color=c["accent"], fontsize=13, fontweight="bold")
-    a2.axhline(0.5, color=c["muted"], lw=1, ls="--"); a2.text(0, 0.512, "chance 0.5", color=c["bg"], fontsize=9, ha="center", bbox=dict(fc=c["muted"], ec="none", pad=1))
-    a2.set_xlim(-0.5, 0.5); a2.set_ylim(0, 1.18); a2.set_xticks([0]); a2.set_xticklabels(["Terminus2 steps\n(never trained on)"])
+    a2.axhline(0.5, color=c["muted"], lw=1, ls="--"); a2.text(0.78, 0.512, "chance 0.5", color=c["muted"], fontsize=9, ha="right")
+    a2.set_xlim(-0.5, 0.8); a2.set_ylim(0, 1.18); a2.set_xticks([0]); a2.set_xticklabels(["Terminus2 steps\n(never trained on)"])
     a2.tick_params(axis="x", colors=c["fg"], labelsize=10, length=0); a2.yaxis.set_visible(False)
     a2.set_title("Ranking bad steps", color=c["fg"], fontsize=13, fontweight="bold", loc="left")
     save(fig, "ranking", theme, c,
