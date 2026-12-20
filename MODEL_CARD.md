@@ -14,6 +14,8 @@ Two models ship, plus the previous v2 for comparison. Both use the backbone Kev-
 - **Fine-tuned tagger v3 (default; `--model ft`; `artifacts/tagger_ft/`; about 22 MB, of which the LoRA adapter is 20.5 MB).** The backbone has a LoRA fine-tune of its 12 layers. The heads were fitted again on the fine-tuned step vectors, with Who&When Pro training traces added, and the Flag stack was fitted on top. The previous version, v2 (previous release), has the same adapter and heads fitted without the Who&When Pro training traces and without the Flag stack. The logs and result files call the fine-tuned model "F-ft".
 - **Frozen tagger (`--model frozen`; `artifacts/tagger/`; 1.2 MB).** The same recipe on the unchanged backbone. The logs call it "F".
 
+The v3 model files are also on Hugging Face: [JoyboyXoXo/agent-failure-tagger](https://huggingface.co/JoyboyXoXo/agent-failure-tagger).
+
 Run it with `python scripts/tag_trace.py trace.json [--model ft|frozen]`. It needs the WSL venv and a GPU (see the README). The terms used here (Start here, Flag, Hit@1, step AUROC, NLL, gate, none-rate, short list) are explained in [Terms](#terms) at the end.
 
 ## Intended use

@@ -4,7 +4,7 @@
 
 ### Helps a reviewer / orchestrator find where an AI agent's run went wrong, so they read about 4x less.
 
-<img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"> <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB?style=flat-square"> <img alt="Model: 0.8B parameters" src="https://img.shields.io/badge/model-0.8B_parameters-6e7781?style=flat-square"> <img alt="Fine-tune: 20 MB" src="https://img.shields.io/badge/fine--tune-20_MB-0969da?style=flat-square"> <img alt="GPU: 6 GB" src="https://img.shields.io/badge/GPU-6_GB-2da44e?style=flat-square">
+<img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"> <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB?style=flat-square"> <img alt="Model: 0.8B parameters" src="https://img.shields.io/badge/model-0.8B_parameters-6e7781?style=flat-square"> <img alt="Fine-tune: 20 MB" src="https://img.shields.io/badge/fine--tune-20_MB-0969da?style=flat-square"> <img alt="GPU: 6 GB" src="https://img.shields.io/badge/GPU-6_GB-2da44e?style=flat-square"> <a href="https://huggingface.co/JoyboyXoXo/agent-failure-tagger"><img alt="Hugging Face model: JoyboyXoXo/agent-failure-tagger" src="https://img.shields.io/badge/%F0%9F%A4%97%20model-JoyboyXoXo%2Fagent--failure--tagger-yellow?style=flat-square"></a>
 
 <a href="#results">Results</a>&nbsp;·&nbsp;<a href="#what-i-changed-and-how-i-knew-it-got-better">How it works</a>&nbsp;·&nbsp;<a href="#quickstart">Quickstart</a>&nbsp;·&nbsp;<a href="MODEL_CARD.md">Model card</a>
 
@@ -213,6 +213,8 @@ On a Linux (or WSL) machine with an NVIDIA GPU (6 GB is enough). Install torch f
 pip install -r requirements.txt
 python scripts/tag_trace.py examples/sample_trace.json --model ft --source agentprocessbench --coverage 0.8
 ```
+
+The model files can also come from Hugging Face instead of `artifacts/tagger_ft/` in this repo: `hf download JoyboyXoXo/agent-failure-tagger --local-dir artifacts/tagger_ft` ([model repo](https://huggingface.co/JoyboyXoXo/agent-failure-tagger)).
 
 The model downloads the Kev-0.8B backbone from Hugging Face on first use. The output (`examples/sample_output.json`, values rounded here) says the run probably has an error, puts the first bad step at step 1, gives the Flag (probability the run failed) and a short list of steps to check:
 
