@@ -1,8 +1,8 @@
 # Agent Failure Tagger
 
-### Shows a reviewer where an AI agent's run went wrong, so they read about 4x less.
+### Helps a reviewer / orchestrator find where an AI agent's run went wrong, so they read about 4x less.
 
-AI agents work in steps, and one bad step can spoil the whole run. This model reads a finished run and says three things: how likely it is that the run failed, the **first bad step** (where it first went wrong), and a short list of steps to check. It is a small open model (0.8B parameters) with a 20 MB fine-tune, built and trained on one 6 GB laptop-class GPU.
+Agentic Traces tend to be a step wise execution flow, and one bad step can spoil the whole trajectory. This model reads a finished run and says three things: how likely it is that the run failed, the **first bad step** (where it first went wrong), and a short list of steps to check. It is a small open model (0.8B parameters) with a 20 MB fine-tune, built and trained on one 6 GB 3050 Desktop GPU.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/scoreboard-dark.png">
