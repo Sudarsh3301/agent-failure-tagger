@@ -1,0 +1,132 @@
+{
+ "source": "/mnt/d/repo/agent-failure-monitor/local/data/whowhen_pro_official/data/text.jsonl",
+ "traces_in": 6257,
+ "dropped": {
+  "gold_not_resolved": 4
+ },
+ "traces": {
+  "train": 4486,
+  "dev": 469,
+  "test": 1298
+ },
+ "groups": {
+  "train": 1872,
+  "dev": 208,
+  "test": 520
+ },
+ "dev_or_test_states_also_in_train": 0,
+ "frameworks": {
+  "alfagent": {
+   "n": 311,
+   "steps_median": 30.0,
+   "steps_p90": 30.0,
+   "tok_median": 1191,
+   "tok_p90": 1320,
+   "cut_rate": 0.0,
+   "gold_in_cut": 0,
+   "split": {
+    "train": 221,
+    "dev": 29,
+    "test": 61
+   }
+  },
+  "debate": {
+   "n": 445,
+   "steps_median": 6.0,
+   "steps_p90": 6.0,
+   "tok_median": 990,
+   "tok_p90": 1202,
+   "cut_rate": 0.0,
+   "gold_in_cut": 0,
+   "split": {
+    "train": 332,
+    "dev": 30,
+    "test": 83
+   }
+  },
+  "dylan": {
+   "n": 152,
+   "steps_median": 11.0,
+   "steps_p90": 11.0,
+   "tok_median": 1583,
+   "tok_p90": 1845,
+   "cut_rate": 0.0,
+   "gold_in_cut": 0,
+   "split": {
+    "train": 123,
+    "test": 20,
+    "dev": 9
+   }
+  },
+  "macnet": {
+   "n": 261,
+   "steps_median": 4.0,
+   "steps_p90": 4.0,
+   "tok_median": 652,
+   "tok_p90": 887,
+   "cut_rate": 0.0,
+   "gold_in_cut": 0,
+   "split": {
+    "test": 57,
+    "train": 176,
+    "dev": 28
+   }
+  },
+  "magentic-one": {
+   "n": 811,
+   "steps_median": 5.0,
+   "steps_p90": 11.0,
+   "tok_median": 444,
+   "tok_p90": 998,
+   "cut_rate": 0.0,
+   "gold_in_cut": 0,
+   "split": {
+    "train": 602,
+    "test": 155,
+    "dev": 54
+   }
+  },
+  "mathchat": {
+   "n": 920,
+   "steps_median": 4.0,
+   "steps_p90": 6.0,
+   "tok_median": 512,
+   "tok_p90": 738,
+   "cut_rate": 0.0,
+   "gold_in_cut": 0,
+   "split": {
+    "test": 178,
+    "train": 669,
+    "dev": 73
+   }
+  },
+  "metagpt": {
+   "n": 81,
+   "steps_median": 3.0,
+   "steps_p90": 3.0,
+   "tok_median": 669,
+   "tok_p90": 795,
+   "cut_rate": 0.0,
+   "gold_in_cut": 0,
+   "split": {
+    "train": 64,
+    "dev": 4,
+    "test": 13
+   }
+  },
+  "smolagents": {
+   "n": 3272,
+   "steps_median": 4.0,
+   "steps_p90": 8.0,
+   "tok_median": 645,
+   "tok_p90": 1397,
+   "cut_rate": 0.0,
+   "gold_in_cut": 0,
+   "split": {
+    "train": 2299,
+    "dev": 242,
+    "test": 731
+   }
+  }
+ }
+}

@@ -3,8 +3,8 @@ Stage 2: feature-shift + head-mismatch diagnostics, refit (a-ft) hidden-only and
 python ft_refit.py --extract-only ; python ft_refit.py   -> results/ft_refit.{md,json}. Val + fold 0 only; test halves never read; artifacts/ and existing results untouched."""
 import os, sys, json, time, pickle, argparse
 ap = argparse.ArgumentParser(); ap.add_argument("--ckpt-dir", default="~/afm/runs/ft_s0"); ap.add_argument("--tag", default="last"); ap.add_argument("--cap", type=int, default=8192)
-ap.add_argument("--extract-only", action="store_true"); ap.add_argument("--fla-conv", action="store_true", help="fla Triton conv (must match the run that trained the checkpoint)"); ap.add_argument("--out", default="ft_refit", help="results/<out>.{md,json}"); ARGS = ap.parse_args()
-D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); CK = os.path.expanduser(ARGS.ckpt_dir); FC = f"{CK}/feats_{ARGS.tag}_cap{ARGS.cap}.pkl"
+ap.add_argument("--extract-only", action="store_true"); ap.add_argument("--states-from", default=None, help="P2e: dir with rows_full2 (train/val/ood_dev.jsonl, trace_set.json); overrides states, restricts traces"); ap.add_argument("--suffix", default=""); ap.add_argument("--limit", type=int, default=0, help="extract a seeded random sample of N traces"); ap.add_argument("--fla-conv", action="store_true", help="fla Triton conv (must match the run that trained the checkpoint)"); ap.add_argument("--out", default="ft_refit", help="results/<out>.{md,json}"); ARGS = ap.parse_args()
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); CK = os.path.expanduser(ARGS.ckpt_dir); FC = f"{CK}/feats_{ARGS.tag}_cap{ARGS.cap}{ARGS.suffix}.pkl"
 sys.argv = sys.argv[:1]
 
 if ARGS.extract_only or not os.path.exists(FC):
@@ -34,6 +34,13 @@ if ARGS.extract_only or not os.path.exists(FC):
             if j > i: ks.append(k); V.append(h[i:j].mean(0))
         return ks, torch.stack(V).half().cpu().numpy()
     groups = {"train": list(Ttr), "dev": trn_dev + ood_dev, "val": sorted(Tva)}; feats, secs = {}, {}
+    if ARGS.states_from:
+        import random; SF = os.path.expanduser(ARGS.states_from); keep = set(json.load(open(f"{SF}/trace_set.json")))
+        for sp in ("train", "val", "ood_dev"):
+            for l in open(f"{SF}/{sp}.jsonl", encoding="utf8"): r = json.loads(l); states[r["_meta"]["trace_id"]] = r["state"]
+        groups = {g: [t for t in ids if t in keep] for g, ids in groups.items()}
+        if ARGS.limit:
+            allt = sorted(t for ids in groups.values() for t in ids); pick = set(random.Random(0).sample(allt, ARGS.limit)); groups = {g: [t for t in ids if t in pick] for g, ids in groups.items()}
     if os.path.exists(FC + ".part"): feats, secs = pickle.load(open(FC + ".part", "rb"))
     for g, ids in groups.items():
         t0 = time.time(); todo = [t for t in ids if t not in feats]

@@ -12,7 +12,7 @@
   "OBS_CHARS": 256
  },
  "hidden_weight": 0.05,
- "heads": "which-step LR(C=1) and step_is_error LR(C=1) on TF-IDF(1-2gram, 50k) + scaled hidden*0.05; gate LR(C=.01) on mean-pooled hidden; P(none)=1-gate, P(k)=gate*first-error dist",
+ "heads": "which-step LR(C=.3) and step_is_error LR(C=.3) on TF-IDF(1-2gram, 50k) + scaled hidden*0.05; gate LR(C=.003) on mean-pooled hidden; P(none)=1-gate, P(k)=gate*first-error dist",
  "training": {
   "in_domain_train_traces": 1322,
   "ood_dev_traces": {
@@ -20,12 +20,18 @@
    "who_and_when_pro": 140
   },
   "ood_dev_weight": 7,
-  "source": "final_fit.py recipe on fine-tuned features (scripts/ft_ship.py fit)"
+  "ood_dev_note": "Who&When + old Who&When Pro alfworld dev, all folds 0-4",
+  "who_and_when_pro_train_traces": 4265,
+  "who_and_when_pro_weight": 1,
+  "who_and_when_pro_note": "wwp2_train minus the traces sharing a task with the old test set (221 dropped at extraction)",
+  "source": "scripts/ft_ship_v3.py fit (w=1 recipe, results/p2.md, results/fix_review.md)"
  },
  "sklearn": "1.9.1",
  "adapter": "lora.pt",
  "adapter_source": "seed-0 fine-tune, 2 full passes (scripts/run_ft_full.sh)",
  "conv": "fla_triton",
  "head_C": 0.3,
- "gate_C": 0.003
+ "gate_C": 0.003,
+ "version": "v3",
+ "flag": "Flag = pooled LR stack on [gate logit, TF-IDF(last 2 steps) logit trained on run-failed, log n_steps, CodeTraceBench one-hot]; apply() returns 'flag' (P run failed) and 'flag_has_error'; has_error stays the gate"
 }

@@ -2,7 +2,7 @@
 Models: ft (default) = Kev-0.8B + LoRA fine-tune of its first 12 layers, heads refit on its features (artifacts/tagger_ft/); frozen = the frozen Kev-0.8B tagger (artifacts/tagger/).
 Formats (via render.py): normalized {"task", "steps": [{"actor","action","obs"}]}; messages (OpenAI-style list, or {"messages": [...]}; each assistant turn = one step);
 whowhen {"question", "history": [{"name"/"role","content"}]}.
-Prints {"has_error", "first_error_step", "first_error_dist", "step_error_probs", "n_steps"}. With --source S [--coverage 0.8|0.9] also candidate_steps, candidate_coverage,
+Prints {"has_error", "first_error_step", "first_error_dist", "step_error_probs", "n_steps"} (+ "flag", P(run failed), when the artifact has the Flag stack, the default ft model: pass --source for the CodeTraceBench input; without it the trace is treated as not CodeTraceBench). With --source S [--coverage 0.8|0.9] also candidate_steps, candidate_coverage,
 candidate_source (+ candidate_note for who_and_when*): LAC conformal sets, per-source thresholds from the model's conformal.json. The ft model has no out-of-domain sets (candidate_note says so;
 use --model frozen). Long traces: oldest tokens beyond 8192 are dropped (as in cache_feats.py)."""
 import os, sys, json, pickle, argparse
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tagger as TG, cache_feats as CF
 from render import render, steps_from_messages, _text
 
-FT_DIR = os.path.join(TG.ROOT, "artifacts", "tagger_ft"); DEFAULT_MODEL = "ft"   # ft: not worse than frozen on any test set (results/ft_ship.md)
+FT_DIR = os.path.join(TG.ROOT, "artifacts", "tagger_ft"); DEFAULT_MODEL = "ft"   # ft: not worse than frozen on any test set (results/ft_ship_v2.md; v3 results/ft_ship_v3.md)
 
 
 def to_trace(j, fmt="auto"):
@@ -39,9 +39,9 @@ def load_model(name):
     return art, feat
 
 
-def tag_state(art, feat, state, gate_off=False):
+def tag_state(art, feat, state, gate_off=False, source=None):
     ks, H = feat(state)
-    return TG.apply(art, state, ks, H, gate_off)
+    return TG.apply(art, state, ks, H, gate_off, source)
 
 
 SOURCES = ("agentprocessbench", "codetracebench", "who_and_when", "who_and_when_pro")
@@ -64,16 +64,17 @@ def candidates(o, conf, source, coverage):
 def result(o, n):
     dist = {str(k): float(v) for k, v in zip(o["ks"], o["dist"])}; dist["none"] = 1 - o["gate"]; top = max(dist, key=dist.get)
     return {"has_error": o["gate"], "first_error_step": None if top == "none" else int(top), "first_error_dist": dist,
-            "step_error_probs": [float(p) for p in o["step_probs"]], "n_steps": n}
+            "step_error_probs": [float(p) for p in o["step_probs"]], "n_steps": n, **({"flag": o["flag"]} if "flag" in o else {})}
 
 
 def tag_full(art, feat, state, n, source=None, coverage=0.8):
     """result() plus candidate fields when source is given (one backbone pass; OOD sets re-apply the heads with the gate off)."""
-    ks, H = feat(state); o = TG.apply(art, state, ks, H); r = result(o, n)
+    ks, H = feat(state); o = TG.apply(art, state, ks, H, source=source); r = result(o, n)
+    if "flag" in o and not source: r["flag_note"] = "no --source given: Flag treats this trace as not CodeTraceBench (the stack has a CodeTraceBench input)"
     if source:
         conf = load_conformal(art); s = conf["sources"][source]; ood = s["domain"] == "ood"
         if s["thresholds"] is None: r["candidate_note"] = f"No candidate sets for this source with the {os.path.basename(art['dir'])} model ({s['note']})."; return r
-        cs, _, _ = candidates(TG.apply(art, state, ks, H, gate_off=True) if ood else o, conf, source, coverage)
+        cs, _, _ = candidates(TG.apply(art, state, ks, H, gate_off=True, source=source) if ood else o, conf, source, coverage)
         r.update(candidate_steps=[x if x == "none" else int(x) for x in cs], candidate_coverage=coverage, candidate_source=source)
         if ood: r["candidate_note"] = "Out-of-domain source: sets are large (median 5-12 steps) and low in usefulness; 'none' is never offered."
     return r
@@ -87,10 +88,10 @@ def selfcheck(art, feat, name):
         cached = pickle.load(open(f"{CF.ROOT}/local/feats/val.pkl", "rb"))["traces"]; li = CF.LAYERS.index(12); cache = lambda t: (cached[t]["ks"], cached[t]["X"][li].astype(np.float32))
     for src in ("agentprocessbench", "codetracebench"):
         t = next(k for k, v in c.items() if v["source"] == src); st = c[t]["state"]
-        live = tag_state(art, feat, st); ks, H = cache(t); ref = TG.apply(art, st, ks, H)
+        live = tag_state(art, feat, st, source=src); ks, H = cache(t); ref = TG.apply(art, st, ks, H, source=src)
         assert live["ks"] == ref["ks"], (live["ks"], ref["ks"])
-        d = max(abs(live["gate"] - ref["gate"]), np.abs(live["dist"] - ref["dist"]).max(), np.abs(live["step_probs"] - ref["step_probs"]).max())
-        print(f"selfcheck[{name}] {t}: n_steps={len(ref['ks'])} gate live {live['gate']:.4f} cached {ref['gate']:.4f}; max abs diff {d:.4f}"); assert d < 0.02
+        d = max(abs(live["gate"] - ref["gate"]), np.abs(live["dist"] - ref["dist"]).max(), np.abs(live["step_probs"] - ref["step_probs"]).max(), abs(live.get("flag", 0) - ref.get("flag", 0)), abs(live.get("flag_has_error", 0) - ref.get("flag_has_error", 0)))
+        print(f"selfcheck[{name}] {t}: n_steps={len(ref['ks'])} gate live {live['gate']:.4f} cached {ref['gate']:.4f}" + (f"; flag live {live['flag']:.4f} cached {ref['flag']:.4f}" if "flag" in ref else "") + f"; max abs diff {d:.4f}"); assert d < 0.02
         conf = load_conformal(art)
         for cov in (0.8, 0.9):
             sl, pl, q = candidates(live, conf, src, cov); sr, pr, _ = candidates(ref, conf, src, cov)
@@ -98,7 +99,7 @@ def selfcheck(art, feat, name):
             top = max(pr, key=pr.get); assert sr and (pr[top] < 1 - q or top in sr)  # top-1 is in the set whenever p >= threshold; set is never empty
             print(f"selfcheck[{name}] {src} cov {cov}: set {sr} (live == cached), qhat {q:.4f}, top-1 {top} p {pr[top]:.3f}")
     j = [{"role": "user", "content": "list files"}, {"role": "assistant", "content": "ls"}, {"role": "tool", "content": "a.py"}, {"role": "assistant", "content": "done"}]
-    st = render(to_trace(j)); r = tag_full(art, feat, st, 2); assert r["n_steps"] == 2 and len(r["step_error_probs"]) == 2 and abs(sum(r["first_error_dist"].values()) - 1) < 1e-6
+    st = render(to_trace(j)); r = tag_full(art, feat, st, 2); assert ("flag" in r) == bool(art.get("flag")) and (not art.get("flag") or 0 <= r["flag"] <= 1); assert r["n_steps"] == 2 and len(r["step_error_probs"]) == 2 and abs(sum(r["first_error_dist"].values()) - 1) < 1e-6
     assert "candidate_steps" not in r
     for src in SOURCES:
         rc = tag_full(art, feat, st, 2, src, 0.9); extra = {k: v for k, v in rc.items() if not k.startswith("candidate_")}
@@ -106,7 +107,7 @@ def selfcheck(art, feat, name):
         else:
             assert rc["candidate_steps"] and set(map(str, rc["candidate_steps"])) <= {"1", "2", "none"}
             assert ("none" in rc["candidate_steps"]) <= (not src.startswith("who")) and ("candidate_note" in rc) == src.startswith("who")
-        assert extra == r
+        strip = lambda d: {k: v for k, v in d.items() if k not in ("flag", "flag_note")}; assert strip(extra) == strip(r)   # flag itself may differ: a given source sets the CodeTraceBench input
     print(f"selfcheck[{name}] ok")
 
 
