@@ -2,37 +2,24 @@
 h1{font-size:34px}.sub{font-size:19px}.key{font-size:16px}
 .zone::before{font-size:16px}
 .box h3{font-size:24px}.box p{font-size:19px}.lbl{font-size:17px}.tag{font-size:15px}
-</style></head><body data-size="1100x1370">
+</style></head><body data-size="1100x1070">
 <div style="position:absolute;left:40px;top:30px">
   <h1>How v3 was built, on one 6 GB GPU</h1>
-  <div class="sub">How the model was built, step by step. 20 Dec 2026.</div>
+  <div class="sub">From a small open model to the Flag.</div>
 </div>
-<div class="zone green" data-label="TRAINING" style="left:40px;top:170px;width:1020px;height:870px">
-  <div class="box" id="s1" data-status="built"  style="left:40px;top:40px;width:620px">
-    <h3>Start: open model + scoring layer</h3><p>Kev-0.8B, scoring layer trained on tool-use and coding runs.</p></div>
-  <div class="box" id="c1" data-status="built" data-alone style="left:720px;top:40px;width:260px">
-    <h3>12%</h3><p>Exact first bad step, household-task runs (v2 test).</p></div>
-  <div class="box" id="s2" data-status="built"  style="left:40px;top:250px;width:620px">
-    <h3>Add 227 labelled runs</h3><p>From two new benchmarks. Only the scoring layer is retrained.</p></div>
-  <div class="box" id="c2" data-status="built" data-alone style="left:720px;top:250px;width:260px">
-    <h3>44%</h3><p>Same measure.</p></div>
-  <div class="box" id="s3" data-status="risk" data-tag="Failed first" style="left:40px;top:460px;width:620px">
-    <h3>Short LoRA run</h3><p>20 MB add-on on layers 1–12, stopped after 600 runs. The old scoring layer stops fitting.</p></div>
-  <div class="box" id="c3" data-status="built" data-alone style="left:720px;top:460px;width:260px">
-    <h3>2.01</h3><p>Confidence error rose (lower is better).</p></div>
-  <div class="box focus" id="s4" data-status="built"  style="left:40px;top:705px;width:620px">
-    <h3>Full run, then retrain the scoring layer</h3><p>Two passes over about 1,700 runs, 50 min. Scoring layer retrained on the new model.</p></div>
-  <div class="box" id="c4" data-status="built" data-alone style="left:720px;top:705px;width:260px">
-    <h3>1.52</h3><p>Confidence error, now below 1.68.</p></div>
-</div>
-<div class="zone" data-label="TEST · WHO&amp;WHEN PRO" style="left:40px;top:1110px;width:1020px;height:230px">
-  <div class="box" id="s5" data-status="built"  style="left:40px;top:40px;width:620px">
-    <h3>Train v3 heads and the Flag, then test</h3><p>Heads trained on in-domain runs, Who&amp;When and the Who&amp;When Pro train split. Flag = model flag + last-2-steps text classifier.</p></div>
-  <div class="box" id="c5" data-status="built" data-alone style="left:720px;top:40px;width:260px">
-    <h3>79%</h3><p>Exact first bad step. Text baseline 83%.</p></div>
+<div class="zone green" data-label="BUILD" style="left:40px;top:170px;width:1020px;height:855px">
+  <div class="box" id="s1" data-status="built" style="left:40px;top:40px;width:620px">
+    <h3>Base model</h3><p>Kev-0.8B, an open model with 12 layers kept.</p></div>
+  <div class="box" id="s2" data-status="built" style="left:40px;top:250px;width:620px">
+    <h3>LoRA fine-tune</h3><p>A 20 MB add-on trained on the training traces. The original weights stay unchanged.</p></div>
+  <div class="box" id="s3" data-status="built" style="left:40px;top:475px;width:620px">
+    <h3>Scoring heads</h3><p>Trained on in-domain runs, Who&amp;When and the Who&amp;When Pro train split.</p></div>
+  <div class="box focus" id="s4" data-status="built" style="left:40px;top:700px;width:620px">
+    <h3>The Flag</h3><p>Model flag plus a text classifier on the last 2 steps.</p></div>
+  <div class="box" id="c4" data-status="built" data-alone style="left:720px;top:700px;width:260px">
+    <h3>.72 to .82</h3><p>AUROC for "the run failed", v2 to v3 (test).</p></div>
 </div>
 <div class="link" data-from="s1" data-to="s2" data-label="then"></div>
 <div class="link" data-from="s2" data-to="s3" data-label="then"></div>
-<div class="link" data-from="s3" data-to="s4" data-label="fix"></div>
-<div class="link" data-from="s4" data-to="s5" data-label="test"></div>
+<div class="link" data-from="s3" data-to="s4" data-label="then"></div>
 </body></html>

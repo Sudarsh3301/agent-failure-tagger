@@ -19,22 +19,27 @@ if "--from-headline" in sys.argv:  # redraw from results/headline.json only (no 
     H = J("results/headline.json")
 else:
     v3 = J("results/ft_ship_v3.json")
-    conf = v3["conformal_in_domain"]["codetracebench"]["0.8"]   # v3 short list on test
+    conf = v3["conformal_in_domain"]["codetracebench"]["0.8"]   # v3 short list on test, 80% target
     firstk = next(v for k, v in J("results/conformal.json")["in_domain_persource_cal"]["0.2"]["codetracebench"].items() if k.startswith("first-k"))
+    ev = J("results/eval_v3.json")["start"]   # validation set: model and simple rules, error traces only
+    rules = ["first step", "last step", "best constant", "keyword rule"]
+    val = {}
+    for src in ("APB val", "CTB val"):
+        best = max(rules, key=lambda r: ev[r][src]["hit1"])
+        val[src] = dict(n=int(ev["model (fine-tuned feats)"][src]["n"]), model=ev["model (fine-tuned feats)"][src]["hit1"],
+                        rule=ev[best][src]["hit1"], rule_name=best)
+    rf = v3["flag"]["run_failed"]
     refit = J("results/ft_refit.json")["point"]   # short 600-trace run (its own heads = the "old scoring layer" bar)
     refit_full = J("results/ft_full_refit.json")["point"]   # full 2-pass run, heads refit
-    pooled = v3["wwp"]["frameworks"]["ALL (pooled)"]   # Who&When Pro test, alfagent excluded
     H = {
-        "pro_n": pooled["v3"]["n"],
-        "pro_v3_hit1": pooled["v3"]["hit1"],
-        "pro_tfidf_hit1": pooled["tfidf"]["hit1"],
-        "pro_rule_hit1": pooled["rule"]["hit1"],
         "ctb_n": conf["n_test"],
         "ctb_set_coverage": conf["coverage"],
         "ctb_set_mean_size": conf["mean_size"],
         "ctb_firstk_coverage": firstk["coverage"],
         "ctb_firstk_mean_size": firstk["mean_size"],
-        # in-domain step AUROC is not in the v3 results; Terminus2 (never trained on) is
+        "ctb_reading_factor": firstk["mean_size"] / conf["mean_size"],
+        "val": val,
+        "flag_run_failed": {k: dict(n=rf[k]["n"], v2=rf[k]["v2_gate"][0], v3=rf[k]["v3_stack"][0]) for k in ("pooled", "CTB")},
         "t2_step_auroc": v3["t2"]["metrics"]["v3"]["all"]["step_is_error"]["auroc"][0],
         "t2_n_steps": v3["t2"]["metrics"]["v3"]["all"]["step_is_error"]["n"],
         # same recipe (hidden features only) in all three, so the bars are like for like
@@ -52,11 +57,26 @@ THEMES = {
 os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
 
 
-def hbars(name, rows, xmax, fmt, scale_note, size=(8, 1.75)):
-    """rows: list of (label, value, is_result). The claim lives in the README heading, not in the image."""
+def style(ax, c):
+    ax.set_facecolor(c["bg"])
+    for s in ax.spines.values():
+        s.set_visible(False)
+
+
+def save(fig, name, theme, c, note, size):
+    note = textwrap.fill(note, 125)
+    bottom = (0.17 * (note.count("\n") + 1) + 0.05) / size[1]
+    fig.text(0.01, 0.03, note, color=c["muted"], fontsize=9, va="bottom")
+    fig.tight_layout(rect=(0, bottom, 1, 1))
+    fig.savefig(os.path.join(ROOT, f"assets/{name}-{theme}.png"), facecolor=c["bg"])
+    plt.close(fig)
+
+
+def hbars(name, rows, xmax, fmt, scale_note, size=(8, 1.75), title=None):
+    """rows: list of (label, value, is_result)."""
     for theme, c in THEMES.items():
         fig, ax = plt.subplots(figsize=size, dpi=200)
-        fig.patch.set_facecolor(c["bg"]); ax.set_facecolor(c["bg"])
+        fig.patch.set_facecolor(c["bg"]); style(ax, c)
         labels = [r[0] for r in rows][::-1]
         vals = [r[1] for r in rows][::-1]
         cols = [c["accent"] if r[2] else c["ref"] for r in rows][::-1]
@@ -66,42 +86,91 @@ def hbars(name, rows, xmax, fmt, scale_note, size=(8, 1.75)):
                     color=c["accent"] if r[2] else c["muted"], fontsize=15, fontweight="bold" if r[2] else "normal")
         ax.set_xlim(0, xmax)
         ax.tick_params(axis="y", colors=c["fg"], labelsize=12, length=0)
-        for s in ax.spines.values():
-            s.set_visible(False)
         ax.xaxis.set_visible(False)
-        note = textwrap.fill(scale_note, 125)
-        bottom = (0.17 * (note.count("\n") + 1) + 0.05) / size[1]
-        fig.text(0.01, 0.03, note, color=c["muted"], fontsize=9, va="bottom")
-        fig.tight_layout(rect=(0, bottom, 1, 1))
-        fig.savefig(os.path.join(ROOT, f"assets/{name}-{theme}.png"), facecolor=c["bg"])
-        plt.close(fig)
+        if title:
+            ax.set_title(title, color=c["fg"], fontsize=14, fontweight="bold", loc="left")
+        save(fig, name, theme, c, scale_note, size)
+
+
+def grouped(name, groups, series, ymax, fmt, title, note, size=(8, 3.4), hline=None, ylabel=None):
+    """groups: list of labels; series: list of (name, values, is_result). Vertical grouped bars."""
+    for theme, c in THEMES.items():
+        fig, ax = plt.subplots(figsize=size, dpi=200)
+        fig.patch.set_facecolor(c["bg"]); style(ax, c)
+        w = 0.8 / len(series)
+        for i, (sn, vals, res) in enumerate(series):
+            xs = [g + (i - (len(series) - 1) / 2) * w for g in range(len(groups))]
+            col = c["accent"] if res else c["ref"]
+            bars = ax.bar(xs, vals, width=w * 0.92, color=col, label=sn)
+            for b, v in zip(bars, vals):
+                ax.text(b.get_x() + b.get_width() / 2, v + ymax * 0.015, fmt(v), ha="center", va="bottom",
+                        color=c["accent"] if res else c["muted"], fontsize=13, fontweight="bold" if res else "normal")
+        if hline is not None:
+            ax.axhline(hline, color=c["muted"], lw=1, ls="--")
+            ax.text(len(groups) - 0.45, hline + ymax * 0.012, "chance 0.5", color=c["muted"], fontsize=9, ha="right")
+        ax.set_xticks(range(len(groups))); ax.set_xticklabels(groups)
+        ax.set_ylim(0, ymax)
+        ax.tick_params(axis="x", colors=c["fg"], labelsize=11, length=0)
+        ax.yaxis.set_visible(False)
+        ax.set_title(title, color=c["fg"], fontsize=14, fontweight="bold", loc="left")
+        leg = ax.legend(frameon=False, fontsize=10, loc="upper right", ncol=len(series))
+        for t in leg.get_texts():
+            t.set_color(c["fg"])
+        save(fig, name, theme, c, note, size)
 
 
 pct = lambda v: f"{round(v * 100)}%"
+fac = H["ctb_reading_factor"]
 
-# 1. Scoreboard: Who&When Pro test (alfagent excluded), v3 against the rule and the text baseline.
+# 1. Scoreboard: steps a reviewer reads to find the first error (CodeTraceBench test, 80% target).
 hbars("scoreboard",
-      [("Agent Failure Tagger v3", H["pro_v3_hit1"], True),
-       ("Text baseline (TF-IDF)", H["pro_tfidf_hit1"], False),
-       ("Best position rule", H["pro_rule_hit1"], False)],
-      1.0, pct,
-      f"Share of {H['pro_n']} failed runs where the first guess is the exact first bad step (Who&When Pro test, alfagent excluded). "
-      "v3 matches a text baseline; this is not claimed as model skill.", size=(8, 2.1))
+      [("Agent Failure Tagger v3 short list", H["ctb_set_mean_size"], True),
+       ("Reading from the top", H["ctb_firstk_mean_size"], False)],
+      22, lambda v: f"{v:.1f} steps",
+      f"Steps a reviewer reads per run to find the first error, fewer is better. {H['ctb_n']} CodeTraceBench test runs, 80% coverage target. "
+      f"Coverage reached: short list {pct(H['ctb_set_coverage'])}, reading from the top {pct(H['ctb_firstk_coverage'])}.",
+      size=(8, 2.2), title=f"The tagger cuts reading about {fac:.0f}x")
 
-# 2. Shortlist: options a reviewer checks to hold the right answer about 8 times in 10 (fewer is better).
-hbars("shortlist",
-      [("The model's short list", H["ctb_set_mean_size"], True),
-       ("Reading from the first step", H["ctb_firstk_mean_size"], False)],
-      18, lambda v: f"{v:.1f}",
-      f"Options checked per run, fewer is better. {H['ctb_n']} coding-agent runs. Both hold the right answer "
-      f"(the first bad step, or 'no error' for clean runs) in about 8 of 10 ({pct(H['ctb_set_coverage'])} and {pct(H['ctb_firstk_coverage'])}).")
+# 2. Start here against the best simple rule (validation set: rule numbers exist only there).
+V = H["val"]
+grouped("shortlist", [f"AgentProcessBench (n={V['APB val']['n']})", f"CodeTraceBench (n={V['CTB val']['n']})"],
+        [("Best simple rule", [V["APB val"]["rule"], V["CTB val"]["rule"]], False),
+         ("Agent Failure Tagger", [V["APB val"]["model"], V["CTB val"]["model"]], True)],
+        0.85, pct, "Start here vs simple rules (validation set)",
+        "Share of failed runs where the first guess is the exact first bad step (Hit@1). Validation set, error traces only; simple-rule numbers "
+        "exist only on validation. Best rule: " + ", ".join(f"{k.split()[0]} {v['rule_name']}" for k, v in V.items()) +
+        ". Model is the fine-tuned-features run from results/eval_v3.md, trained on Who&When dev folds 1-4, not the final v3.")
 
-# 3. Step ranking against a coin flip (Terminus2: an agent framework the model never trained on).
-hbars("ranking",
-      [("Terminus2 runs (never trained on)", H["t2_step_auroc"], True),
-       ("Coin flip", 0.5, False)],
-      1.0, lambda v: f"{v:.2f}",
-      "Chance that a bad step is ranked above a good one (0.5 = coin flip, 1.0 = perfect).")
+# 3. Flag: run-failed AUROC, v2 against v3 (test), with Terminus2 zero-shot in a second panel.
+F = H["flag_run_failed"]
+for theme, c in THEMES.items():
+    size = (8, 3.4)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=size, dpi=200, gridspec_kw=dict(width_ratios=[2.1, 1]))
+    fig.patch.set_facecolor(c["bg"]); style(a1, c); style(a2, c)
+    grp = [("Both pooled", "pooled"), ("CodeTraceBench", "CTB")]
+    w = 0.38
+    for i, (nm, key, res) in enumerate([("v2", "v2", False), ("v3 Flag", "v3", True)]):
+        xs = [g + (i - 0.5) * w for g in range(2)]
+        vals = [F[k][key] for _, k in grp]
+        bars = a1.bar(xs, vals, width=w * 0.92, color=c["accent"] if res else c["ref"], label=nm)
+        for b, v in zip(bars, vals):
+            a1.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", color=c["accent"] if res else c["muted"],
+                    fontsize=13, fontweight="bold" if res else "normal")
+    a1.axhline(0.5, color=c["muted"], lw=1, ls="--"); a1.text(1.78, 0.512, "chance 0.5", color=c["muted"], fontsize=9, ha="right"); a1.set_xlim(-0.6, 1.8)
+    a1.set_xticks(range(2)); a1.set_xticklabels([f"{g}\n(n={F[k]['n']})" for g, k in grp]); a1.set_ylim(0, 1.18)
+    a1.tick_params(axis="x", colors=c["fg"], labelsize=10, length=0); a1.yaxis.set_visible(False)
+    a1.set_title("Flagging failed runs (test)", color=c["fg"], fontsize=13, fontweight="bold", loc="left")
+    lg = a1.legend(frameon=False, fontsize=10, loc="upper left", ncol=2)
+    for t in lg.get_texts(): t.set_color(c["fg"])
+    bars = a2.bar([0], [H["t2_step_auroc"]], width=0.55, color=c["accent"])
+    a2.text(0, H["t2_step_auroc"] + 0.015, f"{H['t2_step_auroc']:.2f}", ha="center", color=c["accent"], fontsize=13, fontweight="bold")
+    a2.axhline(0.5, color=c["muted"], lw=1, ls="--"); a2.text(0, 0.512, "chance 0.5", color=c["bg"], fontsize=9, ha="center", bbox=dict(fc=c["muted"], ec="none", pad=1))
+    a2.set_xlim(-0.5, 0.5); a2.set_ylim(0, 1.18); a2.set_xticks([0]); a2.set_xticklabels(["Terminus2 steps\n(never trained on)"])
+    a2.tick_params(axis="x", colors=c["fg"], labelsize=10, length=0); a2.yaxis.set_visible(False)
+    a2.set_title("Ranking bad steps", color=c["fg"], fontsize=13, fontweight="bold", loc="left")
+    save(fig, "ranking", theme, c,
+         f"AUROC (0.5 = coin flip, 1.0 = perfect). Left: does the run fail, in-domain test, v2 model flag vs v3 Flag (model flag + last-2-steps text classifier). "
+         f"Right: a bad step ranked above a good one, zero-shot, {H['t2_n_steps']} Terminus2 steps.", size)
 
 # 4. Fine-tune story (validation, lower is better; same scoring recipe in all three bars).
 hbars("finetune",

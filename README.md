@@ -6,30 +6,34 @@ An AI agent does a task in steps, and one wrong step can spoil the rest of the r
 
 > **Version 3 is current.** The test results, with the changes against v2, are in [Results, v3](#results-v3) below.
 
+### The tagger cuts the reading a reviewer does by about 4x
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/scoreboard-dark.png">
-  <img alt="Bar chart: Agent Failure Tagger v3 79%, text baseline 83%, best position rule 56%" src="assets/scoreboard-light.png">
+  <img alt="Bar chart: steps a reviewer reads to find the first error on 187 CodeTraceBench test runs, v3 short list 3.7, reading from the top 15.2" src="assets/scoreboard-light.png">
 </picture>
 
-**On 1,237 Who&When Pro test runs (alfagent excluded), its first guess is the exact first bad step 79% of the time. The best position rule gets 56%. A text baseline gets 83%, so this matches a text baseline and is not claimed as model skill.**
+On 187 CodeTraceBench test runs, at an 80% coverage target, the v3 short list holds the first error with 3.7 steps on average (77% coverage). Reading from the top needs 15.2 steps for the same job (79% coverage), about 4.2 times more. On AgentProcessBench the short list is 2.3 steps at 77% coverage; no like-for-like reading baseline at that coverage is stored, so it is not charted.
 
-### Its short list of about 4 steps is about as good as reading the first 15
+### Its first guess beats simple position and keyword rules
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/shortlist-dark.png">
-  <img alt="Bar chart: steps to check per run, the model's short list 3.7, reading from the first step 15.2" src="assets/shortlist-light.png">
+  <img alt="Bar chart on the validation set: exact first bad step, AgentProcessBench 62% against 43% for the best simple rule, CodeTraceBench 47% against 15%" src="assets/shortlist-light.png">
 </picture>
 
-On 187 coding-agent runs, both hold the right answer about 8 times in 10 (77% and 79%). The model needs 3.7 steps on average to do it.
+Start here is the exact first bad step. On the validation set (AgentProcessBench n=69, CodeTraceBench n=55; failed runs only), it gets 62% and 47%. The best simple rule (first step, last step, best constant, keyword) gets 43% and 15%. Rule numbers exist only on validation, and this model is the fine-tuned run from `results/eval_v3.md` (trained on Who&When folds 1-4), not the final v3. On the test sets, v3 Start here is not different from v2 (see below).
 
-### It tells risky steps from safe ones, also on an agent it never trained on
+### The Flag finds failed runs, and the step ranking holds on an agent it never trained on
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ranking-dark.png">
-  <img alt="Bar chart: 0.78 on Terminus2 runs, which the model never trained on; coin flip 0.50" src="assets/ranking-light.png">
+  <img alt="Bar charts: run-failed AUROC v2 0.72 to v3 Flag 0.82 pooled, 0.70 to 0.84 on CodeTraceBench; Terminus2 step AUROC 0.78 against chance 0.50" src="assets/ranking-light.png">
 </picture>
 
-Give it one bad step and one good step. On Terminus2 runs, an agent framework it never trained on, it marks the bad one as riskier 78% of the time. A coin flip gets 50%.
+The Flag (the model's flag plus a text classifier on the last 2 steps) raises AUROC for "the run failed" from .72 to .82 pooled (+.096 [+.044, +.152]) and from .70 to .84 on CodeTraceBench (+.140 [+.049, +.246]), on 379 and 187 test runs. On Terminus2, an agent framework it never trained on, it ranks a bad step above a good one 78% of the time (4,914 steps); a coin flip gets 50%.
+
+On Who&When Pro (1,237 test runs, alfagent excluded) the first guess is the exact first bad step 79% of the time against 56% for the best position rule, but a text baseline gets 83%, so this matches a text baseline and is not claimed as model skill. Details are in the table below.
 
 ### Where it fits
 
@@ -121,7 +125,7 @@ The v2 results, with the baselines and Jev, are in [Results in detail, v2](#resu
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/recipe-dark.png">
-  <img alt="Diagram: start at 12%, add 227 labelled runs for 44%, a short LoRA run first makes confidence worse, a full run with the scoring layer retrained fixes it, and the final v3 test gives 79%, against 83% for a text baseline" src="assets/recipe.png">
+  <img alt="Diagram: how v3 was built. Base model Kev-0.8B with 12 layers, LoRA fine-tune on the training traces, scoring heads trained on in-domain, Who&When and Who&When Pro train data, then the Flag; run-failed AUROC goes from .72 to .82" src="assets/recipe.png">
 </picture>
 
 1. **Started from a small open model.** Kev-0.8B is an open model built on Qwen3.5-0.8B. It reads each step of a run. A small **scoring layer** on top (logistic regression) turns what it reads into the three answers.
