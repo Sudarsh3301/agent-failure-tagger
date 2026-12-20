@@ -1,3 +1,0 @@
-# Archive
-
-Result files that the README and MODEL_CARD do not rely on: the baselines (TF-IDF, constant step, the hosted Jev model) and their duplicate check, the first short fine-tune compared with frozen controls, and the training log of the full fine-tune. Two later checks are copies of notes whose scripts are not in this repository: `cv_v3.md` (5-fold cross-validation of the v3 recipe, with a frozen/fine-tuned blend and a multi-layer test) and `p2e.md` (full step text against clipped text). They are kept so the "What didn't work" section of the README can be traced to numbers. The scripts that wrote the other files are in `scripts/experiments/`.

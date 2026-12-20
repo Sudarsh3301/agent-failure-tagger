@@ -156,7 +156,7 @@ How often the first guess is the exact first bad step, on failed test runs, with
 
 In the two Who&When rows, every run failed, the model is told so, and it only picks the step. The word-count classifier and Jev did not get the labelled Who&When runs. Jev is best on tool-use runs. Intervals and the full tables are below.
 
-First-error Hit@1 with 95% group-bootstrap CIs. Full tables: `results/ft_ship_v2.md` (v2 against frozen) and `results/final_ship.md` (frozen tagger and baselines). "In-domain only" is the frozen recipe trained without any Who&When traces ("A" in the logs).
+First-error Hit@1 with 95% group-bootstrap CIs. Full table of v2 against frozen: `results/ft_ship_v2.md`. The frozen-tagger and baseline test runs behind the other columns are not in this copy. "In-domain only" is the frozen recipe trained without any Who&When traces ("A" in the logs).
 
 | Test set | v2 fine-tuned | Frozen | In-domain only | TF-IDF + LR | Jev (hosted decision model) | Best constant step |
 |---|---|---|---|---|---|---|
@@ -205,8 +205,8 @@ Besides its single best guess, the tagger can return a short list of steps that 
 - **What was trained.** A LoRA (r=16, alpha 32, all linear projections) on the 12 layers of the cut backbone. Data: the 1,322 in-domain train traces plus 184 Who&When dev-half traces (x2). Two passes: 3,380 traces, about 420 optimizer steps at 8 traces per step. LoRA lr 1e-4, head lr 1e-3, cosine schedule, 8,192-token cap, seed 0. It took about 50 minutes on an RTX 3050 laptop GPU (0.82 s per trace), with fla's Triton conv kernel (about 10% faster than the PyTorch path). Script: `scripts/run_ft_full.sh`.
 - **Heads.** The shipped heads are not the ones trained with the LoRA. After the fine-tune, the frozen tagger's recipe was fitted again on the fine-tuned step vectors. A sweep of 19 settings on validation data (`results/head_sweep.md`) chose stronger regularisation than the frozen tagger uses: C 0.3 for the step heads (was 1) and C 0.003 for the gate (was 0.01), with the hidden-feature weight unchanged at 0.05. On val this lowered first-error NLL from 1.507 to 1.446.
 - **Checkpoint.** The last checkpoint. The end of the first pass and trace 2,535 were within .008 val NLL of it (`results/ft_full_refit*.md`). The second pass did not improve val; it mainly lowered train loss.
-- **Validation** (`results/ft_ship_val.md`; optimistic, because the head settings and the checkpoint were chosen on it). Fine-tuned against frozen: AgentProcessBench NLL 1.196 against 1.336 and Hit@1 .60 against .53; CodeTraceBench NLL 1.737 against 1.895 and Hit@1 .47 against .45; step AUROC .927 / .913 against .927 / .908.
-- **Earlier attempts.** Two short LoRA pilots and a first full attempt gave no clear gain. The first attempt stopped after 600 traces (about 75 optimizer steps), because a harm rule fired. Its results are kept in `results/ft_ship_v1.md`; it was level with the frozen tagger on test.
+- **Validation** (optimistic, because the head settings and the checkpoint were chosen on it). Fine-tuned against frozen: AgentProcessBench NLL 1.196 against 1.336 and Hit@1 .60 against .53; CodeTraceBench NLL 1.737 against 1.895 and Hit@1 .47 against .45; step AUROC .927 / .913 against .927 / .908.
+- **Earlier attempts.** Two short LoRA pilots and a first full attempt gave no clear gain. The first attempt stopped after 600 traces (about 75 optimizer steps), because a harm rule fired. It was level with the frozen tagger on test; its result files are not in this copy.
 - **Caveats.**
   - One seed.
   - The backbone memorised its training traces. Train first-error NLL is about 0.49, against 1.51 on val; for the frozen recipe it is 1.09 against 1.56. Raw probabilities on new traces can therefore be overconfident. The short lists are calibrated on held-out val, which protects their coverage.

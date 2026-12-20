@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="t d">
+<title id="t">An agent run as a row of steps, with the fourth step marked as the first bad step</title>
+<desc id="d">Seven steps: read task, plan, search code, edit file, run tests, retry, submit. Step 4 is highlighted as the first bad step; the steps after it carry the error forward.</desc>
+<rect width="1200" height="250" rx="12" fill="#0d1117"/>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+<text x="66" y="52" font-size="20" font-weight="600" fill="#9198a1" letter-spacing="2">AN AGENT RUN, STEP BY STEP</text>
+<rect x="66" y="92" width="132" height="84" rx="10" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+<text x="80" y="122" font-size="18" class="m" fill="#9198a1">step 1</text>
+<text x="80" y="154" font-size="21" font-weight="600" fill="#e6edf3">Read task</text>
+<path d="M201 134 h15 m-6 -5 l6 5 l-6 5" fill="none" stroke="#3d444d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="222" y="92" width="132" height="84" rx="10" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+<text x="236" y="122" font-size="18" class="m" fill="#9198a1">step 2</text>
+<text x="236" y="154" font-size="21" font-weight="600" fill="#e6edf3">Plan</text>
+<path d="M357 134 h15 m-6 -5 l6 5 l-6 5" fill="none" stroke="#3d444d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="378" y="92" width="132" height="84" rx="10" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+<text x="392" y="122" font-size="18" class="m" fill="#9198a1">step 3</text>
+<text x="392" y="154" font-size="21" font-weight="600" fill="#e6edf3">Search code</text>
+<path d="M513 134 h15 m-6 -5 l6 5 l-6 5" fill="none" stroke="#3d444d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="534" y="92" width="132" height="84" rx="10" fill="#3a1d20" stroke="#ff7b72" stroke-width="3"/>
+<text x="548" y="122" font-size="18" class="m" fill="#ff7b72">step 4</text>
+<text x="548" y="154" font-size="21" font-weight="600" fill="#e6edf3">Edit file</text>
+<path d="M669 134 h15 m-6 -5 l6 5 l-6 5" fill="none" stroke="#6e7681" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="690" y="92" width="132" height="84" rx="10" fill="#151b23" stroke="#3d444d" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="704" y="122" font-size="18" class="m" fill="#9198a1">step 5</text>
+<text x="704" y="154" font-size="21" font-weight="600" fill="#6e7681">Run tests</text>
+<path d="M825 134 h15 m-6 -5 l6 5 l-6 5" fill="none" stroke="#6e7681" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="846" y="92" width="132" height="84" rx="10" fill="#151b23" stroke="#3d444d" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="860" y="122" font-size="18" class="m" fill="#9198a1">step 6</text>
+<text x="860" y="154" font-size="21" font-weight="600" fill="#6e7681">Retry</text>
+<path d="M981 134 h15 m-6 -5 l6 5 l-6 5" fill="none" stroke="#6e7681" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1002" y="92" width="132" height="84" rx="10" fill="#151b23" stroke="#3d444d" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="1016" y="122" font-size="18" class="m" fill="#9198a1">step 7</text>
+<text x="1016" y="154" font-size="21" font-weight="600" fill="#6e7681">Submit</text>
+<path d="M600.0 184 v26" stroke="#ff7b72" stroke-width="3" stroke-linecap="round"/>
+<path d="M593.0 196 l7 -9 l7 9" fill="none" stroke="#ff7b72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600.0" y="242" font-size="24" font-weight="700" fill="#ff7b72" text-anchor="middle">first bad step</text>
+<text x="690" y="242" font-size="19" fill="#6e7681">the rest of the run carries the error forward</text>
+</svg>

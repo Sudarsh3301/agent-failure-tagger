@@ -127,17 +127,14 @@ hbars("scoreboard",
       f"{H['ctb_n']} coding-agent test runs.",
       size=(8, 2.2), title=f"{fac:.0f}x less reading to find the first error")
 
-# 2. Start here against the best simple rule (test set, error traces; scripts/rules_test.py).
+# 2. The obvious shortcut: jump to the first step that mentions an error (test set, error traces; scripts/rules_test.py).
 V = H["test_rules"]
-RN = {"keyword rule": "the first step that mentions an error"}
-names = {V[k]["rule_name"] for k in V}
-rule_txt = RN.get(names.pop(), "the best rule") if len(names) == 1 else "the best rule per source"
-grouped("shortlist", [f"AgentProcessBench (n={V['APB']['n']})", f"CodeTraceBench (n={V['CTB']['n']})"],
-        [("Best simple rule", [V["APB"]["rule"], V["CTB"]["rule"]], False),
+grouped("shortcut", [f"AgentProcessBench (n={V['APB']['n']})", f"CodeTraceBench (n={V['CTB']['n']})"],
+        [("Jump to first error message", [V["APB"]["rule"], V["CTB"]["rule"]], False),
          ("Agent Failure Tagger", [V["APB"]["model"], V["CTB"]["model"]], True)],
-        0.85, pct, "Its first guess is right far more often than a simple rule",
-        "Share of failed test runs where the first guess is the exact first bad step (test set). "
-        f"Best simple rule on both: {rule_txt}.")
+        0.85, pct, "It beats the obvious shortcut",
+        "Share of failed runs where the guess is the exact first bad step. The shortcut: jump to the first step that "
+        f"mentions an error. Test set, {V['APB']['n']} and {V['CTB']['n']} runs.")
 
 # 3. Flag: run-failed AUROC, previous version against v3 (test). 4. Terminus2 zero-shot step ranking.
 F = H["flag_run_failed"]

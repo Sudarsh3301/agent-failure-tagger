@@ -1,8 +1,26 @@
+<div align="center">
+
 # Agent Failure Tagger
 
 ### Helps a reviewer / orchestrator find where an AI agent's run went wrong, so they read about 4x less.
 
+<img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"> <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB?style=flat-square"> <img alt="Model: 0.8B parameters" src="https://img.shields.io/badge/model-0.8B_parameters-6e7781?style=flat-square"> <img alt="Fine-tune: 20 MB" src="https://img.shields.io/badge/fine--tune-20_MB-0969da?style=flat-square"> <img alt="GPU: 6 GB" src="https://img.shields.io/badge/GPU-6_GB-2da44e?style=flat-square">
+
+<a href="#results">Results</a>&nbsp;·&nbsp;<a href="#what-i-changed-and-how-i-knew-it-got-better">How it works</a>&nbsp;·&nbsp;<a href="#quickstart">Quickstart</a>&nbsp;·&nbsp;<a href="MODEL_CARD.md">Model card</a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img alt="An agent run as a row of seven steps; the fourth step is marked as the first bad step" src="assets/hero.svg" width="900">
+</picture>
+
+</div>
+
 Agentic Traces tend to be a step wise execution flow, and one bad step can spoil the whole trajectory. This model reads a finished run and says three things: how likely it is that the run failed, the **first bad step** (where it first went wrong), and a short list of steps to check. It is a small open model (0.8B parameters) with a 20 MB fine-tune, built and trained on one 6 GB 3050 Desktop GPU.
+
+> [!NOTE]
+> Proof of concept. How it was tested: [MODEL_CARD.md](MODEL_CARD.md).
+
+## At a glance
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/scoreboard-dark.png">
@@ -11,16 +29,14 @@ Agentic Traces tend to be a step wise execution flow, and one bad step can spoil
 
 On 187 coding-agent test runs, its short list finds the first error in 3.7 steps on average. Reading the run from the top takes 15.2 steps to find it as often (77% vs 79% of runs).
 
-*Proof of concept · How it was tested → [MODEL_CARD.md](MODEL_CARD.md)*
-
-### It beats the best simple rule
+### It beats the obvious shortcut
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/shortlist-dark.png">
-  <img alt="Bar chart on the test set: exact first bad step on the first guess, AgentProcessBench 50% against 34% for the best simple rule, CodeTraceBench 45% against 12%" src="assets/shortlist-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/shortcut-dark.png">
+  <img alt="Bar chart on the test set: exact first bad step on the first guess, AgentProcessBench 50% against 34% for jumping to the first error message, CodeTraceBench 45% against 12%" src="assets/shortcut-light.png">
 </picture>
 
-Its first guess is the exact first bad step in 50% of failed tool-use runs against 34% for the best simple rule, and in 45% of failed coding runs against 12% (test set, 111 and 137 runs).
+The natural shortcut is to jump to the first step that mentions an error. It finds the real first bad step in only 34% of failed tool-use runs and 12% of failed coding runs. The tagger's first guess finds it in 50% and 45% (test set, 111 and 137 runs).
 
 ### It works on an agent framework it never saw
 
@@ -40,7 +56,8 @@ On Terminus2, never used in training, it ranks a bad step above a good one 78% o
 
 Telling failed runs from good ones scores 0.82 against 0.72 for the previous version (379 test runs). 0.5 is a coin flip and 1.0 is perfect.
 
-**What this means.** A team running many AI agents can score every finished run in about a third of a second on a small GPU, send only the likely failures to review, and open each one at the right step.
+> [!TIP]
+> **What this means.** A team running many AI agents can score every finished run in about a third of a second on a small GPU, send only the likely failures to review, and open each one at the right step.
 
 ### Where it fits
 
@@ -63,9 +80,11 @@ Numbers are on held-out test sets. All terms are explained in [Terms](#terms). F
 
 At an 80% target, the short list holds the first error 77% of the time with 2.3 steps on AgentProcessBench, and 77% of the time with 3.7 steps on CodeTraceBench. Reading the first steps of the trace in order needs 5.0 and 15.2 steps for the same coverage.
 
-### Finding the first bad step, against simple rules
+### Finding the first bad step, against the obvious shortcut
 
-Traces with an error only (AgentProcessBench n=111, CodeTraceBench n=137). The rules need no model: first step, last step, middle step, a constant step fitted on the training split (step 4 for both sources), and the first step that mentions an error.
+The natural shortcut is to jump to the first step that mentions an error. It finds the real first bad step in only 34% of failed tool-use runs and 12% of failed coding runs; the tagger's first guess finds it in 50% and 45%.
+
+Traces with an error only (AgentProcessBench n=111, CodeTraceBench n=137). The shortcut and the other rules need no model: first step, last step, middle step, a constant step fitted on the training split (step 4 for both sources), and the first step that mentions an error.
 
 | Method | AgentProcessBench Hit@1 | Start@2 | CodeTraceBench Hit@1 | Start@2 |
 |---|---|---|---|---|
@@ -73,7 +92,7 @@ Traces with an error only (AgentProcessBench n=111, CodeTraceBench n=137). The r
 | Last step | .225 | .225 | .022 | .022 |
 | Middle step | .198 | .450 | .058 | .197 |
 | Best constant step | .279 | .486 | .080 | .197 |
-| First step that mentions an error | .342 | .450 | .117 | .153 |
+| Jump to the first step that mentions an error (the obvious shortcut) | .342 | .450 | .117 | .153 |
 | **Agent Failure Tagger (v3)** | **.495** | **.613** | **.453** | **.518** |
 
 ### Terminus2, zero-shot
@@ -101,6 +120,9 @@ The Flag does not help with the other question, "does the trace contain an error
 The Flag needs `--source` (see [Usage](#usage)).
 
 ### Who&When Pro: beats the per-framework rule, ties a text-only baseline
+
+> [!NOTE]
+> A plain text baseline ties the model here (Start@2 +.015 [-.004, +.033], no change), so this result is not claimed as model skill.
 
 The alfagent runs are left out because every alfagent trace in the new Who&When Pro split is a near copy of an older Who&When Pro trace (same task, step text overlap of 0.9 or more). 1,237 test traces from seven frameworks are scored. The **rule bar** is the best position rule per framework, fitted on the training split. The **text baseline** is TF-IDF of the step text plus position features, fitted on the training split.
 
@@ -177,7 +199,7 @@ The v2 (previous release) results, with the baselines and Jev, are in [MODEL_CAR
 
 1. **A short fine-tune made the model worse until the scoring layer was retrained.** The first, short run raised validation log-loss from 1.68 to 2.01, because the scoring layer was still trained on the old features (step 3 above). With it retrained on the new features, the full run scores 1.52. After changing the backbone, refit everything that reads it before judging the change.
 2. **Giving the model full step text instead of clipped text did not help.** On validation, Start@2 changed by -.008 [-.081, +.065], no change. The model was trained on clipped input, so clipped input stays.
-3. **Mixing the frozen and the fine-tuned model, or using several layers, gave no gain under cross-validation, so the simpler model ships.** A 0.7 / 0.3 mix scored -.020 [-.034, -.008] on pooled Start@2 against the fine-tuned model alone (+.016 [-.023, +.055] on the runs the fine-tune never saw). Three frozen layers instead of one gave +.014 [-.009, +.036]. Table: `results/archive/cv_v3.md`.
+3. **Mixing the frozen and the fine-tuned model, or using several layers, gave no gain under cross-validation, so the simpler model ships.** A 0.7 / 0.3 mix scored -.020 [-.034, -.008] on pooled Start@2 against the fine-tuned model alone (+.016 [-.023, +.055] on the runs the fine-tune never saw). Three frozen layers instead of one gave +.014 [-.009, +.036]. Table: `results/cv_v3.md`; script: `scripts/experiments/cv_v3.py`.
 4. **Every alfagent trace in the new Who&When Pro release copies older data**, with the same task and step text overlap of 0.9 or more, so they are excluded from scoring (61 test traces).
 5. **A plain text baseline ties the model on Who&When Pro** (Start@2 +.015 [-.004, +.033] for v3), so that result is not claimed as model skill.
 
@@ -226,14 +248,14 @@ Input formats (`--format auto` picks one): normalised `{"task", "steps": [{"acto
 | `MODEL_CARD.md` | What the tagger is, data and licences, test results, limits |
 | `artifacts/tagger/` | Frozen tagger (before fine-tuning): fitted heads, TF-IDF vectoriser, `config.json`, `conformal.json` (1.2 MB) |
 | `artifacts/tagger_ft/` | Fine-tuned tagger v3 (default): heads, TF-IDF vectoriser, Flag stack, `config.json`, `conformal.json` (in-domain only) and the LoRA adapter `lora.pt` (about 22 MB total) |
-| `assets/` | README charts, light and dark, drawn by `scripts/make_figures.py`; `setup*.png`, `recipe*.png` and `lora-*.png` diagrams, with their sources in `assets/diagrams/` |
+| `assets/` | README charts, light and dark, drawn by `scripts/make_figures.py`; `hero*.svg`, `setup*.png`, `recipe*.png` and `lora-*.png` diagrams, with their sources in `assets/diagrams/` |
 | `scripts/` | The current v3 pipeline, one script per step. Data build: `render.py`, `build_rows.py`, `split_ood.py`, `dl_ctb.py`, `wwp_official.py`, `wwp_build.py`. Metrics and baselines: `eval.py`, `baselines.py` (also the step parser), `eval_v3.py`, `rules_test.py`. Features and heads: `cache_feats.py`, `probe.py`, `probe_final.py`, `probe_p2.py`, `p2_extract.py`, `p2_wwp.py`, `dedup_flag_eval.py`. Fine-tune: `train_p3.py`, `ft_run_tail.py`, `ft_backbone.py`, `fla_conv.py`, `ft_refit.py`, `controls_ft.py`. v3 fit and test: `ft_ship_v3.py` (`fit` builds `artifacts/tagger_ft/`; `dry` runs the test code on non-test data; `test` scores v3 against v2), `t2_eval.py`. Use: `tagger.py`, `tag_trace.py` |
 | `scripts/make_figures.py` | Writes `results/headline.json` from the result files and draws `assets/` |
-| `scripts/experiments/` | Earlier experiments kept for the record: frozen tagger fit, baselines, Jev, shortlists, head sweep, v2 fit. See its README |
+| `scripts/experiments/` | Earlier experiments kept for the record: frozen tagger fit, baselines, Jev, shortlists, head sweep, v2 fit, cross-validation. See its README |
 | `examples/` | One sample trace and the real output of `tag_trace.py` on it |
 | `LICENSE`, `requirements.txt` | MIT licence; package versions used |
 | `scripts/*.sh` | WSL runners for the steps below. They assume the repo at `/mnt/d/repo/agent-failure-monitor` and a venv at `~/afm/.venv`; edit the paths for your machine |
-| `results/` | Test runs of the taggers (`final_ship.*` frozen, `ft_ship_v2.*`, and `ft_ship_v3.*` for the current model; the short run's are `ft_ship_v1.*`), v3 design results (`eval_v3.*`, `rules_test.*`, `dedup_flag_eval.*`, `p2.*`, `wwp_gate.*`, `t2_eval.*`), val runs, full-run refits (`ft_full_refit*.*`), scoring-layer sweep (`head_sweep.*`), `conformal.*`, `headline.json`. `results/archive/` holds baselines and other files the text does not rely on |
+| `results/` | Test runs of the taggers (`ft_ship_v2.*`, and `ft_ship_v3.*` for the current model), v3 design results (`eval_v3.*`, `rules_test.*`, `dedup_flag_eval.*`, `p2.*`, `wwp_gate.*`, `t2_eval.*`), val runs (`ft_ship_v3_val.*`), refits (`ft_full_refit.*`, `ft_refit.*`), scoring-layer sweep (`head_sweep.*`), `conformal.*`, `cv_v3.md`, `headline.json`. Result files of the v1 and v2 releases, the baselines and earlier experiments are in the full working repo only |
 | `local/` | Data, rows, features and predictions (git-ignored) |
 
 </details>
@@ -261,7 +283,7 @@ Run from `scripts/`. On Windows, set `PYTHONUTF8=1` first; the data is UTF-8.
 | v3 self-check | `bash ft_selfcheck_v3.sh` (GPU) | a log in `results/` |
 | Simple rules on test | `bash rules_test.sh` (CPU, no model) | `results/rules_test.{md,json}` |
 | README figures | `python make_figures.py` | `results/headline.json`, `assets/*.png` |
-| Earlier experiments | frozen tagger fit, baselines, Jev, shortlists, head sweep, v2 fit: `scripts/experiments/README.md` | `results/archive/`, `results/final_ship.*`, `results/conformal.*`, `results/ft_ship_v2.*` |
+| Earlier experiments | frozen tagger fit, baselines, Jev, shortlists, head sweep, v2 fit: `scripts/experiments/README.md` | `results/conformal.*`, `results/ft_ship_v2.*`, `results/cv_v3.md` |
 
 Rebuilding the rows needs inputs that are not in git:
 - `local/data/`: AgentProcessBench, Who&When and the CodeTraceBench manifests.
