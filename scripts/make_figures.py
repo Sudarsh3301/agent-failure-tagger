@@ -103,7 +103,7 @@ def grouped(name, groups, series, ymax, fmt, title, note, size=(8, 3.4), hline=N
                         color=c["accent"] if res else c["muted"], fontsize=13, fontweight="bold" if res else "normal")
         if hline is not None:
             ax.axhline(hline, color=c["muted"], lw=1, ls="--")
-            ax.text(len(groups) - 0.45, hline + ymax * 0.03, "chance 0.5", color=c["muted"], fontsize=9, ha="right")
+            ax.text((len(groups) - 1) / 2, hline + ymax * 0.03, "chance 0.5", color=c["muted"], fontsize=9, ha="center")   # in the gap between groups
         ax.set_xticks(range(len(groups))); ax.set_xticklabels(groups)
         ax.set_ylim(0, ymax)
         ax.tick_params(axis="x", colors=c["fg"], labelsize=11, length=0)
