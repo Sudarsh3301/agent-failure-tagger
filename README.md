@@ -4,32 +4,32 @@
 
 An AI agent does a task in steps, and one wrong step can spoil the rest of the run. This model reads a finished run and gives three answers: how likely the run failed, the **first bad step** (where it first went wrong), and a short list of steps to check. Version 3 adds a **Flag**, a score for whether the run failed. It is a small open model (0.8B parameters) with a 20 MB fine-tune, trained on one 6 GB GPU.
 
-> **Version 3 is current.** The charts in this section and the recipe diagram show the numbers of v2, the previous release: they were not redrawn for v3. The v3 test results, with the changes against v2, are in [Results, v3](#results-v3) below.
+> **Version 3 is current.** The test results, with the changes against v2, are in [Results, v3](#results-v3) below.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/scoreboard-dark.png">
-  <img alt="Bar chart: Agent Failure Tagger 49%, always guessing step 3 12%" src="assets/scoreboard-light.png">
+  <img alt="Bar chart: Agent Failure Tagger v3 79%, text baseline 83%, best position rule 56%" src="assets/scoreboard-light.png">
 </picture>
 
-**On tasks it never saw, its first guess is the exact first bad step 49% of the time. Always guessing step 3, the most common first bad step, gets 12%.**
+**On 1,237 Who&When Pro test runs (alfagent excluded), its first guess is the exact first bad step 79% of the time. The best position rule gets 56%. A text baseline gets 83%, so this matches a text baseline and is not claimed as model skill.**
 
-### Its short list of 3 steps is about as good as reading the first 15
+### Its short list of about 4 steps is about as good as reading the first 15
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/shortlist-dark.png">
-  <img alt="Bar chart: steps to check per run, the model's short list 3, reading from the first step 15" src="assets/shortlist-light.png">
+  <img alt="Bar chart: steps to check per run, the model's short list 3.7, reading from the first step 15.2" src="assets/shortlist-light.png">
 </picture>
 
-On 187 coding-agent runs, both hold the right answer about 8 times in 10 (77% and 79%). The model needs only 3 steps on average to do it.
+On 187 coding-agent runs, both hold the right answer about 8 times in 10 (77% and 79%). The model needs 3.7 steps on average to do it.
 
-### It tells risky steps from safe ones
+### It tells risky steps from safe ones, also on an agent it never trained on
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ranking-dark.png">
-  <img alt="Bar chart: 0.89 on tool-use runs, 0.87 on coding runs, coin flip 0.50" src="assets/ranking-light.png">
+  <img alt="Bar chart: 0.78 on Terminus2 runs, which the model never trained on; coin flip 0.50" src="assets/ranking-light.png">
 </picture>
 
-Give it one bad step and one good step. It marks the bad one as riskier 89% of the time on tool-use runs and 87% on coding runs. A coin flip gets 50%.
+Give it one bad step and one good step. On Terminus2 runs, an agent framework it never trained on, it marks the bad one as riskier 78% of the time. A coin flip gets 50%.
 
 ### Where it fits
 
@@ -121,7 +121,7 @@ The v2 results, with the baselines and Jev, are in [Results in detail, v2](#resu
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/recipe-dark.png">
-  <img alt="Diagram: start at 12%, add 227 labelled runs for 44%, a short LoRA run first makes confidence worse, a full run with the scoring layer retrained fixes it, and the final test gives 49%" src="assets/recipe.png">
+  <img alt="Diagram: start at 12%, add 227 labelled runs for 44%, a short LoRA run first makes confidence worse, a full run with the scoring layer retrained fixes it, and the final v3 test gives 79%, against 83% for a text baseline" src="assets/recipe.png">
 </picture>
 
 1. **Started from a small open model.** Kev-0.8B is an open model built on Qwen3.5-0.8B. It reads each step of a run. A small **scoring layer** on top (logistic regression) turns what it reads into the three answers.

@@ -18,29 +18,25 @@ J = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf8"))
 if "--from-headline" in sys.argv:  # redraw from results/headline.json only (no other result files needed)
     H = J("results/headline.json")
 else:
-    fs, ft = J("results/final_ship.json"), J("results/ft_ship.json")
-    conf_f, conf_ft = J("results/conformal.json"), J("artifacts/tagger_ft/conformal.json")
+    v3 = J("results/ft_ship_v3.json")
+    conf = v3["conformal_in_domain"]["codetracebench"]["0.8"]   # v3 short list on test
+    firstk = next(v for k, v in J("results/conformal.json")["in_domain_persource_cal"]["0.2"]["codetracebench"].items() if k.startswith("first-k"))
     refit = J("results/ft_refit.json")["point"]   # short 600-trace run (its own heads = the "old scoring layer" bar)
     refit_full = J("results/ft_full_refit.json")["point"]   # full 2-pass run, heads refit
-
-    pro_ft = ft["ood_which_step"]["F-ft"]["who_and_when_pro"]
-    ctb_set = conf_ft["sources"]["codetracebench"]["test_reference"]["0.8"]
-    ctb_firstk = next(v for k, v in conf_f["in_domain_persource_cal"]["0.2"]["codetracebench"].items() if k.startswith("first-k"))
-    ftd = ft["in_domain"]["F-ft"]
+    pooled = v3["wwp"]["frameworks"]["ALL (pooled)"]   # Who&When Pro test, alfagent excluded
     H = {
-        "pro_n": pro_ft["n"],
-        "pro_tagger_hit1": pro_ft["hit1"][0],
-        "pro_const_hit1": fs["ood_which_step"]["best const (dev)"]["who_and_when_pro"]["hit1"][0],
-        "pro_const_step": fs["const"]["who_and_when_pro"],
-        "pro_frozen_no_family_hit1": fs["ood_which_step"]["A"]["who_and_when_pro"]["hit1"][0],
-        "pro_frozen_with_family_hit1": fs["ood_which_step"]["F"]["who_and_when_pro"]["hit1"][0],
-        "ctb_n": ctb_set["n_test"],
-        "ctb_set_coverage": ctb_set["coverage"],
-        "ctb_set_mean_size": ctb_set["mean_size"],
-        "ctb_firstk_coverage": ctb_firstk["coverage"],
-        "ctb_firstk_mean_size": ctb_firstk["mean_size"],
-        "apb_step_auroc": ftd["agentprocessbench"]["step_is_error"]["auroc"][0],
-        "ctb_step_auroc": ftd["codetracebench"]["step_is_error"]["auroc"][0],
+        "pro_n": pooled["v3"]["n"],
+        "pro_v3_hit1": pooled["v3"]["hit1"],
+        "pro_tfidf_hit1": pooled["tfidf"]["hit1"],
+        "pro_rule_hit1": pooled["rule"]["hit1"],
+        "ctb_n": conf["n_test"],
+        "ctb_set_coverage": conf["coverage"],
+        "ctb_set_mean_size": conf["mean_size"],
+        "ctb_firstk_coverage": firstk["coverage"],
+        "ctb_firstk_mean_size": firstk["mean_size"],
+        # in-domain step AUROC is not in the v3 results; Terminus2 (never trained on) is
+        "t2_step_auroc": v3["t2"]["metrics"]["v3"]["all"]["step_is_error"]["auroc"][0],
+        "t2_n_steps": v3["t2"]["metrics"]["v3"]["all"]["step_is_error"]["n"],
         # same recipe (hidden features only) in all three, so the bars are like for like
         "val_nll_frozen": refit["a"]["nll_all"],
         "val_nll_ft_stale_heads": refit["ft_own"]["nll_all"],
@@ -83,29 +79,29 @@ def hbars(name, rows, xmax, fmt, scale_note, size=(8, 1.75)):
 
 pct = lambda v: f"{round(v * 100)}%"
 
-# 1. Scoreboard: one test set, the result against a reference everyone understands.
+# 1. Scoreboard: Who&When Pro test (alfagent excluded), v3 against the rule and the text baseline.
 hbars("scoreboard",
-      [("Agent Failure Tagger", H["pro_tagger_hit1"], True),
-       (f"Always guess step {H['pro_const_step']}", H["pro_const_hit1"], False)],
+      [("Agent Failure Tagger v3", H["pro_v3_hit1"], True),
+       ("Text baseline (TF-IDF)", H["pro_tfidf_hit1"], False),
+       ("Best position rule", H["pro_rule_hit1"], False)],
       1.0, pct,
-      f"Share of {H['pro_n']} failed runs where the first guess is the exact first bad step. Household-task agent, new tasks. "
-      f"Step {H['pro_const_step']} is that agent's most common first bad step.")
+      f"Share of {H['pro_n']} failed runs where the first guess is the exact first bad step (Who&When Pro test, alfagent excluded). "
+      "v3 matches a text baseline; this is not claimed as model skill.", size=(8, 2.1))
 
 # 2. Shortlist: options a reviewer checks to hold the right answer about 8 times in 10 (fewer is better).
 hbars("shortlist",
       [("The model's short list", H["ctb_set_mean_size"], True),
        ("Reading from the first step", H["ctb_firstk_mean_size"], False)],
-      18, lambda v: f"{v:.0f}",
+      18, lambda v: f"{v:.1f}",
       f"Options checked per run, fewer is better. {H['ctb_n']} coding-agent runs. Both hold the right answer "
-      "(the first bad step, or 'no error' for clean runs) in about 8 of 10.")
+      f"(the first bad step, or 'no error' for clean runs) in about 8 of 10 ({pct(H['ctb_set_coverage'])} and {pct(H['ctb_firstk_coverage'])}).")
 
-# 3. Step ranking against a coin flip.
+# 3. Step ranking against a coin flip (Terminus2: an agent framework the model never trained on).
 hbars("ranking",
-      [("Tool-use agent runs", H["apb_step_auroc"], True),
-       ("Coding-agent runs", H["ctb_step_auroc"], True),
+      [("Terminus2 runs (never trained on)", H["t2_step_auroc"], True),
        ("Coin flip", 0.5, False)],
       1.0, lambda v: f"{v:.2f}",
-      "Chance that a bad step is ranked above a good one (0.5 = coin flip, 1.0 = perfect).", size=(8, 2.1))
+      "Chance that a bad step is ranked above a good one (0.5 = coin flip, 1.0 = perfect).")
 
 # 4. Fine-tune story (validation, lower is better; same scoring recipe in all three bars).
 hbars("finetune",
