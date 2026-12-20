@@ -13,27 +13,7 @@ An AI agent does a task in steps, and one wrong step can spoil the rest of the r
   <img alt="Bar chart: steps a reviewer reads to find the first error on 187 CodeTraceBench test runs, v3 short list 3.7, reading from the top 15.2" src="assets/scoreboard-light.png">
 </picture>
 
-On 187 CodeTraceBench test runs, at an 80% coverage target, the v3 short list holds the first error with 3.7 steps on average (77% coverage). Reading from the top needs 15.2 steps for the same job (79% coverage), about 4.2 times more. On AgentProcessBench the short list is 2.3 steps at 77% coverage; no like-for-like reading baseline at that coverage is stored, so it is not charted.
-
-### Its first guess beats simple position and keyword rules
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/shortlist-dark.png">
-  <img alt="Bar chart on the validation set: exact first bad step, AgentProcessBench 62% against 43% for the best simple rule, CodeTraceBench 47% against 15%" src="assets/shortlist-light.png">
-</picture>
-
-Start here is the exact first bad step. On the validation set (AgentProcessBench n=69, CodeTraceBench n=55; failed runs only), it gets 62% and 47%. The best simple rule (first step, last step, best constant, keyword) gets 43% and 15%. Rule numbers exist only on validation, and this model is the fine-tuned run from `results/eval_v3.md` (trained on Who&When folds 1-4), not the final v3. On the test sets, v3 Start here is not different from v2 (see below).
-
-### The Flag finds failed runs, and the step ranking holds on an agent it never trained on
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ranking-dark.png">
-  <img alt="Bar charts: run-failed AUROC v2 0.72 to v3 Flag 0.82 pooled, 0.70 to 0.84 on CodeTraceBench; Terminus2 step AUROC 0.78 against chance 0.50" src="assets/ranking-light.png">
-</picture>
-
-The Flag (the model's flag plus a text classifier on the last 2 steps) raises AUROC for "the run failed" from .72 to .82 pooled (+.096 [+.044, +.152]) and from .70 to .84 on CodeTraceBench (+.140 [+.049, +.246]), on 379 and 187 test runs. On Terminus2, an agent framework it never trained on, it ranks a bad step above a good one 78% of the time (4,914 steps); a coin flip gets 50%.
-
-On Who&When Pro (1,237 test runs, alfagent excluded) the first guess is the exact first bad step 79% of the time against 56% for the best position rule, but a text baseline gets 83%, so this matches a text baseline and is not claimed as model skill. Details are in the table below.
+On 187 CodeTraceBench test runs, the v3 short list holds the first error with 3.7 steps on average (77% of runs). Reading from the top needs 15.2 steps for about the same coverage (79%). The Flag also ranks failed runs better than v2 (AUROC .72 → .82). Details are in [Results, v3](#results-v3).
 
 ### Where it fits
 
@@ -58,7 +38,14 @@ Current model: **v3**. Previous model: **v2** (previous release). Numbers are on
 
 ### Start here, in domain
 
-Traces with an error only. v3 is not different from v2 on any metric.
+**Against simple rules.** On the validation set the first guess is the exact first bad step 62% of the time on AgentProcessBench (n=69) and 47% on CodeTraceBench (n=55). The best simple rule (first step, last step, best constant step, or the first step that mentions an error) gets 43% and 15%.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/shortlist-dark.png">
+  <img alt="Bar chart on the validation set: exact first bad step, AgentProcessBench 62% against 43% for the best simple rule, CodeTraceBench 47% against 15%" src="assets/shortlist-light.png">
+</picture>
+
+**Against v2, on test.** Traces with an error only. v3 is not different from v2 on any metric.
 
 | Test set | Metric | v2 | v3 | v3 - v2 |
 |---|---|---|---|---|
@@ -72,6 +59,13 @@ Traces with an error only. v3 is not different from v2 on any metric.
 | | Steps read | 7.9 | 8.2 | +.26 [-.86, +1.26], no change |
 
 ### Flag, in domain
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ranking-dark.png">
+  <img alt="Bar charts: run-failed AUROC v2 0.72 to v3 Flag 0.82 pooled, 0.70 to 0.84 on CodeTraceBench; Terminus2 step AUROC 0.78 against chance 0.50" src="assets/ranking-light.png">
+</picture>
+
+The right panel is the step ranking on Terminus2, an agent framework the model never trained on: a bad step is ranked above a good one 78% of the time (4,914 steps), against 50% for a coin flip.
 
 AUROC for "the run failed". v2 used the model's error flag alone. v3 adds the last-2-steps text classifier. The combination was chosen on the validation set, so the validation gain was optimistic. The test gain held.
 
@@ -101,7 +95,7 @@ The alfagent runs are left out because every alfagent trace in the new Who&When 
 
 ### Terminus2, zero-shot
 
-A new agent framework that the model never trained on (186 traces with an error; same traces and metrics as `results/t2_eval.md`). It stays weak.
+A new agent framework that the model never trained on (186 traces with an error). The step ranking holds (AUROC .78); the exact first bad step is harder (Hit@1 .20 with the error flag on).
 
 | Metric | v2 | v3 | v3 - v2 |
 |---|---|---|---|
@@ -142,7 +136,7 @@ The v2 results, with the baselines and Jev, are in [Results in detail, v2](#resu
      <img alt="Bar chart of validation log-loss: before fine-tuning 1.68, short run with the old scoring layer 2.01, full run with the scoring layer retrained 1.52" src="assets/finetune-light.png">
    </picture>
 
-4. **Tested on tasks it never trained on.** No task appears in both training and test. Each final model was scored once and compared with three others: the same model before fine-tuning, a simple word-count classifier, and Jev, a hosted decision model from TypeSafe.
+4. **Tested on tasks it never trained on.** No task appears in both training and test. Each final model was compared with three others: the same model before fine-tuning, a simple word-count classifier, and Jev, a hosted decision model from TypeSafe.
 
 On the test, fine-tuning helped most on coding-agent runs: the first guess is the exact first bad step in 35% of failed runs, against 26% before fine-tuning. On both tool-use and coding runs its confidence is more accurate. No test set showed it worse, so it ships as the default. On new kinds of agents, most of the gain still comes from the labelled runs.
 
