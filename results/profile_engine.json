@@ -1,0 +1,1246 @@
+{
+ "flags": {
+  "name": "prof",
+  "merge": true,
+  "compile": true,
+  "fused": true,
+  "ref_ops": false,
+  "graphs": false,
+  "batch": 0,
+  "repeats": 1,
+  "cdisable": true,
+  "tf32": false,
+  "note": ""
+ },
+ "layer1_graphs_off": {
+  "all": {
+   "n_traces": 30,
+   "tokens": 60307,
+   "gpu_time_share": {
+    "gdn_fla": 0.12218534945277235,
+    "full_attention": 0.07062830923655107,
+    "matmul_bf16": 0.6462074481478264,
+    "matmul_fp32_sgemm": 5.753398424591155e-05,
+    "conv": 0.031758099809121455,
+    "fused_triton": 0.07733517041322212,
+    "norm_elementwise": 0.049672147085667105,
+    "pooling_heads_other": 0.0019407758936051142,
+    "memcpy_memset": 0.00021516597698851186
+   },
+   "gpu_time_s": {
+    "gdn_fla": 0.34423386,
+    "full_attention": 0.198981757,
+    "matmul_bf16": 1.820565929,
+    "matmul_fp32_sgemm": 0.000162091,
+    "conv": 0.089472374,
+    "fused_triton": 0.21787705599999999,
+    "norm_elementwise": 0.139941777,
+    "pooling_heads_other": 0.005467765,
+    "memcpy_memset": 0.000606189
+   },
+   "sum_kernel_s": 2.817308798,
+   "wall_s": 3.547698151999157,
+   "gpu_busy_frac_of_wall": 0.7941230268799218,
+   "gpu_idle_frac_of_wall": 0.20587697312007824,
+   "fwd_idle_frac": 0.11234803462378962,
+   "kernels_per_trace": 324.0,
+   "mean_kernel_us": 289.8465841563786
+  },
+  "short_lt1k": {
+   "n_traces": 8,
+   "tokens": 3952,
+   "gpu_time_share": {
+    "gdn_fla": 0.12656450695547702,
+    "full_attention": 0.01632948358057833,
+    "matmul_bf16": 0.6996494321347202,
+    "matmul_fp32_sgemm": 7.101295394502462e-05,
+    "conv": 0.03111789019014861,
+    "fused_triton": 0.07297068579752573,
+    "norm_elementwise": 0.05035715696908428,
+    "pooling_heads_other": 0.002158778969148481,
+    "memcpy_memset": 0.0007810524493722184
+   },
+   "gpu_time_s": {
+    "gdn_fla": 0.023894941,
+    "full_attention": 0.00308295,
+    "matmul_bf16": 0.132091392,
+    "matmul_fp32_sgemm": 1.3407e-05,
+    "conv": 0.00587495,
+    "fused_triton": 0.013776613,
+    "norm_elementwise": 0.009507257,
+    "pooling_heads_other": 0.00040757,
+    "memcpy_memset": 0.00014746000000000003
+   },
+   "sum_kernel_s": 0.18879654,
+   "wall_s": 0.4082581869995465,
+   "gpu_busy_frac_of_wall": 0.46244403299672154,
+   "gpu_idle_frac_of_wall": 0.5375559670032785,
+   "fwd_idle_frac": 0.5378563785516257,
+   "kernels_per_trace": 338.5,
+   "mean_kernel_us": 69.71807237813886
+  },
+  "mid_1k_4k": {
+   "n_traces": 18,
+   "tokens": 31662,
+   "gpu_time_share": {
+    "gdn_fla": 0.126595828531466,
+    "full_attention": 0.04073002289085483,
+    "matmul_bf16": 0.6658567488526084,
+    "matmul_fp32_sgemm": 5.0310368966904445e-05,
+    "conv": 0.03287014691159746,
+    "fused_triton": 0.08026226034333536,
+    "norm_elementwise": 0.0513513795877445,
+    "pooling_heads_other": 0.0020377507700478125,
+    "memcpy_memset": 0.000245551743378769
+   },
+   "gpu_time_s": {
+    "gdn_fla": 0.181324359,
+    "full_attention": 0.058337983,
+    "matmul_bf16": 0.9537126899999999,
+    "matmul_fp32_sgemm": 7.206e-05,
+    "conv": 0.047080211,
+    "fused_triton": 0.114960367,
+    "norm_elementwise": 0.07355104900000001,
+    "pooling_heads_other": 0.002918689,
+    "memcpy_memset": 0.000351706
+   },
+   "sum_kernel_s": 1.432309114,
+   "wall_s": 1.7289783919998172,
+   "gpu_busy_frac_of_wall": 0.8284135321222909,
+   "gpu_idle_frac_of_wall": 0.17158646787770915,
+   "fwd_idle_frac": 0.08297192467223591,
+   "kernels_per_trace": 320.3333333333333,
+   "mean_kernel_us": 248.40602046479358
+  },
+  "long_gt4k": {
+   "n_traces": 4,
+   "tokens": 24693,
+   "gpu_time_share": {
+    "gdn_fla": 0.11621317056160488,
+    "full_attention": 0.11499787865463092,
+    "matmul_bf16": 0.6142450391352591,
+    "matmul_fp32_sgemm": 6.405600953678817e-05,
+    "conv": 0.03052760158938355,
+    "fused_triton": 0.07451917882603391,
+    "norm_elementwise": 0.04755335352972454,
+    "pooling_heads_other": 0.0017902527766638272,
+    "memcpy_memset": 8.946891716245147e-05
+   },
+   "gpu_time_s": {
+    "gdn_fla": 0.13901456,
+    "full_attention": 0.137560824,
+    "matmul_bf16": 0.734761847,
+    "matmul_fp32_sgemm": 7.6624e-05,
+    "conv": 0.036517213,
+    "fused_triton": 0.089140076,
+    "norm_elementwise": 0.056883471,
+    "pooling_heads_other": 0.002141506,
+    "memcpy_memset": 0.00010702300000000001
+   },
+   "sum_kernel_s": 1.196203144,
+   "wall_s": 1.4104615729997931,
+   "gpu_busy_frac_of_wall": 0.8480933891719452,
+   "gpu_idle_frac_of_wall": 0.1519066108280548,
+   "fwd_idle_frac": 0.006095973685679601,
+   "kernels_per_trace": 311.5,
+   "mean_kernel_us": 960.0346260032103
+  },
+  "top15": [
+   {
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensoro",
+    "bucket": "matmul_bf16",
+    "ms_per_trace": 33.91831776666666,
+    "calls_per_trace": 13.7
+   },
+   {
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x4_tn_align8>(cutlass_80_tensoro",
+    "bucket": "matmul_bf16",
+    "ms_per_trace": 8.769612899999997,
+    "calls_per_trace": 11.2
+   },
+   {
+    "kernel": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<256, 64, 64, 4, false, false, cutlass::bfloat16_t",
+    "bucket": "full_attention",
+    "ms_per_trace": 6.632725233333333,
+    "calls_per_trace": 3.0
+   },
+   {
+    "kernel": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn",
+    "bucket": "matmul_bf16",
+    "ms_per_trace": 5.388414933333333,
+    "calls_per_trace": 15.2
+   },
+   {
+    "kernel": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_tn",
+    "bucket": "matmul_bf16",
+    "ms_per_trace": 5.283613700000001,
+    "calls_per_trace": 9.1
+   },
+   {
+    "kernel": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn",
+    "bucket": "matmul_bf16",
+    "ms_per_trace": 3.7160129333333356,
+    "calls_per_trace": 6.6
+   },
+   {
+    "kernel": "_swiglu",
+    "bucket": "fused_triton",
+    "ms_per_trace": 3.3566575333333337,
+    "calls_per_trace": 12.0
+   },
+   {
+    "kernel": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+    "bucket": "gdn_fla",
+    "ms_per_trace": 3.0247319000000004,
+    "calls_per_trace": 9.0
+   },
+   {
+    "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_",
+    "bucket": "norm_elementwise",
+    "ms_per_trace": 2.985511300000001,
+    "calls_per_trace": 27.0
+   },
+   {
+    "kernel": "causal_conv1d_fwd_kernel",
+    "bucket": "conv",
+    "ms_per_trace": 2.9824124666666663,
+    "calls_per_trace": 9.0
+   },
+   {
+    "kernel": "chunk_fwd_kernel_o",
+    "bucket": "gdn_fla",
+    "ms_per_trace": 2.9672677000000003,
+    "calls_per_trace": 9.0
+   },
+   {
+    "kernel": "_add_rms",
+    "bucket": "fused_triton",
+    "ms_per_trace": 2.459327999999999,
+    "calls_per_trace": 24.0
+   },
+   {
+    "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8>(cutlass_80_tensoro",
+    "bucket": "matmul_bf16",
+    "ms_per_trace": 2.2864178666666666,
+    "calls_per_trace": 3.1
+   },
+   {
+    "kernel": "recompute_w_u_fwd_kernel",
+    "bucket": "gdn_fla",
+    "ms_per_trace": 2.2805088000000007,
+    "calls_per_trace": 9.0
+   },
+   {
+    "kernel": "l2norm_fwd_kernel",
+    "bucket": "gdn_fla",
+    "ms_per_trace": 1.968650666666668,
+    "calls_per_trace": 18.0
+   }
+  ],
+  "per_trace": [
+   {
+    "id": "apb/bfcl/29/4",
+    "n_tokens": 58,
+    "wall_s": 0.0525318380000499,
+    "gpu_busy_s": 0.005047369140625,
+    "fwd_span_s": 0.0401140693359375,
+    "fwd_busy_s": 0.005033484375,
+    "sum_kernel_s": 0.005047369,
+    "buckets_s": {
+     "memcpy_memset": 2.528e-06,
+     "norm_elementwise": 0.0001671010000000001,
+     "matmul_fp32_sgemm": 1.312e-06,
+     "fused_triton": 0.000168654,
+     "matmul_bf16": 0.004134865000000001,
+     "conv": 7.3325e-05,
+     "gdn_fla": 0.000456107,
+     "full_attention": 3.2120000000000004e-05,
+     "pooling_heads_other": 1.1356999999999998e-05
+    },
+    "n_kernels": 325
+   },
+   {
+    "id": "apb/hotpotqa/39/1",
+    "n_tokens": 244,
+    "wall_s": 0.06464685600008124,
+    "gpu_busy_s": 0.0129321943359375,
+    "fwd_span_s": 0.055971833984375,
+    "fwd_busy_s": 0.012906275390625,
+    "sum_kernel_s": 0.012932186999999994,
+    "buckets_s": {
+     "memcpy_memset": 2.0159000000000005e-05,
+     "norm_elementwise": 0.0006158079999999997,
+     "matmul_fp32_sgemm": 1.408e-06,
+     "fused_triton": 0.0007905499999999998,
+     "matmul_bf16": 0.009416563999999995,
+     "conv": 0.000373165,
+     "gdn_fla": 0.0015590839999999999,
+     "full_attention": 0.000132826,
+     "pooling_heads_other": 2.2623e-05
+    },
+    "n_kernels": 340
+   },
+   {
+    "id": "ww/Algorithm-Generated/65",
+    "n_tokens": 341,
+    "wall_s": 0.05980173499983721,
+    "gpu_busy_s": 0.0180186181640625,
+    "fwd_span_s": 0.07259026953125,
+    "fwd_busy_s": 0.0179810234375,
+    "sum_kernel_s": 0.018018616,
+    "buckets_s": {
+     "memcpy_memset": 1.9197000000000006e-05,
+     "norm_elementwise": 0.0008427959999999996,
+     "matmul_fp32_sgemm": 1.504e-06,
+     "fused_triton": 0.0010860779999999999,
+     "matmul_bf16": 0.013143769000000001,
+     "conv": 0.0005273760000000001,
+     "gdn_fla": 0.002155480000000001,
+     "full_attention": 0.000208566,
+     "pooling_heads_other": 3.3849999999999996e-05
+    },
+    "n_kernels": 328
+   },
+   {
+    "id": "ww/Algorithm-Generated/51",
+    "n_tokens": 460,
+    "wall_s": 0.055264466999915385,
+    "gpu_busy_s": 0.0230393134765625,
+    "fwd_span_s": 0.06666023828125,
+    "fwd_busy_s": 0.02298853125,
+    "sum_kernel_s": 0.023039300999999998,
+    "buckets_s": {
+     "memcpy_memset": 1.6510000000000003e-05,
+     "norm_elementwise": 0.0011077230000000006,
+     "matmul_fp32_sgemm": 1.6000000000000001e-06,
+     "fused_triton": 0.001597284,
+     "matmul_bf16": 0.016490168,
+     "conv": 0.000679628,
+     "gdn_fla": 0.0027794069999999994,
+     "full_attention": 0.000319976,
+     "pooling_heads_other": 4.7005e-05
+    },
+    "n_kernels": 346
+   },
+   {
+    "id": "apb/bfcl/29/1",
+    "n_tokens": 600,
+    "wall_s": 0.04192617499984408,
+    "gpu_busy_s": 0.0267630556640625,
+    "fwd_span_s": 0.0483601064453125,
+    "fwd_busy_s": 0.0266957001953125,
+    "sum_kernel_s": 0.02676304,
+    "buckets_s": {
+     "memcpy_memset": 2.038200000000001e-05,
+     "norm_elementwise": 0.0014496980000000001,
+     "matmul_fp32_sgemm": 1.536e-06,
+     "fused_triton": 0.002158397,
+     "matmul_bf16": 0.018215375,
+     "conv": 0.0008648989999999999,
+     "gdn_fla": 0.0035378620000000006,
+     "full_attention": 0.000451536,
+     "pooling_heads_other": 6.335499999999999e-05
+    },
+    "n_kernels": 346
+   },
+   {
+    "id": "apb/gaia_dev/17/2",
+    "n_tokens": 645,
+    "wall_s": 0.041857760999846505,
+    "gpu_busy_s": 0.0316300009765625,
+    "fwd_span_s": 0.040783671875,
+    "fwd_busy_s": 0.0315595029296875,
+    "sum_kernel_s": 0.031630005999999995,
+    "buckets_s": {
+     "memcpy_memset": 2.2294000000000004e-05,
+     "norm_elementwise": 0.001542341,
+     "matmul_fp32_sgemm": 1.888e-06,
+     "fused_triton": 0.00221967,
+     "matmul_bf16": 0.022283785999999996,
+     "conv": 0.001007268,
+     "gdn_fla": 0.003956011000000001,
+     "full_attention": 0.000529992,
+     "pooling_heads_other": 6.6756e-05
+    },
+    "n_kernels": 340
+   },
+   {
+    "id": "apb/bfcl/29/2",
+    "n_tokens": 745,
+    "wall_s": 0.043543844999931025,
+    "gpu_busy_s": 0.0331312021484375,
+    "fwd_span_s": 0.0409871650390625,
+    "fwd_busy_s": 0.03305100390625,
+    "sum_kernel_s": 0.03313121000000001,
+    "buckets_s": {
+     "memcpy_memset": 2.3961000000000007e-05,
+     "norm_elementwise": 0.001762233,
+     "matmul_fp32_sgemm": 2.015e-06,
+     "fused_triton": 0.0026681750000000005,
+     "matmul_bf16": 0.022488911000000007,
+     "conv": 0.001095551,
+     "gdn_fla": 0.004401897999999999,
+     "full_attention": 0.000612138,
+     "pooling_heads_other": 7.632799999999999e-05
+    },
+    "n_kernels": 346
+   },
+   {
+    "id": "ww/Algorithm-Generated/88",
+    "n_tokens": 859,
+    "wall_s": 0.04868551000004118,
+    "gpu_busy_s": 0.03823480859375,
+    "fwd_span_s": 0.042109154296875,
+    "fwd_busy_s": 0.0381433623046875,
+    "sum_kernel_s": 0.038234811,
+    "buckets_s": {
+     "memcpy_memset": 2.2429e-05,
+     "norm_elementwise": 0.0020195569999999995,
+     "matmul_fp32_sgemm": 2.144e-06,
+     "fused_triton": 0.0030878050000000003,
+     "matmul_bf16": 0.025917954000000003,
+     "conv": 0.0012537380000000001,
+     "gdn_fla": 0.005049091999999999,
+     "full_attention": 0.0007957960000000001,
+     "pooling_heads_other": 8.629600000000003e-05
+    },
+    "n_kernels": 337
+   },
+   {
+    "id": "apb/bfcl/16/1",
+    "n_tokens": 1028,
+    "wall_s": 0.060032695000018066,
+    "gpu_busy_s": 0.04814662109375,
+    "fwd_span_s": 0.0508959912109375,
+    "fwd_busy_s": 0.048042259765625,
+    "sum_kernel_s": 0.04814663600000001,
+    "buckets_s": {
+     "memcpy_memset": 2.4348000000000005e-05,
+     "norm_elementwise": 0.002407251,
+     "matmul_fp32_sgemm": 2.1120000000000003e-06,
+     "fused_triton": 0.0036810439999999996,
+     "matmul_bf16": 0.03332271500000001,
+     "conv": 0.001519561,
+     "gdn_fla": 0.005976891999999999,
+     "full_attention": 0.001113757,
+     "pooling_heads_other": 9.895599999999999e-05
+    },
+    "n_kernels": 337
+   },
+   {
+    "id": "apb/tau2/9/1",
+    "n_tokens": 1093,
+    "wall_s": 0.06189644899995983,
+    "gpu_busy_s": 0.048880568359375,
+    "fwd_span_s": 0.0694501728515625,
+    "fwd_busy_s": 0.0487693388671875,
+    "sum_kernel_s": 0.04888056399999998,
+    "buckets_s": {
+     "memcpy_memset": 1.6096000000000003e-05,
+     "norm_elementwise": 0.00252515,
+     "matmul_fp32_sgemm": 2.4319999999999998e-06,
+     "fused_triton": 0.003931484000000001,
+     "matmul_bf16": 0.03315488699999998,
+     "conv": 0.0016577509999999996,
+     "gdn_fla": 0.006262142999999998,
+     "full_attention": 0.001224704,
+     "pooling_heads_other": 0.000105917
+    },
+    "n_kernels": 337
+   },
+   {
+    "id": "apb/hotpotqa/22/2",
+    "n_tokens": 1129,
+    "wall_s": 0.06022461599991402,
+    "gpu_busy_s": 0.0498270029296875,
+    "fwd_span_s": 0.059459900390625,
+    "fwd_busy_s": 0.049712875,
+    "sum_kernel_s": 0.04982701100000002,
+    "buckets_s": {
+     "memcpy_memset": 1.8782e-05,
+     "norm_elementwise": 0.002665517,
+     "matmul_fp32_sgemm": 2.463e-06,
+     "fused_triton": 0.004007976,
+     "matmul_bf16": 0.03353563900000001,
+     "conv": 0.0017320920000000002,
+     "gdn_fla": 0.006501770000000002,
+     "full_attention": 0.001253284,
+     "pooling_heads_other": 0.000109488
+    },
+    "n_kernels": 319
+   },
+   {
+    "id": "wwp/alfagent__alfworld__A.6__job_069__valid_seen",
+    "n_tokens": 1163,
+    "wall_s": 0.0819077720000223,
+    "gpu_busy_s": 0.05304574609375,
+    "fwd_span_s": 0.09997250390625,
+    "fwd_busy_s": 0.052925326171875,
+    "sum_kernel_s": 0.053045746000000005,
+    "buckets_s": {
+     "memcpy_memset": 1.5616e-05,
+     "norm_elementwise": 0.0027471510000000006,
+     "matmul_fp32_sgemm": 2.367e-06,
+     "fused_triton": 0.004242912000000001,
+     "matmul_bf16": 0.036104721000000006,
+     "conv": 0.0016970549999999998,
+     "gdn_fla": 0.006749956,
+     "full_attention": 0.0013733539999999998,
+     "pooling_heads_other": 0.00011261399999999999
+    },
+    "n_kernels": 325
+   },
+   {
+    "id": "wwp/alfagent__alfworld__R.4__job_007__train",
+    "n_tokens": 1211,
+    "wall_s": 0.07088162900004136,
+    "gpu_busy_s": 0.05393319921875,
+    "fwd_span_s": 0.0622749931640625,
+    "fwd_busy_s": 0.053806478515625,
+    "sum_kernel_s": 0.053933189,
+    "buckets_s": {
+     "memcpy_memset": 1.6442e-05,
+     "norm_elementwise": 0.0028512250000000006,
+     "matmul_fp32_sgemm": 2.56e-06,
+     "fused_triton": 0.004472723000000001,
+     "matmul_bf16": 0.036426929,
+     "conv": 0.001838724,
+     "gdn_fla": 0.006841719999999998,
+     "full_attention": 0.0013647490000000002,
+     "pooling_heads_other": 0.00011811700000000001
+    },
+    "n_kernels": 325
+   },
+   {
+    "id": "wwp/alfagent__alfworld__R.2__job_038__valid_seen",
+    "n_tokens": 1268,
+    "wall_s": 0.06627826499993716,
+    "gpu_busy_s": 0.0539608564453125,
+    "fwd_span_s": 0.0568144404296875,
+    "fwd_busy_s": 0.053831115234375,
+    "sum_kernel_s": 0.05396086200000001,
+    "buckets_s": {
+     "memcpy_memset": 2.5179e-05,
+     "norm_elementwise": 0.002943606,
+     "matmul_fp32_sgemm": 2.3359999999999997e-06,
+     "fused_triton": 0.004589022000000001,
+     "matmul_bf16": 0.03563616500000001,
+     "conv": 0.0019133689999999998,
+     "gdn_fla": 0.0072002060000000015,
+     "full_attention": 0.001529524,
+     "pooling_heads_other": 0.00012145499999999998
+    },
+    "n_kernels": 325
+   },
+   {
+    "id": "wwp/alfagent__alfworld__R.1__job_298__train",
+    "n_tokens": 1301,
+    "wall_s": 0.08173043000010694,
+    "gpu_busy_s": 0.06141981640625,
+    "fwd_span_s": 0.068606765625,
+    "fwd_busy_s": 0.0612872880859375,
+    "sum_kernel_s": 0.061419821000000006,
+    "buckets_s": {
+     "memcpy_memset": 2.9979e-05,
+     "norm_elementwise": 0.0030455120000000002,
+     "matmul_fp32_sgemm": 2.944e-06,
+     "fused_triton": 0.004628452999999999,
+     "matmul_bf16": 0.042319732000000006,
+     "conv": 0.0018913509999999999,
+     "gdn_fla": 0.007722513000000001,
+     "full_attention": 0.001655255,
+     "pooling_heads_other": 0.00012408200000000002
+    },
+    "n_kernels": 334
+   },
+   {
+    "id": "wwp/alfagent__alfworld__V.2__job_247__train",
+    "n_tokens": 1349,
+    "wall_s": 0.0715739280001344,
+    "gpu_busy_s": 0.0616131669921875,
+    "fwd_span_s": 0.0634122958984375,
+    "fwd_busy_s": 0.06147565234375,
+    "sum_kernel_s": 0.061613176,
+    "buckets_s": {
+     "memcpy_memset": 3.7792999999999995e-05,
+     "norm_elementwise": 0.0031685990000000002,
+     "matmul_fp32_sgemm": 2.976e-06,
+     "fused_triton": 0.004891490000000001,
+     "matmul_bf16": 0.041620731,
+     "conv": 0.0019760439999999997,
+     "gdn_fla": 0.007972612999999998,
+     "full_attention": 0.0018138630000000002,
+     "pooling_heads_other": 0.000129067
+    },
+    "n_kernels": 334
+   },
+   {
+    "id": "wwp/alfagent__alfworld__R.2__job_312__train",
+    "n_tokens": 1454,
+    "wall_s": 0.07594015699987722,
+    "gpu_busy_s": 0.064484849609375,
+    "fwd_span_s": 0.066156544921875,
+    "fwd_busy_s": 0.0643392900390625,
+    "sum_kernel_s": 0.064484844,
+    "buckets_s": {
+     "memcpy_memset": 2.8413999999999996e-05,
+     "norm_elementwise": 0.0033414449999999993,
+     "matmul_fp32_sgemm": 2.944e-06,
+     "fused_triton": 0.005322728999999999,
+     "matmul_bf16": 0.043190515,
+     "conv": 0.0021093369999999998,
+     "gdn_fla": 0.008380701,
+     "full_attention": 0.001971008,
+     "pooling_heads_other": 0.00013775099999999998
+    },
+    "n_kernels": 325
+   },
+   {
+    "id": "wwp/alfagent__alfworld__V.2__job_139__train",
+    "n_tokens": 1536,
+    "wall_s": 0.08016234499996244,
+    "gpu_busy_s": 0.0676328623046875,
+    "fwd_span_s": 0.06991121875,
+    "fwd_busy_s": 0.0674808642578125,
+    "sum_kernel_s": 0.06763286299999999,
+    "buckets_s": {
+     "memcpy_memset": 2.7868000000000005e-05,
+     "norm_elementwise": 0.0035641850000000005,
+     "matmul_fp32_sgemm": 2.4319999999999998e-06,
+     "fused_triton": 0.005550916999999998,
+     "matmul_bf16": 0.04502037099999999,
+     "conv": 0.002281933,
+     "gdn_fla": 0.008916597999999998,
+     "full_attention": 0.0021248820000000002,
+     "pooling_heads_other": 0.00014367700000000001
+    },
+    "n_kernels": 325
+   },
+   {
+    "id": "apb/hotpotqa/44/2",
+    "n_tokens": 1731,
+    "wall_s": 0.08906790200012438,
+    "gpu_busy_s": 0.0783746640625,
+    "fwd_span_s": 0.080497296875,
+    "fwd_busy_s": 0.078210333984375,
+    "sum_kernel_s": 0.078374661,
+    "buckets_s": {
+     "memcpy_memset": 2.2427999999999996e-05,
+     "norm_elementwise": 0.0040093049999999995,
+     "matmul_fp32_sgemm": 3.9350000000000004e-06,
+     "fused_triton": 0.006289649999999999,
+     "matmul_bf16": 0.052396409000000005,
+     "conv": 0.0026381490000000002,
+     "gdn_fla": 0.010056195,
+     "full_attention": 0.002799795,
+     "pooling_heads_other": 0.000158795
+    },
+    "n_kernels": 319
+   },
+   {
+    "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-sparql-professors-universities-b89f4939",
+    "n_tokens": 1846,
+    "wall_s": 0.09717809299991131,
+    "gpu_busy_s": 0.08290968359375,
+    "fwd_span_s": 0.0852362763671875,
+    "fwd_busy_s": 0.082735509765625,
+    "sum_kernel_s": 0.08290969100000001,
+    "buckets_s": {
+     "memcpy_memset": 2.4763000000000003e-05,
+     "norm_elementwise": 0.0042458520000000005,
+     "matmul_fp32_sgemm": 3.904e-06,
+     "fused_triton": 0.006985707000000002,
+     "matmul_bf16": 0.055153330000000014,
+     "conv": 0.002704336,
+     "gdn_fla": 0.010633665999999998,
+     "full_attention": 0.002991574,
+     "pooling_heads_other": 0.00016655900000000002
+    },
+    "n_kernels": 319
+   },
+   {
+    "id": "ww/Hand-Crafted/11",
+    "n_tokens": 1994,
+    "wall_s": 0.10442068899988044,
+    "gpu_busy_s": 0.0906274951171875,
+    "fwd_span_s": 0.09241137890625,
+    "fwd_busy_s": 0.0904394189453125,
+    "sum_kernel_s": 0.090627488,
+    "buckets_s": {
+     "memcpy_memset": 7.902e-06,
+     "norm_elementwise": 0.0046374400000000005,
+     "matmul_fp32_sgemm": 5.6639999999999995e-06,
+     "fused_triton": 0.007116886,
+     "matmul_bf16": 0.06064403200000001,
+     "conv": 0.0029867529999999995,
+     "gdn_fla": 0.011476755999999998,
+     "full_attention": 0.0035718810000000007,
+     "pooling_heads_other": 0.000180174
+    },
+    "n_kernels": 295
+   },
+   {
+    "id": "apb/tau2/6/2",
+    "n_tokens": 2119,
+    "wall_s": 0.11400800000001254,
+    "gpu_busy_s": 0.0950107412109375,
+    "fwd_span_s": 0.09822951953125,
+    "fwd_busy_s": 0.09481255078125,
+    "sum_kernel_s": 0.09501073799999997,
+    "buckets_s": {
+     "memcpy_memset": 6.656e-06,
+     "norm_elementwise": 0.004903039999999999,
+     "matmul_fp32_sgemm": 4.768e-06,
+     "fused_triton": 0.0078034909999999975,
+     "matmul_bf16": 0.06266312099999997,
+     "conv": 0.003104751,
+     "gdn_fla": 0.012196150000000001,
+     "full_attention": 0.004137227,
+     "pooling_heads_other": 0.000191534
+    },
+    "n_kernels": 295
+   },
+   {
+    "id": "apb/tau2/19/3",
+    "n_tokens": 2333,
+    "wall_s": 0.1238110740000593,
+    "gpu_busy_s": 0.106343658203125,
+    "fwd_span_s": 0.10909503125,
+    "fwd_busy_s": 0.1061287783203125,
+    "sum_kernel_s": 0.10634365799999998,
+    "buckets_s": {
+     "memcpy_memset": 6.624e-06,
+     "norm_elementwise": 0.0054211020000000006,
+     "matmul_fp32_sgemm": 4.927e-06,
+     "fused_triton": 0.008488994,
+     "matmul_bf16": 0.07064104499999997,
+     "conv": 0.0034908010000000004,
+     "gdn_fla": 0.013289704000000003,
+     "full_attention": 0.004792205,
+     "pooling_heads_other": 0.000208256
+    },
+    "n_kernels": 313
+   },
+   {
+    "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-conda-env-conflict-resolution-9f616e70",
+    "n_tokens": 2559,
+    "wall_s": 0.13035463599999275,
+    "gpu_busy_s": 0.1128004677734375,
+    "fwd_span_s": 0.1150175888671875,
+    "fwd_busy_s": 0.11255659765625,
+    "sum_kernel_s": 0.11280046999999999,
+    "buckets_s": {
+     "memcpy_memset": 9.407e-06,
+     "norm_elementwise": 0.005932307000000002,
+     "matmul_fp32_sgemm": 5.9509999999999994e-06,
+     "fused_triton": 0.009397565,
+     "matmul_bf16": 0.07342316499999998,
+     "conv": 0.003881237,
+     "gdn_fla": 0.014334264,
+     "full_attention": 0.005582111,
+     "pooling_heads_other": 0.00023446300000000002
+    },
+    "n_kernels": 313
+   },
+   {
+    "id": "ctb/miniswe-DeepSeek__DeepSeekChat-port-compressor-c2412e3e",
+    "n_tokens": 3074,
+    "wall_s": 0.1587437589998899,
+    "gpu_busy_s": 0.141361140625,
+    "fwd_span_s": 0.1452932216796875,
+    "fwd_busy_s": 0.14107995703125,
+    "sum_kernel_s": 0.141361143,
+    "buckets_s": {
+     "memcpy_memset": 9.183e-06,
+     "norm_elementwise": 0.0071970049999999985,
+     "matmul_fp32_sgemm": 8.351e-06,
+     "fused_triton": 0.011079408000000002,
+     "matmul_bf16": 0.09242361299999999,
+     "conv": 0.004521981,
+     "gdn_fla": 0.017325836999999997,
+     "full_attention": 0.008523764999999999,
+     "pooling_heads_other": 0.000272
+    },
+    "n_kernels": 313
+   },
+   {
+    "id": "ctb/sweagent-OpenAI__GPT-5-instance_ansible__ansible-a7d2a4e03209cff1e97e59fd54bb2b05fdbdbec6-v0f01c69f1e2528b935359cfe578530722bca2c59-6b53fdb8",
+    "n_tokens": 3474,
+    "wall_s": 0.2007659529999728,
+    "gpu_busy_s": 0.161936556640625,
+    "fwd_span_s": 0.1658348134765625,
+    "fwd_busy_s": 0.1616187705078125,
+    "sum_kernel_s": 0.16193655299999998,
+    "buckets_s": {
+     "memcpy_memset": 2.4226e-05,
+     "norm_elementwise": 0.007945356999999998,
+     "matmul_fp32_sgemm": 8.993999999999999e-06,
+     "fused_triton": 0.012479915999999999,
+     "matmul_bf16": 0.10603556999999997,
+     "conv": 0.005134986,
+     "gdn_fla": 0.019486675000000005,
+     "full_attention": 0.010515045,
+     "pooling_heads_other": 0.000305784
+    },
+    "n_kernels": 313
+   },
+   {
+    "id": "ctb/miniswe-OpenAI__GPT-5-build-linux-kernel-qemu-36d9f9cd",
+    "n_tokens": 4289,
+    "wall_s": 0.22451820700007374,
+    "gpu_busy_s": 0.200140572265625,
+    "fwd_span_s": 0.20196487890625,
+    "fwd_busy_s": 0.199756236328125,
+    "sum_kernel_s": 0.20014057799999999,
+    "buckets_s": {
+     "memcpy_memset": 1.0081e-05,
+     "norm_elementwise": 0.009909732,
+     "matmul_fp32_sgemm": 1.2163e-05,
+     "fused_triton": 0.015391784999999996,
+     "matmul_bf16": 0.127888798,
+     "conv": 0.0063134309999999996,
+     "gdn_fla": 0.024183959,
+     "full_attention": 0.016056374999999998,
+     "pooling_heads_other": 0.00037425399999999997
+    },
+    "n_kernels": 313
+   },
+   {
+    "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-deterministic-tarball-f846b618",
+    "n_tokens": 4972,
+    "wall_s": 0.26477456999987226,
+    "gpu_busy_s": 0.233650029296875,
+    "fwd_span_s": 0.2355676279296875,
+    "fwd_busy_s": 0.2332016943359375,
+    "sum_kernel_s": 0.23365002399999998,
+    "buckets_s": {
+     "memcpy_memset": 2.6593000000000004e-05,
+     "norm_elementwise": 0.011409499000000002,
+     "matmul_fp32_sgemm": 2.0292e-05,
+     "fused_triton": 0.017991534000000003,
+     "matmul_bf16": 0.14713115499999999,
+     "conv": 0.007494964,
+     "gdn_fla": 0.027956304,
+     "full_attention": 0.021185239,
+     "pooling_heads_other": 0.000434444
+    },
+    "n_kernels": 313
+   },
+   {
+    "id": "ww/Hand-Crafted/21",
+    "n_tokens": 7510,
+    "wall_s": 0.46142804500004786,
+    "gpu_busy_s": 0.3686683046875,
+    "fwd_span_s": 0.369188396484375,
+    "fwd_busy_s": 0.367989021484375,
+    "sum_kernel_s": 0.368668307,
+    "buckets_s": {
+     "memcpy_memset": 3.1623000000000005e-05,
+     "norm_elementwise": 0.01740173699999999,
+     "matmul_fp32_sgemm": 2.1829e-05,
+     "fused_triton": 0.02725284199999999,
+     "matmul_bf16": 0.223187555,
+     "conv": 0.011056096999999999,
+     "gdn_fla": 0.04228124700000001,
+     "full_attention": 0.046782628,
+     "pooling_heads_other": 0.000652749
+    },
+    "n_kernels": 301
+   },
+   {
+    "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-feal-linear-cryptanalysis-0b30dfe2",
+    "n_tokens": 7922,
+    "wall_s": 0.4597407509997993,
+    "gpu_busy_s": 0.3937442294921875,
+    "fwd_span_s": 0.394596810546875,
+    "fwd_busy_s": 0.393047560546875,
+    "sum_kernel_s": 0.393744235,
+    "buckets_s": {
+     "memcpy_memset": 3.8725999999999995e-05,
+     "norm_elementwise": 0.018162503000000007,
+     "matmul_fp32_sgemm": 2.234e-05,
+     "fused_triton": 0.028503915000000005,
+     "matmul_bf16": 0.236554339,
+     "conv": 0.011652721,
+     "gdn_fla": 0.044593049999999995,
+     "full_attention": 0.053536582,
+     "pooling_heads_other": 0.0006800590000000001
+    },
+    "n_kernels": 319
+   }
+  ]
+ },
+ "layer2_graphs_on": {
+  "all": {
+   "n_traces": 30,
+   "wall_s": 3.331469222998976,
+   "replay_s": 2.9875010814666747,
+   "kernel_sum_s": 4.084732221,
+   "host_overhead_s": 0.34396814153230126,
+   "host_overhead_frac_of_wall": 0.10324818226075715,
+   "idle_in_replay_s": -1.0972311395333256,
+   "idle_in_replay_frac": -0.36727388864898897,
+   "real_tokens": 60307,
+   "computed_tokens": 64000,
+   "padding_frac_of_computed": 0.057703124999999966,
+   "flops_wall_real": 9203170357491.676,
+   "flops_replay_real": 10262784167745.92,
+   "flops_replay_computed": 10891242919325.1,
+   "pct_peak_wall_real": 0.42805443523217096,
+   "pct_ceiling_wall_real": 0.5034557088343368,
+   "pct_peak_replay_real": 0.4773387984998102,
+   "pct_ceiling_replay_real": 0.5614214533777856,
+   "pct_ceiling_replay_computed": 0.5958010349740208
+  },
+  "short_lt1k": {
+   "n_traces": 8,
+   "wall_s": 0.2786131329996806,
+   "replay_s": 0.22555753517150878,
+   "kernel_sum_s": 0.223145707,
+   "host_overhead_s": 0.05305559782817182,
+   "host_overhead_frac_of_wall": 0.19042748364712817,
+   "idle_in_replay_s": 0.002411828171508784,
+   "idle_in_replay_frac": 0.01069274041177514,
+   "real_tokens": 3952,
+   "computed_tokens": 4864,
+   "padding_frac_of_computed": 0.1875,
+   "flops_wall_real": 7211421724338.828,
+   "flops_replay_real": 8907690884599.59,
+   "flops_replay_computed": 10963311857968.725,
+   "pct_peak_wall_real": 0.3354149639227362,
+   "pct_ceiling_wall_real": 0.3944979061454501,
+   "pct_peak_replay_real": 0.41431120393486465,
+   "pct_ceiling_replay_real": 0.4872916238840038,
+   "pct_ceiling_replay_computed": 0.5997435370880047
+  },
+  "mid_1k_4k": {
+   "n_traces": 18,
+   "wall_s": 1.7362122939994151,
+   "replay_s": 1.535140827178955,
+   "kernel_sum_s": 2.642222603,
+   "host_overhead_s": 0.20107146682046007,
+   "host_overhead_frac_of_wall": 0.11581041530197102,
+   "idle_in_replay_s": -1.107081775821045,
+   "idle_in_replay_frac": -0.7211597504415729,
+   "real_tokens": 31662,
+   "computed_tokens": 34048,
+   "padding_frac_of_computed": 0.07007753759398494,
+   "flops_wall_real": 9271309076449.508,
+   "flops_replay_real": 10485657416577.547,
+   "flops_replay_computed": 11275840557123.123,
+   "pct_peak_wall_real": 0.4312236779743957,
+   "pct_ceiling_wall_real": 0.5071832098714173,
+   "pct_peak_replay_real": 0.4877049961198859,
+   "pct_ceiling_replay_real": 0.5736136442329074,
+   "pct_ceiling_replay_computed": 0.6168402930592518
+  },
+  "long_gt4k": {
+   "n_traces": 4,
+   "wall_s": 1.3166437959998802,
+   "replay_s": 1.226802719116211,
+   "kernel_sum_s": 1.2193639109999999,
+   "host_overhead_s": 0.08984107688366927,
+   "host_overhead_frac_of_wall": 0.06823491452784504,
+   "idle_in_replay_s": 0.007438808116211115,
+   "idle_in_replay_frac": 0.006063573221919524,
+   "real_tokens": 24693,
+   "computed_tokens": 25088,
+   "padding_frac_of_computed": 0.015744579081632626,
+   "flops_wall_real": 9534789316700.766,
+   "flops_replay_real": 10233039921075.37,
+   "flops_replay_computed": 10396732091683.428,
+   "pct_peak_wall_real": 0.4434785728698031,
+   "pct_ceiling_wall_real": 0.5215967897538712,
+   "pct_peak_replay_real": 0.47595534516629623,
+   "pct_ceiling_replay_real": 0.5597943064045606,
+   "pct_ceiling_replay_computed": 0.5687490203327914
+  },
+  "padding_all300": {
+   "real": 584846,
+   "computed": 623872,
+   "pad_frac": 0.06255449835863769
+  },
+  "per_trace": [
+   {
+    "id": "apb/bfcl/29/4",
+    "n_tokens": 58,
+    "bucket": 256,
+    "wall_s": 0.018451283999866064,
+    "replay_s": 0.013555007934570313,
+    "graph_kernel_sum_s": 0.013322147999999999,
+    "graph_kernels": 283
+   },
+   {
+    "id": "apb/hotpotqa/39/1",
+    "n_tokens": 244,
+    "bucket": 256,
+    "wall_s": 0.020752228999981526,
+    "replay_s": 0.013460096359252929,
+    "graph_kernel_sum_s": 0.013274418999999999,
+    "graph_kernels": 283
+   },
+   {
+    "id": "ww/Algorithm-Generated/65",
+    "n_tokens": 341,
+    "bucket": 512,
+    "wall_s": 0.03051261899986457,
+    "replay_s": 0.02437855911254883,
+    "graph_kernel_sum_s": 0.024312387999999997,
+    "graph_kernels": 301
+   },
+   {
+    "id": "ww/Algorithm-Generated/51",
+    "n_tokens": 460,
+    "bucket": 512,
+    "wall_s": 0.0304414940001152,
+    "replay_s": 0.02438159942626953,
+    "graph_kernel_sum_s": 0.02422632,
+    "graph_kernels": 301
+   },
+   {
+    "id": "apb/bfcl/29/1",
+    "n_tokens": 600,
+    "bucket": 768,
+    "wall_s": 0.04116093300012835,
+    "replay_s": 0.03422470474243164,
+    "graph_kernel_sum_s": 0.034063599,
+    "graph_kernels": 301
+   },
+   {
+    "id": "apb/gaia_dev/17/2",
+    "n_tokens": 645,
+    "bucket": 768,
+    "wall_s": 0.04069278099996154,
+    "replay_s": 0.03430828857421875,
+    "graph_kernel_sum_s": 0.033936082,
+    "graph_kernels": 301
+   },
+   {
+    "id": "apb/bfcl/29/2",
+    "n_tokens": 745,
+    "bucket": 768,
+    "wall_s": 0.041845809999813355,
+    "replay_s": 0.034252799987792966,
+    "graph_kernel_sum_s": 0.033978806,
+    "graph_kernels": 301
+   },
+   {
+    "id": "ww/Algorithm-Generated/88",
+    "n_tokens": 859,
+    "bucket": 1024,
+    "wall_s": 0.05475598299994999,
+    "replay_s": 0.046996479034423826,
+    "graph_kernel_sum_s": 0.046031945,
+    "graph_kernels": 301
+   },
+   {
+    "id": "apb/bfcl/16/1",
+    "n_tokens": 1028,
+    "bucket": 1280,
+    "wall_s": 0.06380432499986455,
+    "replay_s": 0.054760894775390624,
+    "graph_kernel_sum_s": 0.054627756,
+    "graph_kernels": 289
+   },
+   {
+    "id": "apb/tau2/9/1",
+    "n_tokens": 1093,
+    "bucket": 1280,
+    "wall_s": 0.06338930899983097,
+    "replay_s": 0.05505756759643555,
+    "graph_kernel_sum_s": 0.055993063999999995,
+    "graph_kernels": 289
+   },
+   {
+    "id": "apb/hotpotqa/22/2",
+    "n_tokens": 1129,
+    "bucket": 1280,
+    "wall_s": 0.06327779100001862,
+    "replay_s": 0.055231937408447264,
+    "graph_kernel_sum_s": 0.054796041,
+    "graph_kernels": 289
+   },
+   {
+    "id": "wwp/alfagent__alfworld__A.6__job_069__valid_seen",
+    "n_tokens": 1163,
+    "bucket": 1280,
+    "wall_s": 0.06693148900012602,
+    "replay_s": 0.05522284698486328,
+    "graph_kernel_sum_s": 0.054936417,
+    "graph_kernels": 289
+   },
+   {
+    "id": "wwp/alfagent__alfworld__R.4__job_007__train",
+    "n_tokens": 1211,
+    "bucket": 1280,
+    "wall_s": 0.06509386500010805,
+    "replay_s": 0.05520460891723633,
+    "graph_kernel_sum_s": 0.055155040999999995,
+    "graph_kernels": 289
+   },
+   {
+    "id": "wwp/alfagent__alfworld__R.2__job_038__valid_seen",
+    "n_tokens": 1268,
+    "bucket": 1280,
+    "wall_s": 0.06502716999989389,
+    "replay_s": 0.05517206573486328,
+    "graph_kernel_sum_s": 0.054736311,
+    "graph_kernels": 289
+   },
+   {
+    "id": "wwp/alfagent__alfworld__R.1__job_298__train",
+    "n_tokens": 1301,
+    "bucket": 1536,
+    "wall_s": 0.07779245000006085,
+    "replay_s": 0.06838227081298828,
+    "graph_kernel_sum_s": 1.174149348,
+    "graph_kernels": 283
+   },
+   {
+    "id": "wwp/alfagent__alfworld__V.2__job_247__train",
+    "n_tokens": 1349,
+    "bucket": 1536,
+    "wall_s": 0.08619864000002053,
+    "replay_s": 0.07748265838623047,
+    "graph_kernel_sum_s": 0.069256538,
+    "graph_kernels": 283
+   },
+   {
+    "id": "wwp/alfagent__alfworld__R.2__job_312__train",
+    "n_tokens": 1454,
+    "bucket": 1536,
+    "wall_s": 0.0787298819998341,
+    "replay_s": 0.06850537872314454,
+    "graph_kernel_sum_s": 0.068179288,
+    "graph_kernels": 283
+   },
+   {
+    "id": "wwp/alfagent__alfworld__V.2__job_139__train",
+    "n_tokens": 1536,
+    "bucket": 1536,
+    "wall_s": 0.07998167899995678,
+    "replay_s": 0.06845539093017577,
+    "graph_kernel_sum_s": 0.068177208,
+    "graph_kernels": 283
+   },
+   {
+    "id": "apb/hotpotqa/44/2",
+    "n_tokens": 1731,
+    "bucket": 1792,
+    "wall_s": 0.0892373320000388,
+    "replay_s": 0.08050521850585937,
+    "graph_kernel_sum_s": 0.080244276,
+    "graph_kernels": 283
+   },
+   {
+    "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-sparql-professors-universities-b89f4939",
+    "n_tokens": 1846,
+    "bucket": 2048,
+    "wall_s": 0.10485366800003248,
+    "replay_s": 0.09266703796386719,
+    "graph_kernel_sum_s": 0.092518174,
+    "graph_kernels": 283
+   },
+   {
+    "id": "ww/Hand-Crafted/11",
+    "n_tokens": 1994,
+    "bucket": 2048,
+    "wall_s": 0.10639313000001493,
+    "replay_s": 0.09273661041259766,
+    "graph_kernel_sum_s": 0.09250682399999999,
+    "graph_kernels": 283
+   },
+   {
+    "id": "apb/tau2/6/2",
+    "n_tokens": 2119,
+    "bucket": 2304,
+    "wall_s": 0.11735154200005127,
+    "replay_s": 0.10588710021972657,
+    "graph_kernel_sum_s": 0.105824086,
+    "graph_kernels": 301
+   },
+   {
+    "id": "apb/tau2/19/3",
+    "n_tokens": 2333,
+    "bucket": 2560,
+    "wall_s": 0.1272754999999961,
+    "replay_s": 0.11459529876708985,
+    "graph_kernel_sum_s": 0.115017495,
+    "graph_kernels": 301
+   },
+   {
+    "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-conda-env-conflict-resolution-9f616e70",
+    "n_tokens": 2559,
+    "bucket": 2560,
+    "wall_s": 0.12701934199981224,
+    "replay_s": 0.11458403015136719,
+    "graph_kernel_sum_s": 0.11486432399999999,
+    "graph_kernels": 301
+   },
+   {
+    "id": "ctb/miniswe-DeepSeek__DeepSeekChat-port-compressor-c2412e3e",
+    "n_tokens": 3074,
+    "bucket": 3328,
+    "wall_s": 0.1693164359999173,
+    "replay_s": 0.15439759826660157,
+    "graph_kernel_sum_s": 0.16412222899999998,
+    "graph_kernels": 301
+   },
+   {
+    "id": "ctb/sweagent-OpenAI__GPT-5-instance_ansible__ansible-a7d2a4e03209cff1e97e59fd54bb2b05fdbdbec6-v0f01c69f1e2528b935359cfe578530722bca2c59-6b53fdb8",
+    "n_tokens": 3474,
+    "bucket": 3584,
+    "wall_s": 0.1845387439998376,
+    "replay_s": 0.1662923126220703,
+    "graph_kernel_sum_s": 0.167118183,
+    "graph_kernels": 283
+   },
+   {
+    "id": "ctb/miniswe-OpenAI__GPT-5-build-linux-kernel-qemu-36d9f9cd",
+    "n_tokens": 4289,
+    "bucket": 4352,
+    "wall_s": 0.22179319799988662,
+    "replay_s": 0.2043422088623047,
+    "graph_kernel_sum_s": 0.20261273999999999,
+    "graph_kernels": 301
+   },
+   {
+    "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-deterministic-tarball-f846b618",
+    "n_tokens": 4972,
+    "bucket": 5120,
+    "wall_s": 0.26395486299998083,
+    "replay_s": 0.24793682861328126,
+    "graph_kernel_sum_s": 0.241623533,
+    "graph_kernels": 283
+   },
+   {
+    "id": "ww/Hand-Crafted/21",
+    "n_tokens": 7510,
+    "bucket": 7680,
+    "wall_s": 0.4105343159999393,
+    "replay_s": 0.3785107727050781,
+    "graph_kernel_sum_s": 0.378479327,
+    "graph_kernels": 283
+   },
+   {
+    "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-feal-linear-cryptanalysis-0b30dfe2",
+    "n_tokens": 7922,
+    "bucket": 7936,
+    "wall_s": 0.4203614190000735,
+    "replay_s": 0.39601290893554686,
+    "graph_kernel_sum_s": 0.396648311,
+    "graph_kernels": 283
+   }
+  ],
+  "nsys": "not installed",
+  "adjusted_excl_outlier": {
+   "n": 29,
+   "excluded": "1 trace whose profiled graph kernel sum was 1.17 s vs 0.068 s replay (profiler artifact)",
+   "replay_s": 2.9191188106536865,
+   "kernel_sum_s": 2.9105828729999996,
+   "wall_s": 3.253676772998915,
+   "idle_in_replay_frac": 0.0029241487611034733,
+   "host_overhead_frac_of_wall": 0.10282458451976662
+  }
+ }
+}

@@ -1,6 +1,7 @@
 """README figures. Every plotted value is read from results/ and artifacts/ (or from results/headline.json with --from-headline).
 
 python scripts/make_figures.py   (from the repo root) -> results/headline.json, assets/*-{light,dark}.png
+python scripts/make_figures.py --speed-only   -> assets/speed-{light,dark}.png only, from results/throughput_summary.json
 """
 import json
 import os
@@ -15,7 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf8"))
 
-if "--from-headline" in sys.argv:  # redraw from results/headline.json only (no other result files needed)
+if "--from-headline" in sys.argv or "--speed-only" in sys.argv:  # redraw from results/headline.json only (no other result files needed)
     H = J("results/headline.json")
 else:
     v3 = J("results/ft_ship_v3.json")
@@ -114,6 +115,15 @@ def grouped(name, groups, series, ymax, fmt, title, note, size=(8, 3.4), hline=N
             t.set_color(c["fg"])
         save(fig, name, theme, c, note, size)
 
+
+# 0. Speed: traces/s per engine step, cumulative from today's pipeline (results/throughput_summary.json).
+if os.path.exists(os.path.join(ROOT, "results/throughput_summary.json")):
+    T = J("results/throughput_summary.json"); lab = ["Today's pipeline", "+ merge the LoRA", "+ torch.compile", "+ fused Triton kernels", "+ CUDA graphs"]
+    rows = [(f"{l} ({s['step_factor']:.2f}x)" if s["step_factor"] else l, s["traces_per_s"], i == len(lab) - 1) for i, (l, s) in enumerate(zip(lab, T["steps"]))]
+    hbars("speed", rows, 11.5, lambda v: f"{v:.2f}/s", f"Traces scored per second, higher is better; factor = gain from that step. {T['headline']['n_traces']} traces of up to 8k tokens, laptop RTX 3050 6 GB, "
+          f"2 repeats. Accuracy unchanged on validation.", size=(8, 2.8), title=f"{T['headline']['speedup']:.1f}x faster on a 6 GB laptop GPU")
+if "--speed-only" in sys.argv:
+    sys.exit(0)
 
 pct = lambda v: f"{round(v * 100)}%"
 fac = H["ctb_reading_factor"]

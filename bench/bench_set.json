@@ -1,0 +1,1830 @@
+{
+ "n": 300,
+ "cap": 8192,
+ "seed": 0,
+ "sources": {
+  "agentprocessbench": 99,
+  "codetracebench": 81,
+  "who_and_when": 60,
+  "who_and_when_pro": 60
+ },
+ "hist_raw_tokens": {
+  "0-256": 14,
+  "256-512": 20,
+  "512-1024": 48,
+  "1024-2048": 129,
+  "2048-4096": 54,
+  "4096-8192": 35,
+  "8192-inf": 0
+ },
+ "tokens_after_cap": {
+  "total": 584846,
+  "mean": 1949.4866666666667,
+  "p50": 1324.0,
+  "p95": 5882.900000000004,
+  "max": 7922,
+  "n_capped": 0
+ },
+ "traces": [
+  {
+   "id": "apb/bfcl/16/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1404,
+   "n_tokens": 1404
+  },
+  {
+   "id": "apb/bfcl/16/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1028,
+   "n_tokens": 1028
+  },
+  {
+   "id": "apb/bfcl/16/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1260,
+   "n_tokens": 1260
+  },
+  {
+   "id": "apb/bfcl/16/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1128,
+   "n_tokens": 1128
+  },
+  {
+   "id": "apb/bfcl/16/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1110,
+   "n_tokens": 1110
+  },
+  {
+   "id": "apb/bfcl/20/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 510,
+   "n_tokens": 510
+  },
+  {
+   "id": "apb/bfcl/20/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 609,
+   "n_tokens": 609
+  },
+  {
+   "id": "apb/bfcl/20/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 641,
+   "n_tokens": 641
+  },
+  {
+   "id": "apb/bfcl/20/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 483,
+   "n_tokens": 483
+  },
+  {
+   "id": "apb/bfcl/20/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 612,
+   "n_tokens": 612
+  },
+  {
+   "id": "apb/bfcl/29/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 758,
+   "n_tokens": 758
+  },
+  {
+   "id": "apb/bfcl/29/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 600,
+   "n_tokens": 600
+  },
+  {
+   "id": "apb/bfcl/29/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 745,
+   "n_tokens": 745
+  },
+  {
+   "id": "apb/bfcl/29/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 603,
+   "n_tokens": 603
+  },
+  {
+   "id": "apb/bfcl/29/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 58,
+   "n_tokens": 58
+  },
+  {
+   "id": "apb/bfcl/42/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 768,
+   "n_tokens": 768
+  },
+  {
+   "id": "apb/bfcl/42/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 824,
+   "n_tokens": 824
+  },
+  {
+   "id": "apb/bfcl/42/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 460,
+   "n_tokens": 460
+  },
+  {
+   "id": "apb/bfcl/42/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 690,
+   "n_tokens": 690
+  },
+  {
+   "id": "apb/bfcl/42/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 458,
+   "n_tokens": 458
+  },
+  {
+   "id": "apb/bfcl/49/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1298,
+   "n_tokens": 1298
+  },
+  {
+   "id": "apb/bfcl/49/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1132,
+   "n_tokens": 1132
+  },
+  {
+   "id": "apb/bfcl/49/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1067,
+   "n_tokens": 1067
+  },
+  {
+   "id": "apb/bfcl/49/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1040,
+   "n_tokens": 1040
+  },
+  {
+   "id": "apb/bfcl/49/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1043,
+   "n_tokens": 1043
+  },
+  {
+   "id": "apb/gaia_dev/17/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 3699,
+   "n_tokens": 3699
+  },
+  {
+   "id": "apb/gaia_dev/17/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 210,
+   "n_tokens": 210
+  },
+  {
+   "id": "apb/gaia_dev/17/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 645,
+   "n_tokens": 645
+  },
+  {
+   "id": "apb/gaia_dev/17/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 130,
+   "n_tokens": 130
+  },
+  {
+   "id": "apb/gaia_dev/17/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 155,
+   "n_tokens": 155
+  },
+  {
+   "id": "apb/gaia_dev/2/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1809,
+   "n_tokens": 1809
+  },
+  {
+   "id": "apb/gaia_dev/2/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 251,
+   "n_tokens": 251
+  },
+  {
+   "id": "apb/gaia_dev/2/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 835,
+   "n_tokens": 835
+  },
+  {
+   "id": "apb/gaia_dev/2/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 280,
+   "n_tokens": 280
+  },
+  {
+   "id": "apb/gaia_dev/2/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 164,
+   "n_tokens": 164
+  },
+  {
+   "id": "apb/gaia_dev/21/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 4519,
+   "n_tokens": 4519
+  },
+  {
+   "id": "apb/gaia_dev/21/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 176,
+   "n_tokens": 176
+  },
+  {
+   "id": "apb/gaia_dev/21/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 693,
+   "n_tokens": 693
+  },
+  {
+   "id": "apb/gaia_dev/21/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 264,
+   "n_tokens": 264
+  },
+  {
+   "id": "apb/gaia_dev/21/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 255,
+   "n_tokens": 255
+  },
+  {
+   "id": "apb/gaia_dev/41/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 3528,
+   "n_tokens": 3528
+  },
+  {
+   "id": "apb/gaia_dev/41/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 425,
+   "n_tokens": 425
+  },
+  {
+   "id": "apb/gaia_dev/41/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 2535,
+   "n_tokens": 2535
+  },
+  {
+   "id": "apb/gaia_dev/41/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 964,
+   "n_tokens": 964
+  },
+  {
+   "id": "apb/gaia_dev/41/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 545,
+   "n_tokens": 545
+  },
+  {
+   "id": "apb/gaia_dev/8/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 527,
+   "n_tokens": 527
+  },
+  {
+   "id": "apb/gaia_dev/8/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 260,
+   "n_tokens": 260
+  },
+  {
+   "id": "apb/gaia_dev/8/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1380,
+   "n_tokens": 1380
+  },
+  {
+   "id": "apb/gaia_dev/8/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 600,
+   "n_tokens": 600
+  },
+  {
+   "id": "apb/gaia_dev/8/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 646,
+   "n_tokens": 646
+  },
+  {
+   "id": "apb/hotpotqa/20/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 323,
+   "n_tokens": 323
+  },
+  {
+   "id": "apb/hotpotqa/20/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 363,
+   "n_tokens": 363
+  },
+  {
+   "id": "apb/hotpotqa/20/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 617,
+   "n_tokens": 617
+  },
+  {
+   "id": "apb/hotpotqa/20/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 251,
+   "n_tokens": 251
+  },
+  {
+   "id": "apb/hotpotqa/20/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 506,
+   "n_tokens": 506
+  },
+  {
+   "id": "apb/hotpotqa/22/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 515,
+   "n_tokens": 515
+  },
+  {
+   "id": "apb/hotpotqa/22/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 312,
+   "n_tokens": 312
+  },
+  {
+   "id": "apb/hotpotqa/22/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1129,
+   "n_tokens": 1129
+  },
+  {
+   "id": "apb/hotpotqa/22/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 136,
+   "n_tokens": 136
+  },
+  {
+   "id": "apb/hotpotqa/22/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 203,
+   "n_tokens": 203
+  },
+  {
+   "id": "apb/hotpotqa/24/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 388,
+   "n_tokens": 388
+  },
+  {
+   "id": "apb/hotpotqa/24/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 295,
+   "n_tokens": 295
+  },
+  {
+   "id": "apb/hotpotqa/24/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 639,
+   "n_tokens": 639
+  },
+  {
+   "id": "apb/hotpotqa/24/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 130,
+   "n_tokens": 130
+  },
+  {
+   "id": "apb/hotpotqa/24/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 407,
+   "n_tokens": 407
+  },
+  {
+   "id": "apb/hotpotqa/39/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 516,
+   "n_tokens": 516
+  },
+  {
+   "id": "apb/hotpotqa/39/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 244,
+   "n_tokens": 244
+  },
+  {
+   "id": "apb/hotpotqa/39/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1364,
+   "n_tokens": 1364
+  },
+  {
+   "id": "apb/hotpotqa/39/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1968,
+   "n_tokens": 1968
+  },
+  {
+   "id": "apb/hotpotqa/39/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1124,
+   "n_tokens": 1124
+  },
+  {
+   "id": "apb/hotpotqa/44/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 592,
+   "n_tokens": 592
+  },
+  {
+   "id": "apb/hotpotqa/44/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 342,
+   "n_tokens": 342
+  },
+  {
+   "id": "apb/hotpotqa/44/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1731,
+   "n_tokens": 1731
+  },
+  {
+   "id": "apb/hotpotqa/44/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 581,
+   "n_tokens": 581
+  },
+  {
+   "id": "apb/hotpotqa/44/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 212,
+   "n_tokens": 212
+  },
+  {
+   "id": "apb/tau2/10/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1582,
+   "n_tokens": 1582
+  },
+  {
+   "id": "apb/tau2/10/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1972,
+   "n_tokens": 1972
+  },
+  {
+   "id": "apb/tau2/10/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 2164,
+   "n_tokens": 2164
+  },
+  {
+   "id": "apb/tau2/10/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 2082,
+   "n_tokens": 2082
+  },
+  {
+   "id": "apb/tau2/10/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 3182,
+   "n_tokens": 3182
+  },
+  {
+   "id": "apb/tau2/19/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1633,
+   "n_tokens": 1633
+  },
+  {
+   "id": "apb/tau2/19/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 2006,
+   "n_tokens": 2006
+  },
+  {
+   "id": "apb/tau2/19/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 2822,
+   "n_tokens": 2822
+  },
+  {
+   "id": "apb/tau2/19/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 2333,
+   "n_tokens": 2333
+  },
+  {
+   "id": "apb/tau2/19/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 2734,
+   "n_tokens": 2734
+  },
+  {
+   "id": "apb/tau2/48/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 2494,
+   "n_tokens": 2494
+  },
+  {
+   "id": "apb/tau2/48/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 2071,
+   "n_tokens": 2071
+  },
+  {
+   "id": "apb/tau2/48/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1793,
+   "n_tokens": 1793
+  },
+  {
+   "id": "apb/tau2/48/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 7704,
+   "n_tokens": 7704
+  },
+  {
+   "id": "apb/tau2/6/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1493,
+   "n_tokens": 1493
+  },
+  {
+   "id": "apb/tau2/6/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1382,
+   "n_tokens": 1382
+  },
+  {
+   "id": "apb/tau2/6/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 2119,
+   "n_tokens": 2119
+  },
+  {
+   "id": "apb/tau2/6/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1956,
+   "n_tokens": 1956
+  },
+  {
+   "id": "apb/tau2/6/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1872,
+   "n_tokens": 1872
+  },
+  {
+   "id": "apb/tau2/9/0",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1463,
+   "n_tokens": 1463
+  },
+  {
+   "id": "apb/tau2/9/1",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1093,
+   "n_tokens": 1093
+  },
+  {
+   "id": "apb/tau2/9/2",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1973,
+   "n_tokens": 1973
+  },
+  {
+   "id": "apb/tau2/9/3",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 2048,
+   "n_tokens": 2048
+  },
+  {
+   "id": "apb/tau2/9/4",
+   "source": "agentprocessbench",
+   "n_tokens_raw": 1964,
+   "n_tokens": 1964
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-assign-seats-7a2e6bf6",
+   "source": "codetracebench",
+   "n_tokens_raw": 1121,
+   "n_tokens": 1121
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-bank-trans-filter-e5ea2b10",
+   "source": "codetracebench",
+   "n_tokens_raw": 1530,
+   "n_tokens": 1530
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-build-linux-kernel-qemu-504a7c57",
+   "source": "codetracebench",
+   "n_tokens_raw": 4171,
+   "n_tokens": 4171
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-cross-entropy-method-85748a7e",
+   "source": "codetracebench",
+   "n_tokens_raw": 2306,
+   "n_tokens": 2306
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-deterministic-tarball-1853a607",
+   "source": "codetracebench",
+   "n_tokens_raw": 5679,
+   "n_tokens": 5679
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-find-official-code-cb546a81",
+   "source": "codetracebench",
+   "n_tokens_raw": 2286,
+   "n_tokens": 2286
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-fix-ocaml-gc-29624b4f",
+   "source": "codetracebench",
+   "n_tokens_raw": 4867,
+   "n_tokens": 4867
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-mteb-leaderboard-f8e86695",
+   "source": "codetracebench",
+   "n_tokens_raw": 1488,
+   "n_tokens": 1488
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-raman-fitting-a50296e9",
+   "source": "codetracebench",
+   "n_tokens_raw": 2213,
+   "n_tokens": 2213
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-sanitize-git-repo-8cc3539b",
+   "source": "codetracebench",
+   "n_tokens_raw": 1782,
+   "n_tokens": 1782
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-solve-sudoku-e694862a",
+   "source": "codetracebench",
+   "n_tokens_raw": 2923,
+   "n_tokens": 2923
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-train-fasttext-36447b26",
+   "source": "codetracebench",
+   "n_tokens_raw": 3857,
+   "n_tokens": 3857
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-word2vec-from-scratch-7aab3a5c",
+   "source": "codetracebench",
+   "n_tokens_raw": 2711,
+   "n_tokens": 2711
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-build-linux-kernel-qemu-ea803cf1",
+   "source": "codetracebench",
+   "n_tokens_raw": 3134,
+   "n_tokens": 3134
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-cancel-async-tasks-0e4b232f",
+   "source": "codetracebench",
+   "n_tokens_raw": 1712,
+   "n_tokens": 1712
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-conda-env-conflict-resolution-9f616e70",
+   "source": "codetracebench",
+   "n_tokens_raw": 2559,
+   "n_tokens": 2559
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-configure-git-webserver-957822b2",
+   "source": "codetracebench",
+   "n_tokens_raw": 1582,
+   "n_tokens": 1582
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-cron-broken-network-c02d5c8b",
+   "source": "codetracebench",
+   "n_tokens_raw": 2178,
+   "n_tokens": 2178
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-cross-entropy-method-2b0ae0fc",
+   "source": "codetracebench",
+   "n_tokens_raw": 3372,
+   "n_tokens": 3372
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-feal-linear-cryptanalysis-a513025a",
+   "source": "codetracebench",
+   "n_tokens_raw": 2411,
+   "n_tokens": 2411
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-feal-linear-cryptanalysis-dc150fab",
+   "source": "codetracebench",
+   "n_tokens_raw": 2411,
+   "n_tokens": 2411
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-fix-ocaml-gc-2299ab4a",
+   "source": "codetracebench",
+   "n_tokens_raw": 7702,
+   "n_tokens": 7702
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-log-summary-date-ranges-4ccdcaf1",
+   "source": "codetracebench",
+   "n_tokens_raw": 2084,
+   "n_tokens": 2084
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-port-compressor-4652dd99",
+   "source": "codetracebench",
+   "n_tokens_raw": 7789,
+   "n_tokens": 7789
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-sparql-professors-universities-b89f4939",
+   "source": "codetracebench",
+   "n_tokens_raw": 1846,
+   "n_tokens": 1846
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-train-fasttext-160a16df",
+   "source": "codetracebench",
+   "n_tokens_raw": 4607,
+   "n_tokens": 4607
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-word2vec-from-scratch-75c0627c",
+   "source": "codetracebench",
+   "n_tokens_raw": 1923,
+   "n_tokens": 1923
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-build-linux-kernel-qemu-74b06aac",
+   "source": "codetracebench",
+   "n_tokens_raw": 1519,
+   "n_tokens": 1519
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-feal-linear-cryptanalysis-59116f41",
+   "source": "codetracebench",
+   "n_tokens_raw": 2411,
+   "n_tokens": 2411
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-feal-linear-cryptanalysis-d77c94c6",
+   "source": "codetracebench",
+   "n_tokens_raw": 2411,
+   "n_tokens": 2411
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-fix-ocaml-gc-c786c6e9",
+   "source": "codetracebench",
+   "n_tokens_raw": 3403,
+   "n_tokens": 3403
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-port-compressor-c2412e3e",
+   "source": "codetracebench",
+   "n_tokens_raw": 3074,
+   "n_tokens": 3074
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-word2vec-from-scratch-17419983",
+   "source": "codetracebench",
+   "n_tokens_raw": 2574,
+   "n_tokens": 2574
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-acl-permissions-inheritance-1b7c8724",
+   "source": "codetracebench",
+   "n_tokens_raw": 1235,
+   "n_tokens": 1235
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-assign-seats-d7217704",
+   "source": "codetracebench",
+   "n_tokens_raw": 1808,
+   "n_tokens": 1808
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-build-linux-kernel-qemu-50b50af1",
+   "source": "codetracebench",
+   "n_tokens_raw": 3122,
+   "n_tokens": 3122
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-configure-git-webserver-a65d8a3c",
+   "source": "codetracebench",
+   "n_tokens_raw": 1506,
+   "n_tokens": 1506
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-cross-entropy-method-fd16274e",
+   "source": "codetracebench",
+   "n_tokens_raw": 2537,
+   "n_tokens": 2537
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-deterministic-tarball-f846b618",
+   "source": "codetracebench",
+   "n_tokens_raw": 4972,
+   "n_tokens": 4972
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-feal-linear-cryptanalysis-0b30dfe2",
+   "source": "codetracebench",
+   "n_tokens_raw": 7922,
+   "n_tokens": 7922
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-financial-document-processor-91e9fd8f",
+   "source": "codetracebench",
+   "n_tokens_raw": 5847,
+   "n_tokens": 5847
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-find-official-code-19fc1890",
+   "source": "codetracebench",
+   "n_tokens_raw": 1944,
+   "n_tokens": 1944
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-gcode-to-text-8ebcd8f4",
+   "source": "codetracebench",
+   "n_tokens_raw": 4828,
+   "n_tokens": 4828
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-port-compressor-af6f1e58",
+   "source": "codetracebench",
+   "n_tokens_raw": 7783,
+   "n_tokens": 7783
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-predict-customer-churn-7a8c6a7d",
+   "source": "codetracebench",
+   "n_tokens_raw": 2498,
+   "n_tokens": 2498
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-raman-fitting-a59eb945",
+   "source": "codetracebench",
+   "n_tokens_raw": 2121,
+   "n_tokens": 2121
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-solve-sudoku-ddc9b014",
+   "source": "codetracebench",
+   "n_tokens_raw": 1827,
+   "n_tokens": 1827
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-word2vec-from-scratch-6a85bde1",
+   "source": "codetracebench",
+   "n_tokens_raw": 3127,
+   "n_tokens": 3127
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-build-linux-kernel-qemu-36d9f9cd",
+   "source": "codetracebench",
+   "n_tokens_raw": 4289,
+   "n_tokens": 4289
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-clap-rs__clap-3684-d6409bb2",
+   "source": "codetracebench",
+   "n_tokens_raw": 2123,
+   "n_tokens": 2123
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-django__django-14999-5d6ca542",
+   "source": "codetracebench",
+   "n_tokens_raw": 2351,
+   "n_tokens": 2351
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-fix-ocaml-gc-c3957105",
+   "source": "codetracebench",
+   "n_tokens_raw": 4760,
+   "n_tokens": 4760
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-huggingface__transformers-19590-662e24c9",
+   "source": "codetracebench",
+   "n_tokens_raw": 2050,
+   "n_tokens": 2050
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-huggingface__transformers-28517-798d4cd4",
+   "source": "codetracebench",
+   "n_tokens_raw": 2151,
+   "n_tokens": 2151
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-iamkun__dayjs-1725-daa7ec2d",
+   "source": "codetracebench",
+   "n_tokens_raw": 2073,
+   "n_tokens": 2073
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5-09135d56",
+   "source": "codetracebench",
+   "n_tokens_raw": 2658,
+   "n_tokens": 2658
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-instance_ansible__ansible-5640093f1ca63fd6af231cc8a7fb7d40e1907b8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5-21500546",
+   "source": "codetracebench",
+   "n_tokens_raw": 3240,
+   "n_tokens": 3240
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-instance_ansible__ansible-a7d2a4e03209cff1e97e59fd54bb2b05fdbdbec6-v0f01c69f1e2528b935359cfe578530722bca2c59-bb4a3364",
+   "source": "codetracebench",
+   "n_tokens_raw": 2589,
+   "n_tokens": 2589
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-instance_qutebrowser__qutebrowser-bedc9f7fadf93f83d8dee95feeecb9922b6f063f-v2ef375ac784985212b1805e1d0431dc8f1b3c171-0d0f35a6",
+   "source": "codetracebench",
+   "n_tokens_raw": 1938,
+   "n_tokens": 1938
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-keras-team__keras-18871-e57260c2",
+   "source": "codetracebench",
+   "n_tokens_raw": 1830,
+   "n_tokens": 1830
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-matplotlib__matplotlib-26208-deec0657",
+   "source": "codetracebench",
+   "n_tokens_raw": 3485,
+   "n_tokens": 3485
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-microsoft__vscode-153857-20b3f0ba",
+   "source": "codetracebench",
+   "n_tokens_raw": 1713,
+   "n_tokens": 1713
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-mui__material-ui-28186-0b5e3162",
+   "source": "codetracebench",
+   "n_tokens_raw": 1643,
+   "n_tokens": 1643
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-nushell__nushell-13357-4bd10bdc",
+   "source": "codetracebench",
+   "n_tokens_raw": 4508,
+   "n_tokens": 4508
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-sveltejs__svelte-12649-2e0c7be4",
+   "source": "codetracebench",
+   "n_tokens_raw": 2010,
+   "n_tokens": 2010
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-train-fasttext-883f7b5c",
+   "source": "codetracebench",
+   "n_tokens_raw": 5604,
+   "n_tokens": 5604
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-vuejs__core-9213-5aade8e3",
+   "source": "codetracebench",
+   "n_tokens_raw": 3340,
+   "n_tokens": 3340
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-bank-trans-filter-d5f59c3e",
+   "source": "codetracebench",
+   "n_tokens_raw": 1802,
+   "n_tokens": 1802
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-cross-entropy-method-8c5e17f1",
+   "source": "codetracebench",
+   "n_tokens_raw": 4190,
+   "n_tokens": 4190
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-deterministic-tarball-6f98b923",
+   "source": "codetracebench",
+   "n_tokens_raw": 3423,
+   "n_tokens": 3423
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-feal-linear-cryptanalysis-01554082",
+   "source": "codetracebench",
+   "n_tokens_raw": 5346,
+   "n_tokens": 5346
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-find-official-code-36141fc3",
+   "source": "codetracebench",
+   "n_tokens_raw": 2041,
+   "n_tokens": 2041
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-fix-ocaml-gc-593f7d4d",
+   "source": "codetracebench",
+   "n_tokens_raw": 5866,
+   "n_tokens": 5866
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-port-compressor-b025b7a7",
+   "source": "codetracebench",
+   "n_tokens_raw": 7644,
+   "n_tokens": 7644
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-train-fasttext-26f08c39",
+   "source": "codetracebench",
+   "n_tokens_raw": 6204,
+   "n_tokens": 6204
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-word2vec-from-scratch-15c4b1f3",
+   "source": "codetracebench",
+   "n_tokens_raw": 3866,
+   "n_tokens": 3866
+  },
+  {
+   "id": "ctb/sweagent-OpenAI__GPT-5-huggingface__transformers-19590-6ee9899a",
+   "source": "codetracebench",
+   "n_tokens_raw": 4499,
+   "n_tokens": 4499
+  },
+  {
+   "id": "ctb/sweagent-OpenAI__GPT-5-huggingface__transformers-28517-9f0c9e72",
+   "source": "codetracebench",
+   "n_tokens_raw": 4090,
+   "n_tokens": 4090
+  },
+  {
+   "id": "ctb/sweagent-OpenAI__GPT-5-iamkun__dayjs-1725-4fa6a2e1",
+   "source": "codetracebench",
+   "n_tokens_raw": 4514,
+   "n_tokens": 4514
+  },
+  {
+   "id": "ctb/sweagent-OpenAI__GPT-5-instance_ansible__ansible-a7d2a4e03209cff1e97e59fd54bb2b05fdbdbec6-v0f01c69f1e2528b935359cfe578530722bca2c59-6b53fdb8",
+   "source": "codetracebench",
+   "n_tokens_raw": 3474,
+   "n_tokens": 3474
+  },
+  {
+   "id": "ctb/sweagent-OpenAI__GPT-5-keras-team__keras-18871-85aa3499",
+   "source": "codetracebench",
+   "n_tokens_raw": 2251,
+   "n_tokens": 2251
+  },
+  {
+   "id": "ww/Algorithm-Generated/0",
+   "source": "who_and_when",
+   "n_tokens_raw": 519,
+   "n_tokens": 519
+  },
+  {
+   "id": "ww/Algorithm-Generated/105",
+   "source": "who_and_when",
+   "n_tokens_raw": 1029,
+   "n_tokens": 1029
+  },
+  {
+   "id": "ww/Algorithm-Generated/106",
+   "source": "who_and_when",
+   "n_tokens_raw": 1055,
+   "n_tokens": 1055
+  },
+  {
+   "id": "ww/Algorithm-Generated/107",
+   "source": "who_and_when",
+   "n_tokens_raw": 678,
+   "n_tokens": 678
+  },
+  {
+   "id": "ww/Algorithm-Generated/117",
+   "source": "who_and_when",
+   "n_tokens_raw": 935,
+   "n_tokens": 935
+  },
+  {
+   "id": "ww/Algorithm-Generated/12",
+   "source": "who_and_when",
+   "n_tokens_raw": 1118,
+   "n_tokens": 1118
+  },
+  {
+   "id": "ww/Algorithm-Generated/125",
+   "source": "who_and_when",
+   "n_tokens_raw": 1139,
+   "n_tokens": 1139
+  },
+  {
+   "id": "ww/Algorithm-Generated/13",
+   "source": "who_and_when",
+   "n_tokens_raw": 628,
+   "n_tokens": 628
+  },
+  {
+   "id": "ww/Algorithm-Generated/14",
+   "source": "who_and_when",
+   "n_tokens_raw": 846,
+   "n_tokens": 846
+  },
+  {
+   "id": "ww/Algorithm-Generated/18",
+   "source": "who_and_when",
+   "n_tokens_raw": 1150,
+   "n_tokens": 1150
+  },
+  {
+   "id": "ww/Algorithm-Generated/20",
+   "source": "who_and_when",
+   "n_tokens_raw": 762,
+   "n_tokens": 762
+  },
+  {
+   "id": "ww/Algorithm-Generated/22",
+   "source": "who_and_when",
+   "n_tokens_raw": 1092,
+   "n_tokens": 1092
+  },
+  {
+   "id": "ww/Algorithm-Generated/24",
+   "source": "who_and_when",
+   "n_tokens_raw": 723,
+   "n_tokens": 723
+  },
+  {
+   "id": "ww/Algorithm-Generated/31",
+   "source": "who_and_when",
+   "n_tokens_raw": 971,
+   "n_tokens": 971
+  },
+  {
+   "id": "ww/Algorithm-Generated/34",
+   "source": "who_and_when",
+   "n_tokens_raw": 763,
+   "n_tokens": 763
+  },
+  {
+   "id": "ww/Algorithm-Generated/37",
+   "source": "who_and_when",
+   "n_tokens_raw": 858,
+   "n_tokens": 858
+  },
+  {
+   "id": "ww/Algorithm-Generated/39",
+   "source": "who_and_when",
+   "n_tokens_raw": 925,
+   "n_tokens": 925
+  },
+  {
+   "id": "ww/Algorithm-Generated/41",
+   "source": "who_and_when",
+   "n_tokens_raw": 996,
+   "n_tokens": 996
+  },
+  {
+   "id": "ww/Algorithm-Generated/43",
+   "source": "who_and_when",
+   "n_tokens_raw": 685,
+   "n_tokens": 685
+  },
+  {
+   "id": "ww/Algorithm-Generated/48",
+   "source": "who_and_when",
+   "n_tokens_raw": 1010,
+   "n_tokens": 1010
+  },
+  {
+   "id": "ww/Algorithm-Generated/49",
+   "source": "who_and_when",
+   "n_tokens_raw": 698,
+   "n_tokens": 698
+  },
+  {
+   "id": "ww/Algorithm-Generated/51",
+   "source": "who_and_when",
+   "n_tokens_raw": 460,
+   "n_tokens": 460
+  },
+  {
+   "id": "ww/Algorithm-Generated/52",
+   "source": "who_and_when",
+   "n_tokens_raw": 927,
+   "n_tokens": 927
+  },
+  {
+   "id": "ww/Algorithm-Generated/63",
+   "source": "who_and_when",
+   "n_tokens_raw": 1236,
+   "n_tokens": 1236
+  },
+  {
+   "id": "ww/Algorithm-Generated/65",
+   "source": "who_and_when",
+   "n_tokens_raw": 341,
+   "n_tokens": 341
+  },
+  {
+   "id": "ww/Algorithm-Generated/66",
+   "source": "who_and_when",
+   "n_tokens_raw": 399,
+   "n_tokens": 399
+  },
+  {
+   "id": "ww/Algorithm-Generated/7",
+   "source": "who_and_when",
+   "n_tokens_raw": 636,
+   "n_tokens": 636
+  },
+  {
+   "id": "ww/Algorithm-Generated/71",
+   "source": "who_and_when",
+   "n_tokens_raw": 726,
+   "n_tokens": 726
+  },
+  {
+   "id": "ww/Algorithm-Generated/78",
+   "source": "who_and_when",
+   "n_tokens_raw": 828,
+   "n_tokens": 828
+  },
+  {
+   "id": "ww/Algorithm-Generated/80",
+   "source": "who_and_when",
+   "n_tokens_raw": 1143,
+   "n_tokens": 1143
+  },
+  {
+   "id": "ww/Algorithm-Generated/84",
+   "source": "who_and_when",
+   "n_tokens_raw": 1033,
+   "n_tokens": 1033
+  },
+  {
+   "id": "ww/Algorithm-Generated/86",
+   "source": "who_and_when",
+   "n_tokens_raw": 1010,
+   "n_tokens": 1010
+  },
+  {
+   "id": "ww/Algorithm-Generated/88",
+   "source": "who_and_when",
+   "n_tokens_raw": 859,
+   "n_tokens": 859
+  },
+  {
+   "id": "ww/Algorithm-Generated/89",
+   "source": "who_and_when",
+   "n_tokens_raw": 696,
+   "n_tokens": 696
+  },
+  {
+   "id": "ww/Algorithm-Generated/91",
+   "source": "who_and_when",
+   "n_tokens_raw": 847,
+   "n_tokens": 847
+  },
+  {
+   "id": "ww/Algorithm-Generated/97",
+   "source": "who_and_when",
+   "n_tokens_raw": 953,
+   "n_tokens": 953
+  },
+  {
+   "id": "ww/Hand-Crafted/0",
+   "source": "who_and_when",
+   "n_tokens_raw": 5160,
+   "n_tokens": 5160
+  },
+  {
+   "id": "ww/Hand-Crafted/11",
+   "source": "who_and_when",
+   "n_tokens_raw": 1994,
+   "n_tokens": 1994
+  },
+  {
+   "id": "ww/Hand-Crafted/14",
+   "source": "who_and_when",
+   "n_tokens_raw": 7654,
+   "n_tokens": 7654
+  },
+  {
+   "id": "ww/Hand-Crafted/16",
+   "source": "who_and_when",
+   "n_tokens_raw": 7562,
+   "n_tokens": 7562
+  },
+  {
+   "id": "ww/Hand-Crafted/17",
+   "source": "who_and_when",
+   "n_tokens_raw": 2693,
+   "n_tokens": 2693
+  },
+  {
+   "id": "ww/Hand-Crafted/21",
+   "source": "who_and_when",
+   "n_tokens_raw": 7510,
+   "n_tokens": 7510
+  },
+  {
+   "id": "ww/Hand-Crafted/22",
+   "source": "who_and_when",
+   "n_tokens_raw": 7508,
+   "n_tokens": 7508
+  },
+  {
+   "id": "ww/Hand-Crafted/24",
+   "source": "who_and_when",
+   "n_tokens_raw": 2688,
+   "n_tokens": 2688
+  },
+  {
+   "id": "ww/Hand-Crafted/26",
+   "source": "who_and_when",
+   "n_tokens_raw": 1760,
+   "n_tokens": 1760
+  },
+  {
+   "id": "ww/Hand-Crafted/27",
+   "source": "who_and_when",
+   "n_tokens_raw": 1562,
+   "n_tokens": 1562
+  },
+  {
+   "id": "ww/Hand-Crafted/28",
+   "source": "who_and_when",
+   "n_tokens_raw": 1134,
+   "n_tokens": 1134
+  },
+  {
+   "id": "ww/Hand-Crafted/29",
+   "source": "who_and_when",
+   "n_tokens_raw": 408,
+   "n_tokens": 408
+  },
+  {
+   "id": "ww/Hand-Crafted/32",
+   "source": "who_and_when",
+   "n_tokens_raw": 1633,
+   "n_tokens": 1633
+  },
+  {
+   "id": "ww/Hand-Crafted/38",
+   "source": "who_and_when",
+   "n_tokens_raw": 7426,
+   "n_tokens": 7426
+  },
+  {
+   "id": "ww/Hand-Crafted/40",
+   "source": "who_and_when",
+   "n_tokens_raw": 7607,
+   "n_tokens": 7607
+  },
+  {
+   "id": "ww/Hand-Crafted/41",
+   "source": "who_and_when",
+   "n_tokens_raw": 1890,
+   "n_tokens": 1890
+  },
+  {
+   "id": "ww/Hand-Crafted/43",
+   "source": "who_and_when",
+   "n_tokens_raw": 4216,
+   "n_tokens": 4216
+  },
+  {
+   "id": "ww/Hand-Crafted/47",
+   "source": "who_and_when",
+   "n_tokens_raw": 1307,
+   "n_tokens": 1307
+  },
+  {
+   "id": "ww/Hand-Crafted/48",
+   "source": "who_and_when",
+   "n_tokens_raw": 2455,
+   "n_tokens": 2455
+  },
+  {
+   "id": "ww/Hand-Crafted/51",
+   "source": "who_and_when",
+   "n_tokens_raw": 1256,
+   "n_tokens": 1256
+  },
+  {
+   "id": "ww/Hand-Crafted/52",
+   "source": "who_and_when",
+   "n_tokens_raw": 4426,
+   "n_tokens": 4426
+  },
+  {
+   "id": "ww/Hand-Crafted/54",
+   "source": "who_and_when",
+   "n_tokens_raw": 7603,
+   "n_tokens": 7603
+  },
+  {
+   "id": "ww/Hand-Crafted/57",
+   "source": "who_and_when",
+   "n_tokens_raw": 3477,
+   "n_tokens": 3477
+  },
+  {
+   "id": "ww/Hand-Crafted/7",
+   "source": "who_and_when",
+   "n_tokens_raw": 7624,
+   "n_tokens": 7624
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_069__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1163,
+   "n_tokens": 1163
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_084__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1270,
+   "n_tokens": 1270
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_111__valid_unseen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1234,
+   "n_tokens": 1234
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_122__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1224,
+   "n_tokens": 1224
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_247__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1287,
+   "n_tokens": 1287
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_300__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1105,
+   "n_tokens": 1105
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_346__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1484,
+   "n_tokens": 1484
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_038__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1347,
+   "n_tokens": 1347
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_049__valid_unseen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1139,
+   "n_tokens": 1139
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_065__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1320,
+   "n_tokens": 1320
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_118__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1281,
+   "n_tokens": 1281
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_124__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1343,
+   "n_tokens": 1343
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_138__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1371,
+   "n_tokens": 1371
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_156__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1200,
+   "n_tokens": 1200
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_298__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1301,
+   "n_tokens": 1301
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_346__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1487,
+   "n_tokens": 1487
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_383__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1328,
+   "n_tokens": 1328
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_038__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1268,
+   "n_tokens": 1268
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_077__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1093,
+   "n_tokens": 1093
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_078__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1193,
+   "n_tokens": 1193
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_080__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1365,
+   "n_tokens": 1365
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_084__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1377,
+   "n_tokens": 1377
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_113__valid_unseen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1276,
+   "n_tokens": 1276
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_156__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1195,
+   "n_tokens": 1195
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_285__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1089,
+   "n_tokens": 1089
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_304__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1262,
+   "n_tokens": 1262
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_312__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1454,
+   "n_tokens": 1454
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_359__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1314,
+   "n_tokens": 1314
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_007__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1211,
+   "n_tokens": 1211
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_017__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1283,
+   "n_tokens": 1283
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_044__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1111,
+   "n_tokens": 1111
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_053__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1160,
+   "n_tokens": 1160
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_065__valid_unseen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1135,
+   "n_tokens": 1135
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_067__valid_unseen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1194,
+   "n_tokens": 1194
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_079__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1105,
+   "n_tokens": 1105
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_094__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1464,
+   "n_tokens": 1464
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_137__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1085,
+   "n_tokens": 1085
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_138__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1302,
+   "n_tokens": 1302
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_139__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1286,
+   "n_tokens": 1286
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_156__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1172,
+   "n_tokens": 1172
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_247__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1255,
+   "n_tokens": 1255
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_252__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1351,
+   "n_tokens": 1351
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_300__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1208,
+   "n_tokens": 1208
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_346__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1455,
+   "n_tokens": 1455
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.1__job_075__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1274,
+   "n_tokens": 1274
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.1__job_111__valid_unseen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1349,
+   "n_tokens": 1349
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.1__job_156__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1209,
+   "n_tokens": 1209
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.1__job_346__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1374,
+   "n_tokens": 1374
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.1__job_383__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1319,
+   "n_tokens": 1319
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_038__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1281,
+   "n_tokens": 1281
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_069__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1176,
+   "n_tokens": 1176
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_079__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1111,
+   "n_tokens": 1111
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_094__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1818,
+   "n_tokens": 1818
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_108__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1537,
+   "n_tokens": 1537
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_109__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1201,
+   "n_tokens": 1201
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_122__valid_seen",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1232,
+   "n_tokens": 1232
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_139__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1536,
+   "n_tokens": 1536
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_247__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1349,
+   "n_tokens": 1349
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_271__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1143,
+   "n_tokens": 1143
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_397__train",
+   "source": "who_and_when_pro",
+   "n_tokens_raw": 1238,
+   "n_tokens": 1238
+  }
+ ]
+}

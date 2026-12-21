@@ -1,0 +1,772 @@
+{
+ "n_profiled": 30,
+ "rules": [
+  [
+   "full_attention",
+   "flash|fmha|sdpa|attention|softmax"
+  ],
+  [
+   "conv",
+   "conv"
+  ],
+  [
+   "gdn_fla",
+   "chunk_|gated_delta|wy_fast|recompute_w_u|solve_tril|merge_\\d+x\\d+|scaled_dot_kkt|l2norm|fused_recurrent|cumsum|fwd_kernel|fla"
+  ],
+  [
+   "matmul",
+   "gemm|cutlass|xmma|cublas|gemv|nvjet|s16816|ampere_|sm80_|wgmma|splitk|matmul"
+  ],
+  [
+   "norm_elementwise",
+   ".*"
+  ]
+ ],
+ "all": {
+  "n_traces": 30,
+  "tokens": 60307,
+  "gpu_time_share": {
+   "gdn_fla": 0.052473453417325316,
+   "full_attention": 0.02930888183927558,
+   "matmul": 0.3657835572787131,
+   "conv": 0.013553130599232653,
+   "norm_elementwise": 0.5378250135305075,
+   "pooling_heads_other": 0.0009349511304009045,
+   "memcpy_memset": 0.00012101220454486366
+  },
+  "gpu_time_s": {
+   "gdn_fla": 0.35239915299999997,
+   "full_attention": 0.196831435,
+   "matmul": 2.456514816,
+   "conv": 0.091019581,
+   "norm_elementwise": 3.6119040559999998,
+   "pooling_heads_other": 0.006278908,
+   "memcpy_memset": 0.000812689
+  },
+  "wall_s": 7.762037999000313,
+  "gpu_busy_frac_of_wall": 0.8652058927650828,
+  "gpu_idle_frac_of_wall": 0.13479410723491725,
+  "idle_within_kernel_span_frac": 0.08189501905526897,
+  "mean_kernel_us": 161.11123303905575,
+  "kernels_per_trace": 1389.4666666666667
+ },
+ "short_lt1k": {
+  "n_traces": 8,
+  "tokens": 3952,
+  "gpu_time_share": {
+   "gdn_fla": 0.05328200693453964,
+   "full_attention": 0.006671438242442139,
+   "matmul": 0.39955144657422953,
+   "conv": 0.013043998386187864,
+   "norm_elementwise": 0.5261109633199814,
+   "pooling_heads_other": 0.0009218864780391048,
+   "memcpy_memset": 0.0004182600645803449
+  },
+  "gpu_time_s": {
+   "gdn_fla": 0.024174225999999997,
+   "full_attention": 0.003026854,
+   "matmul": 0.18127783700000005,
+   "conv": 0.005918106,
+   "norm_elementwise": 0.23869831600000008,
+   "pooling_heads_other": 0.000418263,
+   "memcpy_memset": 0.00018976600000000004
+  },
+  "wall_s": 0.7990094490000956,
+  "gpu_busy_frac_of_wall": 0.5678325064286983,
+  "gpu_idle_frac_of_wall": 0.4321674935713017,
+  "idle_within_kernel_span_frac": 0.4864818729870011,
+  "mean_kernel_us": 40.734725085293604,
+  "kernels_per_trace": 1392.25
+ },
+ "mid_1k_4k": {
+  "n_traces": 18,
+  "tokens": 31662,
+  "gpu_time_share": {
+   "gdn_fla": 0.0535787378002414,
+   "full_attention": 0.01668346535956737,
+   "matmul": 0.3658528048190445,
+   "conv": 0.013747846803196061,
+   "norm_elementwise": 0.5489600626135615,
+   "pooling_heads_other": 0.0010565368291718172,
+   "memcpy_memset": 0.00012054577521746634
+  },
+  "gpu_time_s": {
+   "gdn_fla": 0.186026297,
+   "full_attention": 0.057925278,
+   "matmul": 1.270247216,
+   "conv": 0.047732760000000006,
+   "norm_elementwise": 1.9059987569999992,
+   "pooling_heads_other": 0.0036683139999999998,
+   "memcpy_memset": 0.00041853699999999997
+  },
+  "wall_s": 3.7726726170002394,
+  "gpu_busy_frac_of_wall": 0.9203070850149432,
+  "gpu_idle_frac_of_wall": 0.07969291498505682,
+  "idle_within_kernel_span_frac": 0.04034638012618885,
+  "mean_kernel_us": 139.20363880202066,
+  "kernels_per_trace": 1385.6666666666667
+ },
+ "long_gt4k": {
+  "n_traces": 4,
+  "tokens": 24693,
+  "gpu_time_share": {
+   "gdn_fla": 0.050966518165587754,
+   "full_attention": 0.048701558971959893,
+   "matmul": 0.3602062060103478,
+   "conv": 0.013393612103521477,
+   "norm_elementwise": 0.52587307874729,
+   "pooling_heads_other": 0.0007857704236424864,
+   "memcpy_memset": 7.325557765072576e-05
+  },
+  "gpu_time_s": {
+   "gdn_fla": 0.14219862999999996,
+   "full_attention": 0.135879303,
+   "matmul": 1.0049897629999995,
+   "conv": 0.037368715000000004,
+   "norm_elementwise": 1.4672069830000003,
+   "pooling_heads_other": 0.0021923309999999996,
+   "memcpy_memset": 0.00020438599999999998
+  },
+  "wall_s": 3.190355932999978,
+  "gpu_busy_frac_of_wall": 0.8745231561122044,
+  "gpu_idle_frac_of_wall": 0.12547684388779556,
+  "idle_within_kernel_span_frac": 0.008266816300922408,
+  "mean_kernel_us": 497.86582994289785,
+  "kernels_per_trace": 1401.0
+ },
+ "top15": [
+  {
+   "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensoro",
+   "bucket": "matmul",
+   "gpu_s": 0.9655679130000002,
+   "calls": 543
+  },
+  {
+   "kernel": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, 4, Tr",
+   "bucket": "norm_elementwise",
+   "gpu_s": 0.7948673849999984,
+   "calls": 2250
+  },
+  {
+   "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase",
+   "bucket": "norm_elementwise",
+   "gpu_s": 0.6373516299999984,
+   "calls": 3750
+  },
+  {
+   "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::b",
+   "bucket": "norm_elementwise",
+   "gpu_s": 0.6368198769999994,
+   "calls": 2310
+  },
+  {
+   "kernel": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{la",
+   "bucket": "norm_elementwise",
+   "gpu_s": 0.44119467400000145,
+   "calls": 5100
+  },
+  {
+   "kernel": "ampere_sgemm_32x128_tn",
+   "bucket": "matmul",
+   "gpu_s": 0.32243482900000003,
+   "calls": 1776
+  },
+  {
+   "kernel": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float",
+   "bucket": "norm_elementwise",
+   "gpu_s": 0.2646821889999997,
+   "calls": 2340
+  },
+  {
+   "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x4_tn_align8>(cutlass_80_tensoro",
+   "bucket": "matmul",
+   "gpu_s": 0.24555126799999993,
+   "calls": 420
+  },
+  {
+   "kernel": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<256, 64, 64, 4, false, false, cutlass::bfloat16_t",
+   "bucket": "full_attention",
+   "gpu_s": 0.196831435,
+   "calls": 90
+  },
+  {
+   "kernel": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn",
+   "bucket": "matmul",
+   "gpu_s": 0.17653491099999985,
+   "calls": 528
+  },
+  {
+   "kernel": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn",
+   "bucket": "matmul",
+   "gpu_s": 0.170246261,
+   "calls": 234
+  },
+  {
+   "kernel": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_tn",
+   "bucket": "matmul",
+   "gpu_s": 0.1620653129999999,
+   "calls": 297
+  },
+  {
+   "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::pow_tensor_scalar_kernel_",
+   "bucket": "norm_elementwise",
+   "gpu_s": 0.15959289000000002,
+   "calls": 1170
+  },
+  {
+   "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::silu_kernel(at::TensorIte",
+   "bucket": "norm_elementwise",
+   "gpu_s": 0.12818523800000003,
+   "calls": 630
+  },
+  {
+   "kernel": "ampere_sgemm_128x32_tn",
+   "bucket": "matmul",
+   "gpu_s": 0.12699148199999993,
+   "calls": 1455
+  }
+ ],
+ "per_trace": [
+  {
+   "id": "apb/bfcl/29/4",
+   "n_tokens": 58,
+   "wall_s": 0.13539690999994036,
+   "gpu_busy_s": 0.01083048828125,
+   "kernel_span_s": 0.1080247548828125,
+   "sum_kernel_s": 0.010830473,
+   "buckets_s": {
+    "memcpy_memset": 5.171e-06,
+    "norm_elementwise": 0.0030019400000000003,
+    "matmul": 0.0072337569999999995,
+    "conv": 9.7176e-05,
+    "gdn_fla": 0.00045684500000000016,
+    "full_attention": 2.7956e-05,
+    "pooling_heads_other": 7.6280000000000005e-06
+   },
+   "n_kernels": 1330
+  },
+  {
+   "id": "apb/hotpotqa/39/1",
+   "n_tokens": 244,
+   "wall_s": 0.13211727200007317,
+   "gpu_busy_s": 0.02745145703125,
+   "kernel_span_s": 0.1311650751953125,
+   "sum_kernel_s": 0.02745143900000001,
+   "buckets_s": {
+    "memcpy_memset": 1.7675999999999995e-05,
+    "norm_elementwise": 0.013910879000000011,
+    "matmul": 0.011439549,
+    "conv": 0.00037395099999999997,
+    "gdn_fla": 0.001565811,
+    "full_attention": 0.000126694,
+    "pooling_heads_other": 1.6879000000000002e-05
+   },
+   "n_kernels": 1373
+  },
+  {
+   "id": "ww/Algorithm-Generated/65",
+   "n_tokens": 341,
+   "wall_s": 0.06785242200010089,
+   "gpu_busy_s": 0.039564236328125,
+   "kernel_span_s": 0.100733638671875,
+   "sum_kernel_s": 0.039564202999999985,
+   "buckets_s": {
+    "memcpy_memset": 3.141600000000002e-05,
+    "norm_elementwise": 0.020256116999999987,
+    "matmul": 0.016415792999999998,
+    "conv": 0.000499602,
+    "gdn_fla": 0.00212138,
+    "full_attention": 0.000204325,
+    "pooling_heads_other": 3.557e-05
+   },
+   "n_kernels": 1400
+  },
+  {
+   "id": "ww/Algorithm-Generated/51",
+   "n_tokens": 460,
+   "wall_s": 0.06492263799998454,
+   "gpu_busy_s": 0.05340844140625,
+   "kernel_span_s": 0.071879330078125,
+   "sum_kernel_s": 0.05340841600000001,
+   "buckets_s": {
+    "memcpy_memset": 2.5844000000000005e-05,
+    "norm_elementwise": 0.028300294000000007,
+    "matmul": 0.021251405,
+    "conv": 0.000671779,
+    "gdn_fla": 0.0027936429999999984,
+    "full_attention": 0.000316028,
+    "pooling_heads_other": 4.9423e-05
+   },
+   "n_kernels": 1395
+  },
+  {
+   "id": "apb/bfcl/29/1",
+   "n_tokens": 600,
+   "wall_s": 0.10854165900002499,
+   "gpu_busy_s": 0.065340130859375,
+   "kernel_span_s": 0.1161810908203125,
+   "sum_kernel_s": 0.06534011900000007,
+   "buckets_s": {
+    "memcpy_memset": 3.18e-05,
+    "norm_elementwise": 0.03556596700000005,
+    "matmul": 0.02481449700000002,
+    "conv": 0.000860567,
+    "gdn_fla": 0.003547382,
+    "full_attention": 0.00044390099999999996,
+    "pooling_heads_other": 7.600499999999999e-05
+   },
+   "n_kernels": 1420
+  },
+  {
+   "id": "apb/gaia_dev/17/2",
+   "n_tokens": 645,
+   "wall_s": 0.08628923499998109,
+   "gpu_busy_s": 0.075404576171875,
+   "kernel_span_s": 0.1472257744140625,
+   "sum_kernel_s": 0.07540455499999997,
+   "buckets_s": {
+    "memcpy_memset": 2.5005000000000012e-05,
+    "norm_elementwise": 0.038952578999999994,
+    "matmul": 0.03092090599999997,
+    "conv": 0.000997047,
+    "gdn_fla": 0.003927511999999999,
+    "full_attention": 0.000521294,
+    "pooling_heads_other": 6.021199999999999e-05
+   },
+   "n_kernels": 1411
+  },
+  {
+   "id": "apb/bfcl/29/2",
+   "n_tokens": 745,
+   "wall_s": 0.09474146499997005,
+   "gpu_busy_s": 0.083878125,
+   "kernel_span_s": 0.1060695380859375,
+   "sum_kernel_s": 0.08387809900000005,
+   "buckets_s": {
+    "memcpy_memset": 3.5540000000000015e-05,
+    "norm_elementwise": 0.04529063600000002,
+    "matmul": 0.03237679000000004,
+    "conv": 0.0011215259999999999,
+    "gdn_fla": 0.004366055999999998,
+    "full_attention": 0.000605758,
+    "pooling_heads_other": 8.179300000000001e-05
+   },
+   "n_kernels": 1420
+  },
+  {
+   "id": "ww/Algorithm-Generated/88",
+   "n_tokens": 859,
+   "wall_s": 0.10914784800002053,
+   "gpu_busy_s": 0.0978260830078125,
+   "kernel_span_s": 0.102240802734375,
+   "sum_kernel_s": 0.09782606400000003,
+   "buckets_s": {
+    "memcpy_memset": 1.7313999999999997e-05,
+    "norm_elementwise": 0.053419904000000004,
+    "matmul": 0.03682514000000002,
+    "conv": 0.0012964580000000001,
+    "gdn_fla": 0.005395597000000001,
+    "full_attention": 0.0007808979999999999,
+    "pooling_heads_other": 9.075299999999998e-05
+   },
+   "n_kernels": 1389
+  },
+  {
+   "id": "apb/bfcl/16/1",
+   "n_tokens": 1028,
+   "wall_s": 0.1316470040000013,
+   "gpu_busy_s": 0.117086310546875,
+   "kernel_span_s": 0.12333691015625,
+   "sum_kernel_s": 0.11708630499999985,
+   "buckets_s": {
+    "memcpy_memset": 2.066300000000001e-05,
+    "norm_elementwise": 0.06097021799999989,
+    "matmul": 0.04739582499999996,
+    "conv": 0.001574286,
+    "gdn_fla": 0.005920387999999999,
+    "full_attention": 0.001089466,
+    "pooling_heads_other": 0.00011545900000000001
+   },
+   "n_kernels": 1391
+  },
+  {
+   "id": "apb/tau2/9/1",
+   "n_tokens": 1093,
+   "wall_s": 0.13444688300000962,
+   "gpu_busy_s": 0.1285431875,
+   "kernel_span_s": 0.1491912060546875,
+   "sum_kernel_s": 0.12854317400000004,
+   "buckets_s": {
+    "memcpy_memset": 1.4083999999999998e-05,
+    "norm_elementwise": 0.06827361200000003,
+    "matmul": 0.050501873,
+    "conv": 0.001730816,
+    "gdn_fla": 0.0063537390000000015,
+    "full_attention": 0.0015675139999999999,
+    "pooling_heads_other": 0.000101536
+   },
+   "n_kernels": 1388
+  },
+  {
+   "id": "apb/hotpotqa/22/2",
+   "n_tokens": 1129,
+   "wall_s": 0.14974078500006271,
+   "gpu_busy_s": 0.124105390625,
+   "kernel_span_s": 0.1284182353515625,
+   "sum_kernel_s": 0.12410538800000005,
+   "buckets_s": {
+    "memcpy_memset": 1.8704999999999998e-05,
+    "norm_elementwise": 0.06685984700000004,
+    "matmul": 0.04790415600000001,
+    "conv": 0.001628731,
+    "gdn_fla": 0.0063690990000000005,
+    "full_attention": 0.001223546,
+    "pooling_heads_other": 0.00010130400000000002
+   },
+   "n_kernels": 1368
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_069__valid_seen",
+   "n_tokens": 1163,
+   "wall_s": 0.1446242990000428,
+   "gpu_busy_s": 0.1316122841796875,
+   "kernel_span_s": 0.150973337890625,
+   "sum_kernel_s": 0.131612274,
+   "buckets_s": {
+    "memcpy_memset": 1.5964999999999994e-05,
+    "norm_elementwise": 0.06947152399999998,
+    "matmul": 0.052224450000000026,
+    "conv": 0.0017774860000000002,
+    "gdn_fla": 0.006591968,
+    "full_attention": 0.001329171,
+    "pooling_heads_other": 0.00020171
+   },
+   "n_kernels": 1398
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_007__train",
+   "n_tokens": 1211,
+   "wall_s": 0.14915727799996148,
+   "gpu_busy_s": 0.131795654296875,
+   "kernel_span_s": 0.13685212109375,
+   "sum_kernel_s": 0.13179563799999994,
+   "buckets_s": {
+    "memcpy_memset": 1.5737e-05,
+    "norm_elementwise": 0.07322694599999995,
+    "matmul": 0.048352428999999995,
+    "conv": 0.0017477680000000002,
+    "gdn_fla": 0.006900059,
+    "full_attention": 0.001335289,
+    "pooling_heads_other": 0.00021741
+   },
+   "n_kernels": 1398
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_038__valid_seen",
+   "n_tokens": 1268,
+   "wall_s": 0.14736664599990945,
+   "gpu_busy_s": 0.1363522646484375,
+   "kernel_span_s": 0.1444891904296875,
+   "sum_kernel_s": 0.13635224899999998,
+   "buckets_s": {
+    "memcpy_memset": 2.1664e-05,
+    "norm_elementwise": 0.07740738499999995,
+    "matmul": 0.048194408000000036,
+    "conv": 0.0019086820000000003,
+    "gdn_fla": 0.0071334020000000005,
+    "full_attention": 0.0014668440000000001,
+    "pooling_heads_other": 0.00021986400000000003
+   },
+   "n_kernels": 1398
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_298__train",
+   "n_tokens": 1301,
+   "wall_s": 0.15704467900002328,
+   "gpu_busy_s": 0.145809396484375,
+   "kernel_span_s": 0.15026588671875,
+   "sum_kernel_s": 0.14580938400000004,
+   "buckets_s": {
+    "memcpy_memset": 2.8283999999999996e-05,
+    "norm_elementwise": 0.07843263900000001,
+    "matmul": 0.055248398000000025,
+    "conv": 0.0022235099999999997,
+    "gdn_fla": 0.008076274,
+    "full_attention": 0.0015883110000000002,
+    "pooling_heads_other": 0.000211968
+   },
+   "n_kernels": 1407
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_247__train",
+   "n_tokens": 1349,
+   "wall_s": 0.1645202470000413,
+   "gpu_busy_s": 0.1479753544921875,
+   "kernel_span_s": 0.166569572265625,
+   "sum_kernel_s": 0.14797534199999995,
+   "buckets_s": {
+    "memcpy_memset": 2.9875999999999997e-05,
+    "norm_elementwise": 0.08055083099999998,
+    "matmul": 0.055041948999999986,
+    "conv": 0.001964149,
+    "gdn_fla": 0.008077818,
+    "full_attention": 0.0020872,
+    "pooling_heads_other": 0.00022351899999999996
+   },
+   "n_kernels": 1407
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_312__train",
+   "n_tokens": 1454,
+   "wall_s": 0.16886848600006488,
+   "gpu_busy_s": 0.1541268037109375,
+   "kernel_span_s": 0.158511919921875,
+   "sum_kernel_s": 0.15412679399999987,
+   "buckets_s": {
+    "memcpy_memset": 2.6058e-05,
+    "norm_elementwise": 0.08537312799999987,
+    "matmul": 0.05608758,
+    "conv": 0.002140238,
+    "gdn_fla": 0.008387646,
+    "full_attention": 0.001893158,
+    "pooling_heads_other": 0.000218986
+   },
+   "n_kernels": 1398
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_139__train",
+   "n_tokens": 1536,
+   "wall_s": 0.18468223000002126,
+   "gpu_busy_s": 0.1619514716796875,
+   "kernel_span_s": 0.1754235322265625,
+   "sum_kernel_s": 0.16195145000000002,
+   "buckets_s": {
+    "memcpy_memset": 2.379e-05,
+    "norm_elementwise": 0.09012485100000002,
+    "matmul": 0.05866129400000001,
+    "conv": 0.002222011,
+    "gdn_fla": 0.008656211999999998,
+    "full_attention": 0.002047247,
+    "pooling_heads_other": 0.00021604500000000002
+   },
+   "n_kernels": 1398
+  },
+  {
+   "id": "apb/hotpotqa/44/2",
+   "n_tokens": 1731,
+   "wall_s": 0.20457182000006924,
+   "gpu_busy_s": 0.19053884765625,
+   "kernel_span_s": 0.1958701376953125,
+   "sum_kernel_s": 0.19053884299999985,
+   "buckets_s": {
+    "memcpy_memset": 1.7067999999999997e-05,
+    "norm_elementwise": 0.10516051599999982,
+    "matmul": 0.06881363700000002,
+    "conv": 0.002922489,
+    "gdn_fla": 0.010769077000000002,
+    "full_attention": 0.0027150969999999996,
+    "pooling_heads_other": 0.00014095899999999996
+   },
+   "n_kernels": 1370
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-sparql-professors-universities-b89f4939",
+   "n_tokens": 1846,
+   "wall_s": 0.21444123100002344,
+   "gpu_busy_s": 0.2009565341796875,
+   "kernel_span_s": 0.2053888505859375,
+   "sum_kernel_s": 0.2009565289999999,
+   "buckets_s": {
+    "memcpy_memset": 1.847e-05,
+    "norm_elementwise": 0.11160894199999986,
+    "matmul": 0.07203498000000005,
+    "conv": 0.002668871,
+    "gdn_fla": 0.011525541,
+    "full_attention": 0.0029232,
+    "pooling_heads_other": 0.000176525
+   },
+   "n_kernels": 1379
+  },
+  {
+   "id": "ww/Hand-Crafted/11",
+   "n_tokens": 1994,
+   "wall_s": 0.2304792989999669,
+   "gpu_busy_s": 0.217291103515625,
+   "kernel_span_s": 0.22263633203125,
+   "sum_kernel_s": 0.21729108099999994,
+   "buckets_s": {
+    "memcpy_memset": 7.962000000000001e-06,
+    "norm_elementwise": 0.11960367599999996,
+    "matmul": 0.07930615799999999,
+    "conv": 0.0029121200000000002,
+    "gdn_fla": 0.011470815999999998,
+    "full_attention": 0.0037709679999999995,
+    "pooling_heads_other": 0.00021938099999999997
+   },
+   "n_kernels": 1363
+  },
+  {
+   "id": "apb/tau2/6/2",
+   "n_tokens": 2119,
+   "wall_s": 0.24241628000004312,
+   "gpu_busy_s": 0.226665392578125,
+   "kernel_span_s": 0.2307890888671875,
+   "sum_kernel_s": 0.22666538599999975,
+   "buckets_s": {
+    "memcpy_memset": 6.846999999999999e-06,
+    "norm_elementwise": 0.12609813899999978,
+    "matmul": 0.08074579399999997,
+    "conv": 0.0031581789999999997,
+    "gdn_fla": 0.012483498,
+    "full_attention": 0.003940407,
+    "pooling_heads_other": 0.00023252199999999998
+   },
+   "n_kernels": 1351
+  },
+  {
+   "id": "apb/tau2/19/3",
+   "n_tokens": 2333,
+   "wall_s": 0.2821530359999542,
+   "gpu_busy_s": 0.2713678330078125,
+   "kernel_span_s": 0.2786770986328125,
+   "sum_kernel_s": 0.27136782800000003,
+   "buckets_s": {
+    "memcpy_memset": 5.377299999999998e-05,
+    "norm_elementwise": 0.14990365900000005,
+    "matmul": 0.09754163499999999,
+    "conv": 0.003532387,
+    "gdn_fla": 0.015173508999999996,
+    "full_attention": 0.004948391999999999,
+    "pooling_heads_other": 0.00021447300000000005
+   },
+   "n_kernels": 1372
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-conda-env-conflict-resolution-9f616e70",
+   "n_tokens": 2559,
+   "wall_s": 0.3079058050000185,
+   "gpu_busy_s": 0.2722676142578125,
+   "kernel_span_s": 0.2779305361328125,
+   "sum_kernel_s": 0.27226758599999973,
+   "buckets_s": {
+    "memcpy_memset": 4.2694e-05,
+    "norm_elementwise": 0.1530638869999998,
+    "matmul": 0.09464794099999996,
+    "conv": 0.0038842760000000003,
+    "gdn_fla": 0.014971201000000003,
+    "full_attention": 0.005420137,
+    "pooling_heads_other": 0.00023745
+   },
+   "n_kernels": 1381
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-port-compressor-c2412e3e",
+   "n_tokens": 3074,
+   "wall_s": 0.3560043410000162,
+   "gpu_busy_s": 0.3376657275390625,
+   "kernel_span_s": 0.3422559482421875,
+   "sum_kernel_s": 0.33766572600000033,
+   "buckets_s": {
+    "memcpy_memset": 8.503e-06,
+    "norm_elementwise": 0.18484147500000028,
+    "matmul": 0.12212255200000002,
+    "conv": 0.004492138000000001,
+    "gdn_fla": 0.017747056,
+    "full_attention": 0.008177319,
+    "pooling_heads_other": 0.0002766829999999999
+   },
+   "n_kernels": 1382
+  },
+  {
+   "id": "ctb/sweagent-OpenAI__GPT-5-instance_ansible__ansible-a7d2a4e03209cff1e97e59fd54bb2b05fdbdbec6-v0f01c69f1e2528b935359cfe578530722bca2c59-6b53fdb8",
+   "n_tokens": 3474,
+   "wall_s": 0.40260226800000964,
+   "gpu_busy_s": 0.37590616796875,
+   "kernel_span_s": 0.380410240234375,
+   "sum_kernel_s": 0.37590618200000003,
+   "buckets_s": {
+    "memcpy_memset": 4.839399999999999e-05,
+    "norm_elementwise": 0.20502748200000004,
+    "matmul": 0.13542215700000002,
+    "conv": 0.005244623,
+    "gdn_fla": 0.01941899399999999,
+    "full_attention": 0.010402012,
+    "pooling_heads_other": 0.0003425200000000001
+   },
+   "n_kernels": 1393
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-build-linux-kernel-qemu-36d9f9cd",
+   "n_tokens": 4289,
+   "wall_s": 0.4905026330000055,
+   "gpu_busy_s": 0.476454037109375,
+   "kernel_span_s": 0.4841862880859375,
+   "sum_kernel_s": 0.4764540489999998,
+   "buckets_s": {
+    "memcpy_memset": 5.686499999999996e-05,
+    "norm_elementwise": 0.256614546,
+    "matmul": 0.17219301999999984,
+    "conv": 0.0062919510000000005,
+    "gdn_fla": 0.024357485999999994,
+    "full_attention": 0.016601575,
+    "pooling_heads_other": 0.0003386060000000001
+   },
+   "n_kernels": 1377
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-deterministic-tarball-f846b618",
+   "n_tokens": 4972,
+   "wall_s": 0.8589477399999623,
+   "gpu_busy_s": 0.5596158984375,
+   "kernel_span_s": 0.5644357412109375,
+   "sum_kernel_s": 0.559615906,
+   "buckets_s": {
+    "memcpy_memset": 2.1661999999999997e-05,
+    "norm_elementwise": 0.2953055320000002,
+    "matmul": 0.20621024199999982,
+    "conv": 0.007213952,
+    "gdn_fla": 0.029523654000000007,
+    "full_attention": 0.020915166,
+    "pooling_heads_other": 0.00042569800000000007
+   },
+   "n_kernels": 1392
+  },
+  {
+   "id": "ww/Hand-Crafted/21",
+   "n_tokens": 7510,
+   "wall_s": 0.8886197520000678,
+   "gpu_busy_s": 0.8548738857421875,
+   "kernel_span_s": 0.86112487109375,
+   "sum_kernel_s": 0.8548738559999999,
+   "buckets_s": {
+    "memcpy_memset": 9.503800000000003e-05,
+    "norm_elementwise": 0.450786591,
+    "matmul": 0.3004550669999999,
+    "conv": 0.012212068000000001,
+    "gdn_fla": 0.043164135999999985,
+    "full_attention": 0.047340702,
+    "pooling_heads_other": 0.0008202539999999999
+   },
+   "n_kernels": 1443
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-feal-linear-cryptanalysis-0b30dfe2",
+   "n_tokens": 7922,
+   "wall_s": 0.9522858079999423,
+   "gpu_busy_s": 0.899096318359375,
+   "kernel_span_s": 0.90355025,
+   "sum_kernel_s": 0.8990963000000001,
+   "buckets_s": {
+    "memcpy_memset": 3.0820999999999995e-05,
+    "norm_elementwise": 0.464500314,
+    "matmul": 0.32613143400000005,
+    "conv": 0.011650744,
+    "gdn_fla": 0.045153353999999986,
+    "full_attention": 0.051021859999999995,
+    "pooling_heads_other": 0.0006077729999999998
+   },
+   "n_kernels": 1392
+  }
+ ],
+ "bucket_names_seen": null
+}

@@ -1,0 +1,354 @@
+[
+ {
+  "name": "1_merge_lora",
+  "flags": {
+   "merge": true,
+   "compile": false,
+   "fused": false,
+   "ref_ops": false,
+   "graphs": false,
+   "batch": 0,
+   "repeats": 2,
+   "tf32": false
+  },
+  "traces_per_s": 5.822839294526033,
+  "tokens_per_s": 11351.547566821242,
+  "p50_ms": 117.65231449999192,
+  "p95_ms": 504.8460740499865,
+  "peak_GiB": 1.475761890411377,
+  "kernels_per_trace": 820.4,
+  "repeats": 2,
+  "repeat_s": [
+   51.413612059,
+   51.62935372200002
+  ],
+  "parity": {
+   "max_abs_diff": 0.02767959010405202,
+   "argmax_match": 0.9866666666666667,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "parity_class": "FAILS",
+  "flips": {
+   "n": 4,
+   "ref_top2_gap": [
+    0.0092,
+    0.0083,
+    0.0003,
+    0.0057
+   ]
+  },
+  "note": "warmup+compile 3s;",
+  "total_s": 117.81740665435791
+ },
+ {
+  "name": "2_compile",
+  "flags": {
+   "merge": true,
+   "compile": true,
+   "fused": false,
+   "ref_ops": false,
+   "graphs": false,
+   "batch": 0,
+   "repeats": 2,
+   "cdisable": true,
+   "tf32": false
+  },
+  "traces_per_s": 7.034547937978116,
+  "tokens_per_s": 13713.757411115832,
+  "p50_ms": 96.36317850004161,
+  "p95_ms": 395.71451209986793,
+  "peak_GiB": 1.475761890411377,
+  "kernels_per_trace": 349.4,
+  "repeats": 2,
+  "repeat_s": [
+   42.64054589900002,
+   42.65278320199991
+  ],
+  "parity": {
+   "max_abs_diff": 0.020317295577253702,
+   "argmax_match": 0.9866666666666667,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "parity_class": "FAILS",
+  "flips": {
+   "n": 4,
+   "ref_top2_gap": [
+    0.0083,
+    0.0047,
+    0.0003,
+    0.0057
+   ]
+  },
+  "parity_vs_merged": {
+   "max_abs_diff": 0.022710271010476513,
+   "argmax_match": 0.9933333333333333,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "note": "warmup+compile 16s; dynamo frames {'calls_captured': 264, 'unique_graphs': 6}; recompile counters {};",
+  "total_s": 114.19759440422058
+ },
+ {
+  "name": "3_fused_triton",
+  "flags": {
+   "merge": true,
+   "compile": false,
+   "fused": true,
+   "ref_ops": false,
+   "graphs": false,
+   "batch": 0,
+   "repeats": 2,
+   "cdisable": false,
+   "tf32": false
+  },
+  "traces_per_s": 6.821266345856055,
+  "tokens_per_s": 13297.967791028435,
+  "p50_ms": 98.85151200001019,
+  "p95_ms": 422.2836234503115,
+  "peak_GiB": 1.6700444221496582,
+  "kernels_per_trace": 386.4,
+  "repeats": 2,
+  "repeat_s": [
+   43.78976875599983,
+   44.17210010100007
+  ],
+  "parity": {
+   "max_abs_diff": 0.02143326442208232,
+   "argmax_match": 0.9833333333333333,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "parity_class": "FAILS",
+  "flips": {
+   "n": 5,
+   "ref_top2_gap": [
+    0.0083,
+    0.0047,
+    0.0003,
+    0.0057,
+    0.0059
+   ]
+  },
+  "parity_vs_merged": {
+   "max_abs_diff": 0.016104915615201165,
+   "argmax_match": 0.99,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "note": "warmup+compile 4s;",
+  "total_s": 105.99037623405457
+ },
+ {
+  "name": "3b_fused_plus_compile",
+  "flags": {
+   "merge": true,
+   "compile": true,
+   "fused": true,
+   "ref_ops": false,
+   "graphs": false,
+   "batch": 0,
+   "repeats": 2,
+   "cdisable": true,
+   "tf32": false
+  },
+  "traces_per_s": 7.141286578701855,
+  "tokens_per_s": 13921.842968024883,
+  "p50_ms": 94.42704849993788,
+  "p95_ms": 392.1013140501821,
+  "peak_GiB": 1.6700444221496582,
+  "kernels_per_trace": 299.4,
+  "repeats": 2,
+  "repeat_s": [
+   42.36665472300001,
+   41.657799290000185
+  ],
+  "parity": {
+   "max_abs_diff": 0.024398820552790496,
+   "argmax_match": 0.9866666666666667,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "parity_class": "FAILS",
+  "flips": {
+   "n": 4,
+   "ref_top2_gap": [
+    0.0083,
+    0.0047,
+    0.0057,
+    0.0059
+   ]
+  },
+  "parity_vs_merged": {
+   "max_abs_diff": 0.020746341900919285,
+   "argmax_match": 0.9866666666666667,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "note": "warmup+compile 21s; dynamo {'calls_captured': 177, 'unique_graphs': 4}, recompiles {};",
+  "total_s": 119.17671155929565
+ },
+ {
+  "name": "4_graphs",
+  "flags": {
+   "merge": true,
+   "compile": true,
+   "fused": true,
+   "ref_ops": false,
+   "graphs": true,
+   "batch": 0,
+   "repeats": 2,
+   "cdisable": true,
+   "tf32": false
+  },
+  "traces_per_s": 9.062248388966228,
+  "tokens_per_s": 17666.732404311144,
+  "p50_ms": 78.05655450002291,
+  "p95_ms": 317.6737261000023,
+  "peak_GiB": 1.4212536811828613,
+  "kernels_per_trace": 299.4,
+  "repeats": 2,
+  "repeat_s": [
+   33.60066278199997,
+   32.622519558999954
+  ],
+  "parity": {
+   "max_abs_diff": 0.026313626186690087,
+   "argmax_match": 0.9833333333333333,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "parity_class": "FAILS",
+  "flips": {
+   "n": 5,
+   "ref_top2_gap": [
+    0.002,
+    0.0083,
+    0.0047,
+    0.0057,
+    0.0059
+   ]
+  },
+  "parity_vs_merged": {
+   "max_abs_diff": 0.01924648132306017,
+   "argmax_match": 0.9833333333333333,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "note": "capture 29s; warmup+compile 2s; dynamo {'calls_captured': 177, 'unique_graphs': 4}, recompiles {}; CUDA graphs, 32 right-padded buckets (multiples of 256 to 8192), pooling reads real rows only; batch-1 latency path; KEPT.",
+  "total_s": 105.42344617843628
+ },
+ {
+  "name": "5_batch32k",
+  "flags": {
+   "merge": true,
+   "compile": true,
+   "fused": true,
+   "ref_ops": false,
+   "graphs": false,
+   "batch": 32768,
+   "repeats": 2,
+   "cdisable": true,
+   "tf32": false
+  },
+  "traces_per_s": 8.914755679029895,
+  "tokens_per_s": 17379.197332859723,
+  "p50_ms": NaN,
+  "p95_ms": NaN,
+  "peak_GiB": 3.4570064544677734,
+  "kernels_per_trace": 162.3,
+  "repeats": 2,
+  "repeat_s": [
+   32.777788235,
+   34.57427352299999
+  ],
+  "parity": {
+   "max_abs_diff": 0.024699863511884523,
+   "argmax_match": 0.9833333333333333,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "parity_class": "FAILS",
+  "flips": {
+   "n": 5,
+   "ref_top2_gap": [
+    0.002,
+    0.0083,
+    0.0047,
+    0.0057,
+    0.0059
+   ]
+  },
+  "parity_vs_merged": {
+   "max_abs_diff": 0.022290471006911394,
+   "argmax_match": 0.9833333333333333,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "note": "warmup+compile 110s; dynamo {'calls_captured': 41, 'unique_graphs': 3}, recompiles {}; same, token budget 32768: level with graphs-only (9.06) and 1.25x over the same config unbatched without graphs (7.14); 3.5 GiB peak. Batched + graphed was not tested.",
+  "total_s": 198.0808069705963
+ },
+ {
+  "name": "5_batch16k",
+  "flags": {
+   "merge": true,
+   "compile": true,
+   "fused": true,
+   "ref_ops": false,
+   "graphs": false,
+   "batch": 16384,
+   "repeats": 2,
+   "cdisable": true,
+   "tf32": false
+  },
+  "traces_per_s": 4.786999650957253,
+  "tokens_per_s": 9332.191992879154,
+  "p50_ms": NaN,
+  "p95_ms": NaN,
+  "peak_GiB": 2.2892165184020996,
+  "kernels_per_trace": 101.925,
+  "repeats": 2,
+  "repeat_s": [
+   869.0969497210001,
+   32.50688755500005
+  ],
+  "parity": {
+   "max_abs_diff": 0.021968952178705037,
+   "argmax_match": 0.9866666666666667,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "parity_class": "FAILS",
+  "flips": {
+   "n": 4,
+   "ref_top2_gap": [
+    0.0047,
+    0.0003,
+    0.0057,
+    0.0059
+   ]
+  },
+  "parity_vs_merged": {
+   "max_abs_diff": 0.021162159438316397,
+   "argmax_match": 0.9866666666666667,
+   "passed": false,
+   "tol_prob": 0.001,
+   "tol_argmax": 0.99
+  },
+  "note": "warmup+compile 135s; dynamo {'calls_captured': 1574, 'unique_graphs': 5}, recompiles {}; NOTE: repeat 0 took 869 s (pathological compile); repeat 1 alone is 9.23 traces/s; the mean is not meaningful.",
+  "total_s": 1047.7805001735687
+ }
+]

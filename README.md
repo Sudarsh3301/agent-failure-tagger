@@ -168,6 +168,37 @@ Intervals in brackets are 95% confidence intervals. A "v3 - v2" interval comes f
 
 ---
 
+## Speed: 2.2x faster on a 6 GB laptop GPU
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/speed-dark.png">
+  <img alt="Bar chart: traces scored per second on a laptop RTX 3050, 4.17 for today's pipeline, 5.82 after merging the LoRA, 7.03 with torch.compile, 7.14 with fused Triton kernels, 9.06 with CUDA graphs" src="assets/speed-light.png">
+</picture>
+
+Scoring a finished trace went from 4.17 to 9.06 traces per second (2.17x) on the laptop RTX 3050 6 GB, with the same answers on the validation set (no metric moved by more than .01, every interval includes 0). How:
+
+1. **Profile first.** More than half of the GPU time was small element-wise operations (adds, casts), not matrix multiplies.
+2. **Merge the LoRA** into the base weights (1.40x). This also removed the slow fp32 matrix multiplies.
+3. **Fuse with torch.compile** (1.21x). My hand-written Triton kernels matched it but added only about 1.5% on top, which is within noise, so they are not credited.
+4. **CUDA graphs** over 32 length buckets (1.27x), which removed the gaps between small kernels.
+
+After that the model is mostly matrix-multiply bound, and those run close to the library speed, so the next big step would be INT8 with fused quantisation. A quick test of INT8 as it stands gave about 1.0x, so I stopped there.
+
+Speed by trace length (tokens after rendering, 300 validation and dev traces):
+
+| Trace length | Traces | Before (traces/s) | After (traces/s) | Gain | After, median ms |
+|---|---|---|---|---|---|
+| up to 1k | 82 | 10.5 | 26.0 | 2.47x | 42 |
+| 1-2k | 129 | 5.8 | 12.6 | 2.16x | 80 |
+| 2-4k | 54 | 3.1 | 6.7 | 2.16x | 138 |
+| 4-8k | 35 | 1.4 | 3.1 | 2.18x | 313 |
+
+Cost of scoring one million traces of about 1,950 tokens (the average here): about 31 GPU-hours after, against 67 before. At the measured 66 W GPU draw that is 2.0 kWh, about Rs 16 ($0.20) of electricity at an assumed Rs 8 per kWh ($0.10), or about $12 at an assumed rental price of $0.40 per GPU-hour. These prices are assumptions, not measurements; the rental line also assumes a cloud GPU of that class runs as fast as this laptop one, which I did not test. The whole laptop draws more than the GPU alone.
+
+Limits: traces here are at most 8k tokens after rendering (the clipped render; on the full text, most CodeTraceBench traces are longer and get truncated, and speed past 8k is not measured), one laptop GPU whose clocks vary with heat, and 2 repeats per step. Batching was only tried without CUDA graphs. Not tried: serving through vLLM, which would need a plugin for the custom pooling and the hybrid model. Details, steps, power and method notes: [results/throughput_summary.md](results/throughput_summary.md). Code: `scripts/engine.py`, `scripts/kernels/`, `bench/`.
+
+---
+
 ## What I changed, and how I knew it got better
 
 1. **Started from a small open model.** Kev-0.8B is an open model built on Qwen3.5-0.8B. It reads each step of a run. A small **scoring layer** on top (logistic regression) turns what it reads into the three answers.
@@ -253,6 +284,7 @@ Input formats (`--format auto` picks one): normalised `{"task", "steps": [{"acto
 | `assets/` | README charts, light and dark, drawn by `scripts/make_figures.py`; `hero*.svg`, `setup*.png`, `recipe*.png` and `lora-*.png` diagrams, with their sources in `assets/diagrams/` |
 | `scripts/` | The current v3 pipeline, one script per step. Data build: `render.py`, `build_rows.py`, `split_ood.py`, `dl_ctb.py`, `wwp_official.py`, `wwp_build.py`. Metrics and baselines: `eval.py`, `baselines.py` (also the step parser), `eval_v3.py`, `rules_test.py`. Features and heads: `cache_feats.py`, `probe.py`, `probe_final.py`, `probe_p2.py`, `p2_extract.py`, `p2_wwp.py`, `dedup_flag_eval.py`. Fine-tune: `train_p3.py`, `ft_run_tail.py`, `ft_backbone.py`, `fla_conv.py`, `ft_refit.py`, `controls_ft.py`. v3 fit and test: `ft_ship_v3.py` (`fit` builds `artifacts/tagger_ft/`; `dry` runs the test code on non-test data; `test` scores v3 against v2), `t2_eval.py`. Use: `tagger.py`, `tag_trace.py` |
 | `scripts/make_figures.py` | Writes `results/headline.json` from the result files and draws `assets/` |
+| `scripts/engine.py`, `scripts/kernels/`, `bench/` | The speed-up: merged and fused model path, CUDA-graph scorer, fused Triton kernels, and the benchmark, profile, accuracy-check and cost scripts (`bench/*.sh` runners). Results: `results/throughput_summary.*`, `bench_engine.*`, `profile_*.md`, `gemm_check.*`, `*_val_check.*` |
 | `scripts/experiments/` | Earlier experiments kept for the record: frozen tagger fit, baselines, Jev, shortlists, head sweep, v2 fit, cross-validation. See its README |
 | `examples/` | One sample trace and the real output of `tag_trace.py` on it |
 | `LICENSE`, `requirements.txt` | MIT licence; package versions used |
