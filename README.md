@@ -171,6 +171,13 @@ Intervals in brackets are 95% confidence intervals. A "v3 - v2" interval comes f
 ## Speed: 2.2x faster on a 6 GB laptop GPU
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/race-dark.gif">
+  <img alt="Two grids of 300 tiles, one per benchmark trace, filling in as each trace is scored. The original pipeline finishes after 72 seconds, the optimised one after 33 seconds. Tile colour shows where in the trace the model predicts the first error." src="assets/race-light.gif">
+</picture>
+
+<sub>The same 300 traces scored one after another, played at 9x real time. Each tile lights up at that trace's measured time (results/length_bands_*.json) and is coloured by where in the trace the model puts the first error.</sub>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/speed-dark.png">
   <img alt="Bar chart: traces scored per second on a laptop RTX 3050, 4.17 for the original pipeline, 5.82 after merging the LoRA, 7.14 with fused kernels, 9.06 with CUDA graphs" src="assets/speed-light.png">
 </picture>
@@ -184,12 +191,33 @@ Intervals in brackets are 95% confidence intervals. A "v3 - v2" interval comes f
 | Typical time for one trace | 163 ms | **78 ms** |
 | GPU kernel launches per trace | 1,389 | **299** |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/barcode-dark.png">
+  <img alt="Kernel timeline of one 1,956-token trace: the original pipeline runs 1,344 GPU kernels in 227 milliseconds, the optimised one 291 kernels in 96 milliseconds; a zoom on a 3 millisecond window shows 15 kernels against 5." src="assets/barcode-light.png">
+</picture>
+
+<sub>Every GPU kernel for one trace, to scale, from a torch.profiler capture (`bench/barcode_trace.py`).</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/launches-dark.png">
+  <img alt="Two grids of dots, one dot per GPU kernel launched to score a trace: 1,389 for the original pipeline and 299 for the optimised one." src="assets/launches-light.png">
+</picture>
+
+<sub>Kernels per trace: 1,389 before, 299 after.</sub>
+
 How:
 
 1. **Profiled first.** More than half of the GPU time went to small element-wise operations, not to the model's maths.
 2. **Merged the LoRA** into the base weights: 1.4x, and the slow fp32 path disappeared.
 3. **Fused the element-wise work** with torch.compile and with four hand-written Triton kernels, each unit-tested against the reference: 1.23x.
 4. **Captured CUDA graphs** over 32 length buckets: 1.27x, removing the gaps between kernel launches.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/xray-dark.png">
+  <img alt="Diagram of the 12 kept layers, nine Gated DeltaNet and three full-attention, with the ops replaced by four Triton kernels and by torch.compile highlighted, the LoRA merged into the matrix multiplies, and the whole stack captured as one CUDA graph per length bucket, followed by step pooling and the scoring heads." src="assets/xray-light.png">
+</picture>
+
+<sub>Where the speed-up lands in the model: highlighted ops are the ones replaced.</sub>
 
 The model now spends its time in matrix multiplies, which run as fast as the CUDA library allows on this card, so this is where the easy wins end.
 
@@ -204,6 +232,13 @@ The gain holds at every trace length:
 
 <details>
 <summary>Method and limits</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/roofline-dark.png">
+  <img alt="Roofline chart for the laptop RTX 3050: the workload is compute-bound; throughput rose from 4.1 to 8.8 TFLOP/s against an 18.3 TFLOP/s ceiling." src="assets/roofline-light.png">
+</picture>
+
+<sub>Throughput on the roofline: compute-bound, 23% of the matmul ceiling before and 48% after. Intensity and bytes are derived estimates, stated in the figure.</sub>
 
 - Cost assumptions: traces of about 1,950 tokens (the average here); measured GPU draw 66 W; electricity at an assumed Rs 8 ($0.10) per kWh. The whole laptop draws more than the GPU alone. At an assumed rental price of $0.40 per GPU-hour, a million traces would cost about $12, if a rented GPU of that class ran as fast as this one (not tested).
 - Accuracy was checked on the full validation set for the final configuration; exact outputs differ slightly because merging the LoRA in bf16 changes rounding, so the check is on accuracy rather than on identical outputs.
