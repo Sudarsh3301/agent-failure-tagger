@@ -29,23 +29,23 @@ Agentic Traces tend to be a step wise execution flow, and one bad step can spoil
 
 On 187 coding-agent test runs, its short list finds the first error in 3.7 steps on average. Reading the run from the top takes 15.2 steps to find it as often (77% vs 79% of runs).
 
-### It beats the obvious shortcut
+### It beats the obvious shortcut and a hosted AI judge
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/shortcut-dark.png">
-  <img alt="Bar chart on the test set: exact first bad step on the first guess, AgentProcessBench 50% against 34% for jumping to the first error message, CodeTraceBench 45% against 12%" src="assets/shortcut-light.png">
+  <img alt="Bar chart on 248 failed test runs, tool-use and coding agents pooled: exact first bad step on the first guess, Agent Failure Tagger 47%, a hosted AI judge (Jev) 29%, jumping to the first error message 22%" src="assets/shortcut-light.png">
 </picture>
 
-The natural shortcut is to jump to the first step that mentions an error. It finds the real first bad step in only 34% of failed tool-use runs and 12% of failed coding runs. The tagger's first guess finds it in 50% and 45% (test set, 111 and 137 runs).
+On 248 failed test runs, the tagger's first guess is the exact first bad step 47% of the time. A hosted AI judge (Jev, a general decision model) gets 29%, and jumping to the first step that mentions an error gets 22%. The lead comes from coding agents (45% against 12% for both); on tool-use agents the tagger and the judge tie.
 
-### It works on an agent framework it never saw
+### It ranks bad steps above good ones
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/zeroshot-dark.png">
-  <img alt="Bar chart: on Terminus2, an agent framework not used in training, a bad step is ranked above a good one 0.78 of the time, against 0.50 for a coin flip" src="assets/zeroshot-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stepranking-dark.png">
+  <img alt="Bar chart: chance a bad step is ranked above a good one. On the test sets, Agent Failure Tagger 0.88 against 0.75 for a hosted AI judge. On Terminus2, an agent framework never used in training, the tagger scores 0.78 against 0.50 for a coin flip." src="assets/stepranking-light.png">
 </picture>
 
-On Terminus2, never used in training, it ranks a bad step above a good one 78% of the time (4,914 steps). A coin flip gets 50%.
+Given one bad step and one good step, the tagger ranks the bad one higher 88% of the time on the test sets (3,158 steps), against 75% for the hosted AI judge. On Terminus2, an agent framework never used in training, it still does so 78% of the time (4,914 steps). A coin flip gets 50%.
 
 ### It spots failed runs better
 
@@ -54,10 +54,10 @@ On Terminus2, never used in training, it ranks a bad step above a good one 78% o
   <img alt="Bar chart: AUROC for telling failed runs from good ones, previous version 0.72 and v3 0.82 on both test sets pooled, 0.70 and 0.84 on CodeTraceBench" src="assets/flag-light.png">
 </picture>
 
-Telling failed runs from good ones scores 0.82 against 0.72 for the previous version (379 test runs). 0.5 is a coin flip and 1.0 is perfect.
+Telling failed runs from good ones scores 0.82 for the current version against 0.72 for the previous one (379 test runs). 0.5 is a coin flip and 1.0 is perfect.
 
 > [!TIP]
-> **What this means.** A team running many AI agents can score every finished run in about a third of a second on a small GPU, send only the likely failures to review, and open each one at the right step.
+> **What this means.** A team running many AI agents can score every finished run in under a tenth of a second on a small GPU (78 ms median on a laptop RTX 3050), send only the likely failures to review, and open each one at the right step.
 
 ### Where it fits
 
@@ -66,7 +66,7 @@ Telling failed runs from good ones scores 0.82 against 0.72 for the previous ver
   <img alt="Diagram: agent runs go to the 0.8B model, then the scoring layer, which gives three answers; a QA agent or reviewer opens only the flagged runs" src="assets/setup.png">
 </picture>
 
-Reviewing every agent run by hand, or with a large model, is slow and costly. This model checks a run in about 0.3 seconds on a 6 GB GPU. A reviewer, or a QA agent, then opens only the runs it flags and starts at the steps on its list.
+Reviewing every agent run by hand, or with a large model, is slow and costly. This model checks a run in under a tenth of a second on a 6 GB laptop GPU. A reviewer, or a QA agent, then opens only the runs it flags and starts at the steps on its list.
 
 To use it on a new kind of agent, label some of that agent's runs and retrain the scoring layer: the small part on top of the model that turns what it reads into the three answers. Here, 227 labelled runs from two new benchmarks raised the score on household-task runs from 12% to 44%.
 
@@ -94,6 +94,30 @@ Traces with an error only (AgentProcessBench n=111, CodeTraceBench n=137). The s
 | Best constant step | .279 | .486 | .080 | .197 |
 | Jump to the first step that mentions an error (the obvious shortcut) | .342 | .450 | .117 | .153 |
 | **Agent Failure Tagger (v3)** | **.495** | **.613** | **.453** | **.518** |
+
+### Against a hosted AI judge (Jev)
+
+Jev is a general hosted decision model from TypeSafe. It got the same rendered traces and the same questions. The current version is trained on these benchmarks and Jev is used zero-shot, so this compares a small specialist with a general hosted model, not the two models in general. Both answer every test question; the difference is a paired 95% bootstrap interval.
+
+| Comparison (failed test runs unless noted) | Current version | Hosted AI judge (Jev) | Difference [95% CI] |
+|---|---|---|---|
+| Exact first bad step on the first guess, tool-use and coding pooled (248) | **47%** | 29% | +18.5 points [+9.0, +28.1] |
+| … coding agents (CodeTraceBench, 137) | **45%** | 12% | +33.6 points [+21.6, +46.4] |
+| … tool-use agents (AgentProcessBench, 111) | 50% | 50% | tie [-13.9, +14.2] |
+| First bad step in the top 3, pooled (248) | **76%** | 54% | +22.2 points [+14.0, +30.8] |
+| Steps read to reach the first bad step, pooled (248) | **6.3** | 8.1 | -1.75 steps [-3.00, -0.54] |
+| Exact first bad step, long traces of more than 19 steps (82) | **38%** | 12% | +25.6 points [+14.5, +38.4] |
+| Exact first bad step, household-task agent (Who&When Pro older test half, 170) | **46%** | 25% | +21.2 points [+12.4, +29.4] |
+| Bad step ranked above a good one, AUROC (3,158 steps) | **.88** | .75 | +.136 [+.111, +.162] |
+| Does the run contain an error, AUROC (385 runs) | .75 | .76 | tie [-.077, +.066] |
+| Time to score one trace | **78 ms** median, laptop GPU | 0.72 s median, hosted | about 9x faster |
+
+- The long-trace cut is the top third of traces by length, chosen after looking at the data. On short traces the two tie.
+- Household-task agent: the current version was trained on the other half of the same benchmark (task-disjoint; one shared task was dropped for both models).
+- Latency: Jev's time includes the network round trip and was measured on 60 test traces called one at a time. With 8 parallel calls the hosted service scores about 13 traces per second, more than the laptop's 9.1.
+- On the newer Who&When Pro test set the current version also leads (79% against 74%), but a TF-IDF text baseline scores 83%, so that is not claimed.
+- Jev's run-to-run agreement on its top step is 92% (60 traces called twice), too small to move the gaps above.
+- Scripts and full numbers: `scripts/jev_v3_cmp.py`, `scripts/jev_review.py`, `results/jev_review.md`.
 
 ### Terminus2, zero-shot
 
@@ -160,7 +184,7 @@ Step-finding held steady on both test sets; the failure Flag improved. v3 trains
 
 </details>
 
-The v2 results, with the baselines and Jev, are in [MODEL_CARD.md](MODEL_CARD.md#results-in-detail-v2-previous-release). v3 was not scored against the trained baselines or Jev; the simple rules are scored above.
+The v2 results, with the trained baselines, are in [MODEL_CARD.md](MODEL_CARD.md#results-in-detail-v2-previous-release). The current version is compared with the simple rules and with Jev above.
 
 ### How to read the intervals
 
@@ -190,6 +214,8 @@ Intervals in brackets are 95% confidence intervals. A "v3 - v2" interval comes f
 | Short traces (under 1k tokens) per second | 10.5 | **26** (2.5x) |
 | Typical time for one trace | 163 ms | **78 ms** |
 | GPU kernel launches per trace | 1,389 | **299** |
+
+Per trace, that is about 9x lower latency than a call to a hosted AI judge (0.72 s median, network included). A hosted service with parallel calls still has more total throughput; see [Against a hosted AI judge](#against-a-hosted-ai-judge-jev).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/barcode-dark.png">
@@ -282,7 +308,7 @@ The gain holds at every trace length:
 
 On the test, fine-tuning helped most on coding-agent runs: the first guess is the exact first bad step in 35% of failed runs, against 26% before fine-tuning. On both tool-use and coding runs its confidence is more accurate. No test set showed it worse, so it ships as the default. On new kinds of agents, most of the gain still comes from the labelled runs.
 
-The v2 (previous release) results, with the baselines and Jev, are in [MODEL_CARD.md](MODEL_CARD.md#results-in-detail-v2-previous-release).
+The current version against Jev: [Against a hosted AI judge](#against-a-hosted-ai-judge-jev). The v2 (previous release) results, with the trained baselines, are in [MODEL_CARD.md](MODEL_CARD.md#results-in-detail-v2-previous-release).
 
 ## What didn't work, and what I learned
 

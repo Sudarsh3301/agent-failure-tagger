@@ -47,6 +47,11 @@ else:
     }
     json.dump(H, open(os.path.join(ROOT, "results/headline.json"), "w"), indent=1)
 
+if os.path.exists(os.path.join(ROOT, "results/jev_review.json")):   # hosted AI judge (Jev) on the same test traces (scripts/jev_review.py)
+    JR = J("results/jev_review.json"); sp, sa = JR["start/pooled APB+CTB"], JR["step_auroc/pooled"]
+    H["jev"] = dict(n=sp["n"], model_hit1=sp["hit1"]["a"][0], jev_hit1=sp["hit1"]["b"][0], step_n=sa["n"], model_step_auroc=sa["v3"][0], jev_step_auroc=sa["jev"][0])
+    json.dump(H, open(os.path.join(ROOT, "results/headline.json"), "w"), indent=1)
+
 THEMES = {
     "light": dict(bg="#ffffff", fg="#1f2328", muted="#59636e", accent="#0969da", ref="#afb8c1"),
     "dark": dict(bg="#0d1117", fg="#e6edf3", muted="#b7bdc8", accent="#4493f8", ref="#59636e"),
@@ -142,25 +147,25 @@ hbars("scoreboard",
       f"{H['ctb_n']} coding-agent test runs.",
       size=(8, 2.2), title=f"{fac:.0f}x less reading to find the first error")
 
-# 2. The obvious shortcut: jump to the first step that mentions an error (test set, error traces; scripts/rules_test.py).
-V = H["test_rules"]
-grouped("shortcut", [f"AgentProcessBench (n={V['APB']['n']})", f"CodeTraceBench (n={V['CTB']['n']})"],
-        [("Jump to first error message", [V["APB"]["rule"], V["CTB"]["rule"]], False),
-         ("Agent Failure Tagger", [V["APB"]["model"], V["CTB"]["model"]], True)],
-        0.85, pct, "It beats the obvious shortcut",
-        "Share of failed runs where the guess is the exact first bad step. The shortcut: jump to the first step that "
-        f"mentions an error. Test set, {V['APB']['n']} and {V['CTB']['n']} runs.")
+# 2. The obvious shortcut and a hosted AI judge, both test sets pooled (failed runs; scripts/rules_test.py, scripts/jev_review.py).
+V = H["test_rules"]; JV = H["jev"]; nP = V["APB"]["n"] + V["CTB"]["n"]; pool = lambda k: (V["APB"][k] * V["APB"]["n"] + V["CTB"][k] * V["CTB"]["n"]) / nP
+assert JV["n"] == nP and abs(pool("model") - JV["model_hit1"]) < 1e-9
+hbars("shortcut", [("Agent Failure Tagger", JV["model_hit1"], True), ("Hosted AI judge (Jev)", JV["jev_hit1"], False), ("Jump to first error message", pool("rule"), False)],
+      0.62, pct, f"Share of failed test runs where the first guess is the exact first bad step; tool-use and coding agents pooled ({nP} runs). "
+      f"On coding runs alone: {pct(V['CTB']['model'])} against {pct(V['CTB']['rule'])} (shortcut) and 12% (hosted judge); on tool-use runs the tagger and the judge tie.",
+      size=(8, 2.6), title="It beats the obvious shortcut and a hosted AI judge")
 
-# 3. Flag: run-failed AUROC, previous version against v3 (test). 4. Terminus2 zero-shot step ranking.
+# 3. Flag: run-failed AUROC, previous version against the current one (test). 4. Step ranking: test sets against the hosted judge, Terminus2 zero-shot.
 F = H["flag_run_failed"]
 grouped("flag", ["Both test sets pooled", "Coding agents (CodeTraceBench)"],
-        [("Previous version", [F["pooled"]["v2"], F["CTB"]["v2"]], False), ("Agent Failure Tagger v3", [F["pooled"]["v3"], F["CTB"]["v3"]], True)],
+        [("Previous version", [F["pooled"]["v2"], F["CTB"]["v2"]], False), ("Current version", [F["pooled"]["v3"], F["CTB"]["v3"]], True)],
         1.18, lambda v: f"{v:.2f}", "It tells failed runs from good ones better",
         f"AUROC: how well the failure score ranks failed runs above good ones (0.5 = coin flip, 1.0 = perfect). Test runs: {F['pooled']['n']} pooled, {F['CTB']['n']} CodeTraceBench.",
         hline=0.5)
-hbars("zeroshot", [("Agent Failure Tagger", H["t2_step_auroc"], True), ("Coin flip", 0.5, False)], 1.0, lambda v: f"{v:.2f}",
-      f"Chance a bad step is ranked above a good one, on Terminus2 ({H['t2_n_steps']:,} steps; never used in training). 0.5 = coin flip, 1.0 = perfect.",
-      size=(8, 2.2), title="It works on an agent framework it never saw")
+hbars("stepranking", [("Agent Failure Tagger, test sets", JV["model_step_auroc"], True), ("Hosted AI judge (Jev), test sets", JV["jev_step_auroc"], False),
+                      ("Agent Failure Tagger, unseen framework", H["t2_step_auroc"], True), ("Coin flip", 0.5, False)], 1.0, lambda v: f"{v:.2f}",
+      f"Chance a bad step is ranked above a good one (0.5 = coin flip, 1.0 = perfect). Test sets: {JV['step_n']:,} steps from tool-use and coding runs. "
+      f"Unseen framework: Terminus2, never used in training ({H['t2_n_steps']:,} steps).", size=(8, 2.9), title="It ranks bad steps above good ones")
 
 # 5. Fine-tune story (validation, lower is better; same scoring recipe in all three bars).
 hbars("finetune",
