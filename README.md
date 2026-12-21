@@ -212,13 +212,6 @@ How:
 3. **Fused the element-wise work** with torch.compile and with four hand-written Triton kernels, each unit-tested against the reference: 1.23x.
 4. **Captured CUDA graphs** over 32 length buckets: 1.27x, removing the gaps between kernel launches.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/xray-dark.png">
-  <img alt="Diagram of the 12 kept layers, nine Gated DeltaNet and three full-attention, with the ops replaced by four Triton kernels and by torch.compile highlighted, the LoRA merged into the matrix multiplies, and the whole stack captured as one CUDA graph per length bucket, followed by step pooling and the scoring heads." src="assets/xray-light.png">
-</picture>
-
-<sub>Where the speed-up lands in the model: highlighted ops are the ones replaced.</sub>
-
 The model now spends its time in matrix multiplies, which run as fast as the CUDA library allows on this card, so this is where the easy wins end.
 
 The gain holds at every trace length:
