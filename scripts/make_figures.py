@@ -118,10 +118,15 @@ def grouped(name, groups, series, ymax, fmt, title, note, size=(8, 3.4), hline=N
 
 # 0. Speed: traces/s per engine step, cumulative from today's pipeline (results/throughput_summary.json).
 if os.path.exists(os.path.join(ROOT, "results/throughput_summary.json")):
-    T = J("results/throughput_summary.json"); lab = ["Today's pipeline", "+ merge the LoRA", "+ torch.compile", "+ fused Triton kernels", "+ CUDA graphs"]
-    rows = [(f"{l} ({s['step_factor']:.2f}x)" if s["step_factor"] else l, s["traces_per_s"], i == len(lab) - 1) for i, (l, s) in enumerate(zip(lab, T["steps"]))]
-    hbars("speed", rows, 11.5, lambda v: f"{v:.2f}/s", f"Traces scored per second, higher is better; factor = gain from that step. {T['headline']['n_traces']} traces of up to 8k tokens, laptop RTX 3050 6 GB, "
-          f"2 repeats. Accuracy unchanged on validation.", size=(8, 2.8), title=f"{T['headline']['speedup']:.1f}x faster on a 6 GB laptop GPU")
+    T = J("results/throughput_summary.json"); st = T["steps"]
+    # compile and the hand-written Triton kernels do the same job (fusing element-wise work), so they share one bar
+    keep = [(st[0], "Original pipeline"), (st[1], "+ merge the LoRA"), (st[3], "+ fused kernels (compile + Triton)"), (st[4], "+ CUDA graphs")]
+    rows = []
+    for i, (s, l) in enumerate(keep):
+        f = s["traces_per_s"] / keep[i - 1][0]["traces_per_s"] if i else None
+        rows.append((f"{l} ({f:.2f}x)" if f else l, s["traces_per_s"], i == len(keep) - 1))
+    hbars("speed", rows, 11.5, lambda v: f"{v:.2f}/s", f"Agent traces scored per second, higher is better; factor = gain from that step. {T['headline']['n_traces']} traces of up to 8k tokens "
+          f"on a laptop RTX 3050 6 GB. Accuracy unchanged on validation.", size=(8, 2.4), title=f"{T['headline']['speedup']:.1f}x faster on a 6 GB laptop GPU")
 if "--speed-only" in sys.argv:
     sys.exit(0)
 

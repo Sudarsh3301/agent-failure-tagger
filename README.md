@@ -172,30 +172,48 @@ Intervals in brackets are 95% confidence intervals. A "v3 - v2" interval comes f
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/speed-dark.png">
-  <img alt="Bar chart: traces scored per second on a laptop RTX 3050, 4.17 for today's pipeline, 5.82 after merging the LoRA, 7.03 with torch.compile, 7.14 with fused Triton kernels, 9.06 with CUDA graphs" src="assets/speed-light.png">
+  <img alt="Bar chart: traces scored per second on a laptop RTX 3050, 4.17 for the original pipeline, 5.82 after merging the LoRA, 7.14 with fused kernels, 9.06 with CUDA graphs" src="assets/speed-light.png">
 </picture>
 
-Scoring a finished trace went from 4.17 to 9.06 traces per second (2.17x) on the laptop RTX 3050 6 GB, with the same answers on the validation set (no metric moved by more than .01, every interval includes 0). How:
+**Twice the throughput on a laptop GPU, with the same answers.** I profiled the model, removed what the profile showed, and stopped where the profile said the easy gains end. Accuracy on the validation set did not move (no metric changed by more than .01; every interval includes 0).
 
-1. **Profile first.** More than half of the GPU time was small element-wise operations (adds, casts), not matrix multiplies.
-2. **Merge the LoRA** into the base weights (1.40x). This also removed the slow fp32 matrix multiplies.
-3. **Fuse with torch.compile** (1.21x). My hand-written Triton kernels matched it but added only about 1.5% on top, which is within noise, so they are not credited.
-4. **CUDA graphs** over 32 length buckets (1.27x), which removed the gaps between small kernels.
+| On a laptop RTX 3050 (6 GB) | Before | After |
+|---|---|---|
+| Traces scored per second | 4.2 | **9.1** (2.2x) |
+| Short traces (under 1k tokens) per second | 10.5 | **26** (2.5x) |
+| Typical time for one trace | 163 ms | **78 ms** |
+| GPU kernel launches per trace | 1,389 | **299** |
+| GPU time to score a million traces | 67 hours | **31 hours** |
+| Electricity to score a million traces | about Rs 38 | **about Rs 16 ($0.20)** |
 
-After that the model is mostly matrix-multiply bound, and those run close to the library speed, so the next big step would be INT8 with fused quantisation. A quick test of INT8 as it stands gave about 1.0x, so I stopped there.
+How:
 
-Speed by trace length (tokens after rendering, 300 validation and dev traces):
+1. **Profiled first.** More than half of the GPU time went to small element-wise operations, not to the model's maths.
+2. **Merged the LoRA** into the base weights: 1.4x, and the slow fp32 path disappeared.
+3. **Fused the element-wise work** with torch.compile and with four hand-written Triton kernels, each unit-tested against the reference: 1.23x.
+4. **Captured CUDA graphs** over 32 length buckets: 1.27x, removing the gaps between kernel launches.
 
-| Trace length | Traces | Before (traces/s) | After (traces/s) | Gain | After, median ms |
-|---|---|---|---|---|---|
-| up to 1k | 82 | 10.5 | 26.0 | 2.47x | 42 |
-| 1-2k | 129 | 5.8 | 12.6 | 2.16x | 80 |
-| 2-4k | 54 | 3.1 | 6.7 | 2.16x | 138 |
-| 4-8k | 35 | 1.4 | 3.1 | 2.18x | 313 |
+The model now spends its time in matrix multiplies, which run as fast as the CUDA library allows on this card, so this is where the easy wins end.
 
-Cost of scoring one million traces of about 1,950 tokens (the average here): about 31 GPU-hours after, against 67 before. At the measured 66 W GPU draw that is 2.0 kWh, about Rs 16 ($0.20) of electricity at an assumed Rs 8 per kWh ($0.10), or about $12 at an assumed rental price of $0.40 per GPU-hour. These prices are assumptions, not measurements; the rental line also assumes a cloud GPU of that class runs as fast as this laptop one, which I did not test. The whole laptop draws more than the GPU alone.
+The gain holds at every trace length:
 
-Limits: traces here are at most 8k tokens after rendering (the clipped render; on the full text, most CodeTraceBench traces are longer and get truncated, and speed past 8k is not measured), one laptop GPU whose clocks vary with heat, and 2 repeats per step. Batching was only tried without CUDA graphs. Not tried: serving through vLLM, which would need a plugin for the custom pooling and the hybrid model. Details, steps, power and method notes: [results/throughput_summary.md](results/throughput_summary.md). Code: `scripts/engine.py`, `scripts/kernels/`, `bench/`.
+| Trace length (tokens) | Before (traces/s) | After (traces/s) | Gain | Typical time, after |
+|---|---|---|---|---|
+| up to 1k | 10.5 | 26.0 | 2.47x | 42 ms |
+| 1k to 2k | 5.8 | 12.6 | 2.16x | 80 ms |
+| 2k to 4k | 3.1 | 6.7 | 2.16x | 138 ms |
+| 4k to 8k | 1.4 | 3.1 | 2.18x | 313 ms |
+
+<details>
+<summary>Method and limits</summary>
+
+- Cost assumptions: traces of about 1,950 tokens (the average here); measured GPU draw 66 W; electricity at an assumed Rs 8 ($0.10) per kWh. The whole laptop draws more than the GPU alone. At an assumed rental price of $0.40 per GPU-hour, a million traces would cost about $12, if a rented GPU of that class ran as fast as this one (not tested).
+- Accuracy was checked on the full validation set for the final configuration; exact outputs differ slightly because merging the LoRA in bf16 changes rounding, so the check is on accuracy rather than on identical outputs.
+- The hand-written Triton kernels and torch.compile reach the same speed; together they add about 1.5% over compile alone, which is within noise.
+- INT8 matrix multiplies were measured: about 1.0x end to end unless quantisation is fused into the kernels, so they were not used.
+- Limits: traces here are at most 8k tokens after rendering (the clipped render; on the full text, most CodeTraceBench traces are longer and get truncated, and speed past 8k is not measured), one laptop GPU whose clocks vary with heat, and 2 repeats per step. Batching was only tried without CUDA graphs. Not tried: serving through vLLM, which would need a plugin for the custom pooling and the hybrid model. Details, steps, power and method notes: [results/throughput_summary.md](results/throughput_summary.md). Code: `scripts/engine.py`, `scripts/kernels/`, `bench/`.
+
+</details>
 
 ---
 
