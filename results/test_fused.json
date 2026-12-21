@@ -1,0 +1,185 @@
+{
+ "results": {
+  "add_rmsnorm.sum[R=1]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "add_rmsnorm.norm[R=1]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "rmsnorm_only[R=1]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "gated_rmsnorm[R=16]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "gated_rmsnorm_fp32w[R=16]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "swiglu[R=1]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "gdn_gate.g[R=1]": {
+   "max_abs": 3.814697265625e-06,
+   "frac_bit_exact": 0.4375,
+   "max_rel_to_absmax": 6.152710341211787e-08
+  },
+  "gdn_gate.beta[R=1]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "gdn_gate.g_bf16params[R=1]": {
+   "max_abs": 1.9073486328125e-06,
+   "frac_bit_exact": 0.3125,
+   "max_rel_to_absmax": 3.094853084917304e-08
+  },
+  "add_rmsnorm.sum[R=77]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "add_rmsnorm.norm[R=77]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "rmsnorm_only[R=77]": {
+   "max_abs": 0.000244140625,
+   "frac_bit_exact": 0.9999873042106628,
+   "max_rel_to_absmax": 3.411572106415406e-05
+  },
+  "gated_rmsnorm[R=1232]": {
+   "max_abs": 0.001953125,
+   "frac_bit_exact": 0.9999936819076538,
+   "max_rel_to_absmax": 8.138021075865254e-05
+  },
+  "gated_rmsnorm_fp32w[R=1232]": {
+   "max_abs": 0.001953125,
+   "frac_bit_exact": 0.9999873042106628,
+   "max_rel_to_absmax": 8.445946150459349e-05
+  },
+  "swiglu[R=77]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "gdn_gate.g[R=77]": {
+   "max_abs": 2.288818359375e-05,
+   "frac_bit_exact": 0.3295454680919647,
+   "max_rel_to_absmax": 1.699197014204401e-07
+  },
+  "gdn_gate.beta[R=77]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "gdn_gate.g_bf16params[R=77]": {
+   "max_abs": 2.288818359375e-05,
+   "frac_bit_exact": 0.2678571343421936,
+   "max_rel_to_absmax": 1.7047261735569919e-07
+  },
+  "add_rmsnorm.sum[R=1024]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "add_rmsnorm.norm[R=1024]": {
+   "max_abs": 0.000244140625,
+   "frac_bit_exact": 0.9999990463256836,
+   "max_rel_to_absmax": 2.5201612515957095e-05
+  },
+  "rmsnorm_only[R=1024]": {
+   "max_abs": 0.001953125,
+   "frac_bit_exact": 0.9999990463256836,
+   "max_rel_to_absmax": 0.00017458100046496838
+  },
+  "gated_rmsnorm[R=16384]": {
+   "max_abs": 0.0078125,
+   "frac_bit_exact": 0.9999980926513672,
+   "max_rel_to_absmax": 0.00019290123600512743
+  },
+  "gated_rmsnorm_fp32w[R=16384]": {
+   "max_abs": 0.015625,
+   "frac_bit_exact": 0.9999909400939941,
+   "max_rel_to_absmax": 0.00039308174746111035
+  },
+  "swiglu[R=1024]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "gdn_gate.g[R=1024]": {
+   "max_abs": 2.288818359375e-05,
+   "frac_bit_exact": 0.38818359375,
+   "max_rel_to_absmax": 1.6606838926236378e-07
+  },
+  "gdn_gate.beta[R=1024]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "gdn_gate.g_bf16params[R=1024]": {
+   "max_abs": 1.52587890625e-05,
+   "frac_bit_exact": 0.31878662109375,
+   "max_rel_to_absmax": 1.1143672651314773e-07
+  },
+  "add_rmsnorm.sum[R=4099]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "add_rmsnorm.norm[R=4099]": {
+   "max_abs": 0.0078125,
+   "frac_bit_exact": 0.9999978542327881,
+   "max_rel_to_absmax": 0.0007911392604000866
+  },
+  "rmsnorm_only[R=4099]": {
+   "max_abs": 0.015625,
+   "frac_bit_exact": 0.9999971389770508,
+   "max_rel_to_absmax": 0.0015625000232830644
+  },
+  "gated_rmsnorm[R=65584]": {
+   "max_abs": 0.015625,
+   "frac_bit_exact": 0.9999982118606567,
+   "max_rel_to_absmax": 0.00041666667675599456
+  },
+  "gated_rmsnorm_fp32w[R=65584]": {
+   "max_abs": 0.015625,
+   "frac_bit_exact": 0.9999905824661255,
+   "max_rel_to_absmax": 0.00042808218859136105
+  },
+  "swiglu[R=4099]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "gdn_gate.g[R=4099]": {
+   "max_abs": 2.288818359375e-05,
+   "frac_bit_exact": 0.3803519010543823,
+   "max_rel_to_absmax": 1.5459403357453994e-07
+  },
+  "gdn_gate.beta[R=4099]": {
+   "max_abs": 0.0,
+   "frac_bit_exact": 1.0,
+   "max_rel_to_absmax": 0.0
+  },
+  "gdn_gate.g_bf16params[R=4099]": {
+   "max_abs": 3.0517578125e-05,
+   "frac_bit_exact": 0.3816327154636383,
+   "max_rel_to_absmax": 2.0733808980821777e-07
+  }
+ },
+ "failed": []
+}

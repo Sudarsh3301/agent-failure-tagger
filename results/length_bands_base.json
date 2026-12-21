@@ -1,0 +1,1544 @@
+{
+ "mode": "base",
+ "repeat_wall_s": [
+  71.50228634799998,
+  73.08444386399992
+ ],
+ "traces_per_s": 4.150255367637147,
+ "bands": {
+  "<=1k": {
+   "n": 82,
+   "tokens": 45503,
+   "mean_tokens": 554.9146341463414,
+   "traces_per_s": 10.539466033450175,
+   "tokens_per_s": 5848.503938049797,
+   "p50_ms": 91.91156200002126
+  },
+  "1-2k": {
+   "n": 129,
+   "tokens": 181270,
+   "mean_tokens": 1405.1937984496124,
+   "traces_per_s": 5.822152200960011,
+   "tokens_per_s": 8181.25216641877,
+   "p50_ms": 162.51210649994619
+  },
+  "2-4k": {
+   "n": 54,
+   "tokens": 147963,
+   "mean_tokens": 2740.0555555555557,
+   "traces_per_s": 3.1126850957176386,
+   "tokens_per_s": 8528.930089216092,
+   "p50_ms": 302.1519332499878
+  },
+  "4-8k": {
+   "n": 35,
+   "tokens": 210110,
+   "mean_tokens": 6003.142857142857,
+   "traces_per_s": 1.4000350984599177,
+   "tokens_per_s": 8404.61070106895,
+   "p50_ms": 673.0010134999986
+  }
+ },
+ "per_trace": [
+  {
+   "id": "apb/bfcl/16/0",
+   "n_tokens": 1404,
+   "lat_s": 0.1647039990000394
+  },
+  {
+   "id": "apb/bfcl/16/1",
+   "n_tokens": 1028,
+   "lat_s": 0.12902255950001518
+  },
+  {
+   "id": "apb/bfcl/16/2",
+   "n_tokens": 1260,
+   "lat_s": 0.1471620220000318
+  },
+  {
+   "id": "apb/bfcl/16/3",
+   "n_tokens": 1128,
+   "lat_s": 0.13777373899998224
+  },
+  {
+   "id": "apb/bfcl/16/4",
+   "n_tokens": 1110,
+   "lat_s": 0.1366508670000428
+  },
+  {
+   "id": "apb/bfcl/20/0",
+   "n_tokens": 510,
+   "lat_s": 0.07058352500004617
+  },
+  {
+   "id": "apb/bfcl/20/1",
+   "n_tokens": 609,
+   "lat_s": 0.09096248450001099
+  },
+  {
+   "id": "apb/bfcl/20/2",
+   "n_tokens": 641,
+   "lat_s": 0.08642486249999592
+  },
+  {
+   "id": "apb/bfcl/20/3",
+   "n_tokens": 483,
+   "lat_s": 0.06956878399998345
+  },
+  {
+   "id": "apb/bfcl/20/4",
+   "n_tokens": 612,
+   "lat_s": 0.07832054899998298
+  },
+  {
+   "id": "apb/bfcl/29/0",
+   "n_tokens": 758,
+   "lat_s": 0.09815979900000116
+  },
+  {
+   "id": "apb/bfcl/29/1",
+   "n_tokens": 600,
+   "lat_s": 0.0792441849999932
+  },
+  {
+   "id": "apb/bfcl/29/2",
+   "n_tokens": 745,
+   "lat_s": 0.10622999800000343
+  },
+  {
+   "id": "apb/bfcl/29/3",
+   "n_tokens": 603,
+   "lat_s": 0.09584711600004425
+  },
+  {
+   "id": "apb/bfcl/29/4",
+   "n_tokens": 58,
+   "lat_s": 0.07717878249999899
+  },
+  {
+   "id": "apb/bfcl/42/0",
+   "n_tokens": 768,
+   "lat_s": 0.09991291299999716
+  },
+  {
+   "id": "apb/bfcl/42/1",
+   "n_tokens": 824,
+   "lat_s": 0.11771464249997621
+  },
+  {
+   "id": "apb/bfcl/42/2",
+   "n_tokens": 460,
+   "lat_s": 0.07285985300003972
+  },
+  {
+   "id": "apb/bfcl/42/3",
+   "n_tokens": 690,
+   "lat_s": 0.11875372850002464
+  },
+  {
+   "id": "apb/bfcl/42/4",
+   "n_tokens": 458,
+   "lat_s": 0.0648772014999679
+  },
+  {
+   "id": "apb/bfcl/49/0",
+   "n_tokens": 1298,
+   "lat_s": 0.15865515100000493
+  },
+  {
+   "id": "apb/bfcl/49/1",
+   "n_tokens": 1132,
+   "lat_s": 0.14134705699996175
+  },
+  {
+   "id": "apb/bfcl/49/2",
+   "n_tokens": 1067,
+   "lat_s": 0.13318165799998383
+  },
+  {
+   "id": "apb/bfcl/49/3",
+   "n_tokens": 1040,
+   "lat_s": 0.13031393800000046
+  },
+  {
+   "id": "apb/bfcl/49/4",
+   "n_tokens": 1043,
+   "lat_s": 0.13317146500000376
+  },
+  {
+   "id": "apb/gaia_dev/17/0",
+   "n_tokens": 3699,
+   "lat_s": 0.43153668899998365
+  },
+  {
+   "id": "apb/gaia_dev/17/1",
+   "n_tokens": 210,
+   "lat_s": 0.08946437949992969
+  },
+  {
+   "id": "apb/gaia_dev/17/2",
+   "n_tokens": 645,
+   "lat_s": 0.08724917199998572
+  },
+  {
+   "id": "apb/gaia_dev/17/3",
+   "n_tokens": 130,
+   "lat_s": 0.09286063950003154
+  },
+  {
+   "id": "apb/gaia_dev/17/4",
+   "n_tokens": 155,
+   "lat_s": 0.06784312649998014
+  },
+  {
+   "id": "apb/gaia_dev/2/0",
+   "n_tokens": 1809,
+   "lat_s": 0.21187671050000745
+  },
+  {
+   "id": "apb/gaia_dev/2/1",
+   "n_tokens": 251,
+   "lat_s": 0.060453570999982276
+  },
+  {
+   "id": "apb/gaia_dev/2/2",
+   "n_tokens": 835,
+   "lat_s": 0.10565614099996878
+  },
+  {
+   "id": "apb/gaia_dev/2/3",
+   "n_tokens": 280,
+   "lat_s": 0.08847984500002326
+  },
+  {
+   "id": "apb/gaia_dev/2/4",
+   "n_tokens": 164,
+   "lat_s": 0.06931329649998474
+  },
+  {
+   "id": "apb/gaia_dev/21/0",
+   "n_tokens": 4519,
+   "lat_s": 0.526811789500016
+  },
+  {
+   "id": "apb/gaia_dev/21/1",
+   "n_tokens": 176,
+   "lat_s": 0.08854569199999673
+  },
+  {
+   "id": "apb/gaia_dev/21/2",
+   "n_tokens": 693,
+   "lat_s": 0.11167692799998008
+  },
+  {
+   "id": "apb/gaia_dev/21/3",
+   "n_tokens": 264,
+   "lat_s": 0.07356987449998087
+  },
+  {
+   "id": "apb/gaia_dev/21/4",
+   "n_tokens": 255,
+   "lat_s": 0.05785216499998569
+  },
+  {
+   "id": "apb/gaia_dev/41/0",
+   "n_tokens": 3528,
+   "lat_s": 0.4128737109999463
+  },
+  {
+   "id": "apb/gaia_dev/41/1",
+   "n_tokens": 425,
+   "lat_s": 0.10049333000003458
+  },
+  {
+   "id": "apb/gaia_dev/41/2",
+   "n_tokens": 2535,
+   "lat_s": 0.29183675550004295
+  },
+  {
+   "id": "apb/gaia_dev/41/3",
+   "n_tokens": 964,
+   "lat_s": 0.1310991940000008
+  },
+  {
+   "id": "apb/gaia_dev/41/4",
+   "n_tokens": 545,
+   "lat_s": 0.07663611200001696
+  },
+  {
+   "id": "apb/gaia_dev/8/0",
+   "n_tokens": 527,
+   "lat_s": 0.09460742050001159
+  },
+  {
+   "id": "apb/gaia_dev/8/1",
+   "n_tokens": 260,
+   "lat_s": 0.056059602000004816
+  },
+  {
+   "id": "apb/gaia_dev/8/2",
+   "n_tokens": 1380,
+   "lat_s": 0.16642663050004103
+  },
+  {
+   "id": "apb/gaia_dev/8/3",
+   "n_tokens": 600,
+   "lat_s": 0.07977355850002255
+  },
+  {
+   "id": "apb/gaia_dev/8/4",
+   "n_tokens": 646,
+   "lat_s": 0.1056826124999759
+  },
+  {
+   "id": "apb/hotpotqa/20/0",
+   "n_tokens": 323,
+   "lat_s": 0.06694415450002111
+  },
+  {
+   "id": "apb/hotpotqa/20/1",
+   "n_tokens": 363,
+   "lat_s": 0.058483494000000746
+  },
+  {
+   "id": "apb/hotpotqa/20/2",
+   "n_tokens": 617,
+   "lat_s": 0.09458545999999046
+  },
+  {
+   "id": "apb/hotpotqa/20/3",
+   "n_tokens": 251,
+   "lat_s": 0.0699958854999636
+  },
+  {
+   "id": "apb/hotpotqa/20/4",
+   "n_tokens": 506,
+   "lat_s": 0.08018110349999574
+  },
+  {
+   "id": "apb/hotpotqa/22/0",
+   "n_tokens": 515,
+   "lat_s": 0.07084785350002676
+  },
+  {
+   "id": "apb/hotpotqa/22/1",
+   "n_tokens": 312,
+   "lat_s": 0.059691144500021664
+  },
+  {
+   "id": "apb/hotpotqa/22/2",
+   "n_tokens": 1129,
+   "lat_s": 0.14039118799999528
+  },
+  {
+   "id": "apb/hotpotqa/22/3",
+   "n_tokens": 136,
+   "lat_s": 0.05766258350001863
+  },
+  {
+   "id": "apb/hotpotqa/22/4",
+   "n_tokens": 203,
+   "lat_s": 0.08933588350004129
+  },
+  {
+   "id": "apb/hotpotqa/24/0",
+   "n_tokens": 388,
+   "lat_s": 0.0739096370000425
+  },
+  {
+   "id": "apb/hotpotqa/24/1",
+   "n_tokens": 295,
+   "lat_s": 0.06559720900000343
+  },
+  {
+   "id": "apb/hotpotqa/24/2",
+   "n_tokens": 639,
+   "lat_s": 0.0810337550000213
+  },
+  {
+   "id": "apb/hotpotqa/24/3",
+   "n_tokens": 130,
+   "lat_s": 0.09704860200000098
+  },
+  {
+   "id": "apb/hotpotqa/24/4",
+   "n_tokens": 407,
+   "lat_s": 0.09775183600001469
+  },
+  {
+   "id": "apb/hotpotqa/39/0",
+   "n_tokens": 516,
+   "lat_s": 0.0788106869999865
+  },
+  {
+   "id": "apb/hotpotqa/39/1",
+   "n_tokens": 244,
+   "lat_s": 0.06465258899999071
+  },
+  {
+   "id": "apb/hotpotqa/39/2",
+   "n_tokens": 1364,
+   "lat_s": 0.1740614689999802
+  },
+  {
+   "id": "apb/hotpotqa/39/3",
+   "n_tokens": 1968,
+   "lat_s": 0.24668224949996898
+  },
+  {
+   "id": "apb/hotpotqa/39/4",
+   "n_tokens": 1124,
+   "lat_s": 0.14830910250003626
+  },
+  {
+   "id": "apb/hotpotqa/44/0",
+   "n_tokens": 592,
+   "lat_s": 0.08446780449995117
+  },
+  {
+   "id": "apb/hotpotqa/44/1",
+   "n_tokens": 342,
+   "lat_s": 0.05995859650002444
+  },
+  {
+   "id": "apb/hotpotqa/44/2",
+   "n_tokens": 1731,
+   "lat_s": 0.21549682750000443
+  },
+  {
+   "id": "apb/hotpotqa/44/3",
+   "n_tokens": 581,
+   "lat_s": 0.08640916249996167
+  },
+  {
+   "id": "apb/hotpotqa/44/4",
+   "n_tokens": 212,
+   "lat_s": 0.07678086499996084
+  },
+  {
+   "id": "apb/tau2/10/0",
+   "n_tokens": 1582,
+   "lat_s": 0.2035830195000301
+  },
+  {
+   "id": "apb/tau2/10/1",
+   "n_tokens": 1972,
+   "lat_s": 0.24681099199997902
+  },
+  {
+   "id": "apb/tau2/10/2",
+   "n_tokens": 2164,
+   "lat_s": 0.2656149190000008
+  },
+  {
+   "id": "apb/tau2/10/3",
+   "n_tokens": 2082,
+   "lat_s": 0.2573610234999819
+  },
+  {
+   "id": "apb/tau2/10/4",
+   "n_tokens": 3182,
+   "lat_s": 0.3901483530000007
+  },
+  {
+   "id": "apb/tau2/19/0",
+   "n_tokens": 1633,
+   "lat_s": 0.20430794950001996
+  },
+  {
+   "id": "apb/tau2/19/1",
+   "n_tokens": 2006,
+   "lat_s": 0.2477146039999809
+  },
+  {
+   "id": "apb/tau2/19/2",
+   "n_tokens": 2822,
+   "lat_s": 0.34664233250001075
+  },
+  {
+   "id": "apb/tau2/19/3",
+   "n_tokens": 2333,
+   "lat_s": 0.2859700999999859
+  },
+  {
+   "id": "apb/tau2/19/4",
+   "n_tokens": 2734,
+   "lat_s": 0.34806204200003776
+  },
+  {
+   "id": "apb/tau2/48/1",
+   "n_tokens": 2494,
+   "lat_s": 0.2981351644999961
+  },
+  {
+   "id": "apb/tau2/48/2",
+   "n_tokens": 2071,
+   "lat_s": 0.25431587349999063
+  },
+  {
+   "id": "apb/tau2/48/3",
+   "n_tokens": 1793,
+   "lat_s": 0.2203927885000212
+  },
+  {
+   "id": "apb/tau2/48/4",
+   "n_tokens": 7704,
+   "lat_s": 0.9616432924999856
+  },
+  {
+   "id": "apb/tau2/6/0",
+   "n_tokens": 1493,
+   "lat_s": 0.18418608000001768
+  },
+  {
+   "id": "apb/tau2/6/1",
+   "n_tokens": 1382,
+   "lat_s": 0.1642040419999944
+  },
+  {
+   "id": "apb/tau2/6/2",
+   "n_tokens": 2119,
+   "lat_s": 0.2438297440000099
+  },
+  {
+   "id": "apb/tau2/6/3",
+   "n_tokens": 1956,
+   "lat_s": 0.23162776100002702
+  },
+  {
+   "id": "apb/tau2/6/4",
+   "n_tokens": 1872,
+   "lat_s": 0.2181657440000322
+  },
+  {
+   "id": "apb/tau2/9/0",
+   "n_tokens": 1463,
+   "lat_s": 0.17501910449999514
+  },
+  {
+   "id": "apb/tau2/9/1",
+   "n_tokens": 1093,
+   "lat_s": 0.13845220650000556
+  },
+  {
+   "id": "apb/tau2/9/2",
+   "n_tokens": 1973,
+   "lat_s": 0.2354269975000136
+  },
+  {
+   "id": "apb/tau2/9/3",
+   "n_tokens": 2048,
+   "lat_s": 0.24029769300003068
+  },
+  {
+   "id": "apb/tau2/9/4",
+   "n_tokens": 1964,
+   "lat_s": 0.232688195000037
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-assign-seats-7a2e6bf6",
+   "n_tokens": 1121,
+   "lat_s": 0.13981768349995605
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-bank-trans-filter-e5ea2b10",
+   "n_tokens": 1530,
+   "lat_s": 0.17901605750003569
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-build-linux-kernel-qemu-504a7c57",
+   "n_tokens": 4171,
+   "lat_s": 0.4927667510000333
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-cross-entropy-method-85748a7e",
+   "n_tokens": 2306,
+   "lat_s": 0.27279234150000775
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-deterministic-tarball-1853a607",
+   "n_tokens": 5679,
+   "lat_s": 0.6730010134999986
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-find-official-code-cb546a81",
+   "n_tokens": 2286,
+   "lat_s": 0.27233791549997477
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-fix-ocaml-gc-29624b4f",
+   "n_tokens": 4867,
+   "lat_s": 0.5859228909999956
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-mteb-leaderboard-f8e86695",
+   "n_tokens": 1488,
+   "lat_s": 0.17837674800000514
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-raman-fitting-a50296e9",
+   "n_tokens": 2213,
+   "lat_s": 0.2610713135000253
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-sanitize-git-repo-8cc3539b",
+   "n_tokens": 1782,
+   "lat_s": 0.20801376299999674
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-solve-sudoku-e694862a",
+   "n_tokens": 2923,
+   "lat_s": 0.34139571150004144
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-train-fasttext-36447b26",
+   "n_tokens": 3857,
+   "lat_s": 0.4548276084999827
+  },
+  {
+   "id": "ctb/miniswe-Anthropic__Claude-Sonnet-4-20250514-Thinking-word2vec-from-scratch-7aab3a5c",
+   "n_tokens": 2711,
+   "lat_s": 0.3160619965000535
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-build-linux-kernel-qemu-ea803cf1",
+   "n_tokens": 3134,
+   "lat_s": 0.3619000415000073
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-cancel-async-tasks-0e4b232f",
+   "n_tokens": 1712,
+   "lat_s": 0.20343857149998712
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-conda-env-conflict-resolution-9f616e70",
+   "n_tokens": 2559,
+   "lat_s": 0.29069185349999316
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-configure-git-webserver-957822b2",
+   "n_tokens": 1582,
+   "lat_s": 0.19081128699997407
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-cron-broken-network-c02d5c8b",
+   "n_tokens": 2178,
+   "lat_s": 0.25872140249998665
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-cross-entropy-method-2b0ae0fc",
+   "n_tokens": 3372,
+   "lat_s": 0.39195671499996365
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-feal-linear-cryptanalysis-a513025a",
+   "n_tokens": 2411,
+   "lat_s": 0.27994377400003145
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-feal-linear-cryptanalysis-dc150fab",
+   "n_tokens": 2411,
+   "lat_s": 0.27718278049997025
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-fix-ocaml-gc-2299ab4a",
+   "n_tokens": 7702,
+   "lat_s": 0.9255521200000203
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-log-summary-date-ranges-4ccdcaf1",
+   "n_tokens": 2084,
+   "lat_s": 0.24408684949997905
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-port-compressor-4652dd99",
+   "n_tokens": 7789,
+   "lat_s": 0.9042872864999936
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-sparql-professors-universities-b89f4939",
+   "n_tokens": 1846,
+   "lat_s": 0.20910626200003435
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-train-fasttext-160a16df",
+   "n_tokens": 4607,
+   "lat_s": 0.5202049024999837
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeek-V3.2-word2vec-from-scratch-75c0627c",
+   "n_tokens": 1923,
+   "lat_s": 0.22168701700002202
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-build-linux-kernel-qemu-74b06aac",
+   "n_tokens": 1519,
+   "lat_s": 0.1745963204999157
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-feal-linear-cryptanalysis-59116f41",
+   "n_tokens": 2411,
+   "lat_s": 0.2673434784999813
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-feal-linear-cryptanalysis-d77c94c6",
+   "n_tokens": 2411,
+   "lat_s": 0.2666635539999902
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-fix-ocaml-gc-c786c6e9",
+   "n_tokens": 3403,
+   "lat_s": 0.38275430549998646
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-port-compressor-c2412e3e",
+   "n_tokens": 3074,
+   "lat_s": 0.3570396415000232
+  },
+  {
+   "id": "ctb/miniswe-DeepSeek__DeepSeekChat-word2vec-from-scratch-17419983",
+   "n_tokens": 2574,
+   "lat_s": 0.3061687019999795
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-acl-permissions-inheritance-1b7c8724",
+   "n_tokens": 1235,
+   "lat_s": 0.14966761649998261
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-assign-seats-d7217704",
+   "n_tokens": 1808,
+   "lat_s": 0.2154638964999549
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-build-linux-kernel-qemu-50b50af1",
+   "n_tokens": 3122,
+   "lat_s": 0.36202875899999754
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-configure-git-webserver-a65d8a3c",
+   "n_tokens": 1506,
+   "lat_s": 0.1790089855000474
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-cross-entropy-method-fd16274e",
+   "n_tokens": 2537,
+   "lat_s": 0.2912568919999785
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-deterministic-tarball-f846b618",
+   "n_tokens": 4972,
+   "lat_s": 0.5863908219999985
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-feal-linear-cryptanalysis-0b30dfe2",
+   "n_tokens": 7922,
+   "lat_s": 0.9430054905000134
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-financial-document-processor-91e9fd8f",
+   "n_tokens": 5847,
+   "lat_s": 0.6988511345000461
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-find-official-code-19fc1890",
+   "n_tokens": 1944,
+   "lat_s": 0.23314436200001865
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-gcode-to-text-8ebcd8f4",
+   "n_tokens": 4828,
+   "lat_s": 0.5594216499999334
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-port-compressor-af6f1e58",
+   "n_tokens": 7783,
+   "lat_s": 0.9302504444999613
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-predict-customer-churn-7a8c6a7d",
+   "n_tokens": 2498,
+   "lat_s": 0.2855539604999535
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-raman-fitting-a59eb945",
+   "n_tokens": 2121,
+   "lat_s": 0.24437719549996473
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-solve-sudoku-ddc9b014",
+   "n_tokens": 1827,
+   "lat_s": 0.21170925050000733
+  },
+  {
+   "id": "ctb/miniswe-Moonshot__Kimi-K2-250905-word2vec-from-scratch-6a85bde1",
+   "n_tokens": 3127,
+   "lat_s": 0.361142341499999
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-build-linux-kernel-qemu-36d9f9cd",
+   "n_tokens": 4289,
+   "lat_s": 0.4952289870000186
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-clap-rs__clap-3684-d6409bb2",
+   "n_tokens": 2123,
+   "lat_s": 0.24490564699999595
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-django__django-14999-5d6ca542",
+   "n_tokens": 2351,
+   "lat_s": 0.27136655700002166
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-fix-ocaml-gc-c3957105",
+   "n_tokens": 4760,
+   "lat_s": 0.5473638505000054
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-huggingface__transformers-19590-662e24c9",
+   "n_tokens": 2050,
+   "lat_s": 0.2398534219999533
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-huggingface__transformers-28517-798d4cd4",
+   "n_tokens": 2151,
+   "lat_s": 0.2482778809999786
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-iamkun__dayjs-1725-daa7ec2d",
+   "n_tokens": 2073,
+   "lat_s": 0.24110056600000007
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5-09135d56",
+   "n_tokens": 2658,
+   "lat_s": 0.3124699510000255
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-instance_ansible__ansible-5640093f1ca63fd6af231cc8a7fb7d40e1907b8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5-21500546",
+   "n_tokens": 3240,
+   "lat_s": 0.3781410915000265
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-instance_ansible__ansible-a7d2a4e03209cff1e97e59fd54bb2b05fdbdbec6-v0f01c69f1e2528b935359cfe578530722bca2c59-bb4a3364",
+   "n_tokens": 2589,
+   "lat_s": 0.3096026004999999
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-instance_qutebrowser__qutebrowser-bedc9f7fadf93f83d8dee95feeecb9922b6f063f-v2ef375ac784985212b1805e1d0431dc8f1b3c171-0d0f35a6",
+   "n_tokens": 1938,
+   "lat_s": 0.23236603550003565
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-keras-team__keras-18871-e57260c2",
+   "n_tokens": 1830,
+   "lat_s": 0.21525237050002488
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-matplotlib__matplotlib-26208-deec0657",
+   "n_tokens": 3485,
+   "lat_s": 0.4044913289999954
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-microsoft__vscode-153857-20b3f0ba",
+   "n_tokens": 1713,
+   "lat_s": 0.20240568849999363
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-mui__material-ui-28186-0b5e3162",
+   "n_tokens": 1643,
+   "lat_s": 0.19555296850006698
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-nushell__nushell-13357-4bd10bdc",
+   "n_tokens": 4508,
+   "lat_s": 0.5276829884999756
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-sveltejs__svelte-12649-2e0c7be4",
+   "n_tokens": 2010,
+   "lat_s": 0.23404915099996515
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-train-fasttext-883f7b5c",
+   "n_tokens": 5604,
+   "lat_s": 0.6508022305000054
+  },
+  {
+   "id": "ctb/miniswe-OpenAI__GPT-5-vuejs__core-9213-5aade8e3",
+   "n_tokens": 3340,
+   "lat_s": 0.3817911109999841
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-bank-trans-filter-d5f59c3e",
+   "n_tokens": 1802,
+   "lat_s": 0.21145601299997452
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-cross-entropy-method-8c5e17f1",
+   "n_tokens": 4190,
+   "lat_s": 0.4860965974999658
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-deterministic-tarball-6f98b923",
+   "n_tokens": 3423,
+   "lat_s": 0.40819488500000034
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-feal-linear-cryptanalysis-01554082",
+   "n_tokens": 5346,
+   "lat_s": 0.6400493780000147
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-find-official-code-36141fc3",
+   "n_tokens": 2041,
+   "lat_s": 0.247259771500012
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-fix-ocaml-gc-593f7d4d",
+   "n_tokens": 5866,
+   "lat_s": 0.7233095930000104
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-port-compressor-b025b7a7",
+   "n_tokens": 7644,
+   "lat_s": 0.9318932580000023
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-train-fasttext-26f08c39",
+   "n_tokens": 6204,
+   "lat_s": 0.7509389770000325
+  },
+  {
+   "id": "ctb/miniswe-Qwen__Qwen3-Coder-480B-A35B-Instruct-word2vec-from-scratch-15c4b1f3",
+   "n_tokens": 3866,
+   "lat_s": 0.4655077124999707
+  },
+  {
+   "id": "ctb/sweagent-OpenAI__GPT-5-huggingface__transformers-19590-6ee9899a",
+   "n_tokens": 4499,
+   "lat_s": 0.5289315324999961
+  },
+  {
+   "id": "ctb/sweagent-OpenAI__GPT-5-huggingface__transformers-28517-9f0c9e72",
+   "n_tokens": 4090,
+   "lat_s": 0.47757624500002294
+  },
+  {
+   "id": "ctb/sweagent-OpenAI__GPT-5-iamkun__dayjs-1725-4fa6a2e1",
+   "n_tokens": 4514,
+   "lat_s": 0.5270687829999474
+  },
+  {
+   "id": "ctb/sweagent-OpenAI__GPT-5-instance_ansible__ansible-a7d2a4e03209cff1e97e59fd54bb2b05fdbdbec6-v0f01c69f1e2528b935359cfe578530722bca2c59-6b53fdb8",
+   "n_tokens": 3474,
+   "lat_s": 0.40259479950009336
+  },
+  {
+   "id": "ctb/sweagent-OpenAI__GPT-5-keras-team__keras-18871-85aa3499",
+   "n_tokens": 2251,
+   "lat_s": 0.2643475810000382
+  },
+  {
+   "id": "ww/Algorithm-Generated/0",
+   "n_tokens": 519,
+   "lat_s": 0.12022060949999513
+  },
+  {
+   "id": "ww/Algorithm-Generated/105",
+   "n_tokens": 1029,
+   "lat_s": 0.1354937669999572
+  },
+  {
+   "id": "ww/Algorithm-Generated/106",
+   "n_tokens": 1055,
+   "lat_s": 0.1340175674999955
+  },
+  {
+   "id": "ww/Algorithm-Generated/107",
+   "n_tokens": 678,
+   "lat_s": 0.12788747750005314
+  },
+  {
+   "id": "ww/Algorithm-Generated/117",
+   "n_tokens": 935,
+   "lat_s": 0.11862397099997679
+  },
+  {
+   "id": "ww/Algorithm-Generated/12",
+   "n_tokens": 1118,
+   "lat_s": 0.1422408000000246
+  },
+  {
+   "id": "ww/Algorithm-Generated/125",
+   "n_tokens": 1139,
+   "lat_s": 0.1445742189999919
+  },
+  {
+   "id": "ww/Algorithm-Generated/13",
+   "n_tokens": 628,
+   "lat_s": 0.09351435600001423
+  },
+  {
+   "id": "ww/Algorithm-Generated/14",
+   "n_tokens": 846,
+   "lat_s": 0.11925260749995914
+  },
+  {
+   "id": "ww/Algorithm-Generated/18",
+   "n_tokens": 1150,
+   "lat_s": 0.1469364980000023
+  },
+  {
+   "id": "ww/Algorithm-Generated/20",
+   "n_tokens": 762,
+   "lat_s": 0.13422691199997416
+  },
+  {
+   "id": "ww/Algorithm-Generated/22",
+   "n_tokens": 1092,
+   "lat_s": 0.14194533750003302
+  },
+  {
+   "id": "ww/Algorithm-Generated/24",
+   "n_tokens": 723,
+   "lat_s": 0.14100574050002024
+  },
+  {
+   "id": "ww/Algorithm-Generated/31",
+   "n_tokens": 971,
+   "lat_s": 0.13841276649998235
+  },
+  {
+   "id": "ww/Algorithm-Generated/34",
+   "n_tokens": 763,
+   "lat_s": 0.12025802699997712
+  },
+  {
+   "id": "ww/Algorithm-Generated/37",
+   "n_tokens": 858,
+   "lat_s": 0.11002952900008722
+  },
+  {
+   "id": "ww/Algorithm-Generated/39",
+   "n_tokens": 925,
+   "lat_s": 0.12084307699996089
+  },
+  {
+   "id": "ww/Algorithm-Generated/41",
+   "n_tokens": 996,
+   "lat_s": 0.1351847019999468
+  },
+  {
+   "id": "ww/Algorithm-Generated/43",
+   "n_tokens": 685,
+   "lat_s": 0.11167909850001934
+  },
+  {
+   "id": "ww/Algorithm-Generated/48",
+   "n_tokens": 1010,
+   "lat_s": 0.13065262600002825
+  },
+  {
+   "id": "ww/Algorithm-Generated/49",
+   "n_tokens": 698,
+   "lat_s": 0.11053118349991564
+  },
+  {
+   "id": "ww/Algorithm-Generated/51",
+   "n_tokens": 460,
+   "lat_s": 0.08804487599996946
+  },
+  {
+   "id": "ww/Algorithm-Generated/52",
+   "n_tokens": 927,
+   "lat_s": 0.1473709969999959
+  },
+  {
+   "id": "ww/Algorithm-Generated/63",
+   "n_tokens": 1236,
+   "lat_s": 0.15352990050001836
+  },
+  {
+   "id": "ww/Algorithm-Generated/65",
+   "n_tokens": 341,
+   "lat_s": 0.06314253850001705
+  },
+  {
+   "id": "ww/Algorithm-Generated/66",
+   "n_tokens": 399,
+   "lat_s": 0.08904999200001384
+  },
+  {
+   "id": "ww/Algorithm-Generated/7",
+   "n_tokens": 636,
+   "lat_s": 0.0974550820000104
+  },
+  {
+   "id": "ww/Algorithm-Generated/71",
+   "n_tokens": 726,
+   "lat_s": 0.12659157650006136
+  },
+  {
+   "id": "ww/Algorithm-Generated/78",
+   "n_tokens": 828,
+   "lat_s": 0.11576810400003978
+  },
+  {
+   "id": "ww/Algorithm-Generated/80",
+   "n_tokens": 1143,
+   "lat_s": 0.14741236149995984
+  },
+  {
+   "id": "ww/Algorithm-Generated/84",
+   "n_tokens": 1033,
+   "lat_s": 0.1446104839999407
+  },
+  {
+   "id": "ww/Algorithm-Generated/86",
+   "n_tokens": 1010,
+   "lat_s": 0.13792532249999567
+  },
+  {
+   "id": "ww/Algorithm-Generated/88",
+   "n_tokens": 859,
+   "lat_s": 0.13982149899999285
+  },
+  {
+   "id": "ww/Algorithm-Generated/89",
+   "n_tokens": 696,
+   "lat_s": 0.12295536199997059
+  },
+  {
+   "id": "ww/Algorithm-Generated/91",
+   "n_tokens": 847,
+   "lat_s": 0.11359731400000328
+  },
+  {
+   "id": "ww/Algorithm-Generated/97",
+   "n_tokens": 953,
+   "lat_s": 0.12540280050006913
+  },
+  {
+   "id": "ww/Hand-Crafted/0",
+   "n_tokens": 5160,
+   "lat_s": 0.6237327474999574
+  },
+  {
+   "id": "ww/Hand-Crafted/11",
+   "n_tokens": 1994,
+   "lat_s": 0.24053115550003668
+  },
+  {
+   "id": "ww/Hand-Crafted/14",
+   "n_tokens": 7654,
+   "lat_s": 0.9208999249999579
+  },
+  {
+   "id": "ww/Hand-Crafted/16",
+   "n_tokens": 7562,
+   "lat_s": 0.9066512530000068
+  },
+  {
+   "id": "ww/Hand-Crafted/17",
+   "n_tokens": 2693,
+   "lat_s": 0.31922451899998805
+  },
+  {
+   "id": "ww/Hand-Crafted/21",
+   "n_tokens": 7510,
+   "lat_s": 0.8989882004999572
+  },
+  {
+   "id": "ww/Hand-Crafted/22",
+   "n_tokens": 7508,
+   "lat_s": 0.8955123244999754
+  },
+  {
+   "id": "ww/Hand-Crafted/24",
+   "n_tokens": 2688,
+   "lat_s": 0.3157790800000271
+  },
+  {
+   "id": "ww/Hand-Crafted/26",
+   "n_tokens": 1760,
+   "lat_s": 0.20955857399997058
+  },
+  {
+   "id": "ww/Hand-Crafted/27",
+   "n_tokens": 1562,
+   "lat_s": 0.19357909850003807
+  },
+  {
+   "id": "ww/Hand-Crafted/28",
+   "n_tokens": 1134,
+   "lat_s": 0.14353686349994632
+  },
+  {
+   "id": "ww/Hand-Crafted/29",
+   "n_tokens": 408,
+   "lat_s": 0.10272876700003053
+  },
+  {
+   "id": "ww/Hand-Crafted/32",
+   "n_tokens": 1633,
+   "lat_s": 0.19758568049996938
+  },
+  {
+   "id": "ww/Hand-Crafted/38",
+   "n_tokens": 7426,
+   "lat_s": 0.8941546829999538
+  },
+  {
+   "id": "ww/Hand-Crafted/40",
+   "n_tokens": 7607,
+   "lat_s": 0.9211346020000519
+  },
+  {
+   "id": "ww/Hand-Crafted/41",
+   "n_tokens": 1890,
+   "lat_s": 0.22634882049999305
+  },
+  {
+   "id": "ww/Hand-Crafted/43",
+   "n_tokens": 4216,
+   "lat_s": 0.49947676299996147
+  },
+  {
+   "id": "ww/Hand-Crafted/47",
+   "n_tokens": 1307,
+   "lat_s": 0.15964527599993517
+  },
+  {
+   "id": "ww/Hand-Crafted/48",
+   "n_tokens": 2455,
+   "lat_s": 0.2855215894999219
+  },
+  {
+   "id": "ww/Hand-Crafted/51",
+   "n_tokens": 1256,
+   "lat_s": 0.15544782649999433
+  },
+  {
+   "id": "ww/Hand-Crafted/52",
+   "n_tokens": 4426,
+   "lat_s": 0.5124708645000169
+  },
+  {
+   "id": "ww/Hand-Crafted/54",
+   "n_tokens": 7603,
+   "lat_s": 0.9040660305000188
+  },
+  {
+   "id": "ww/Hand-Crafted/57",
+   "n_tokens": 3477,
+   "lat_s": 0.4039935005000075
+  },
+  {
+   "id": "ww/Hand-Crafted/7",
+   "n_tokens": 7624,
+   "lat_s": 0.9048101005000149
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_069__valid_seen",
+   "n_tokens": 1163,
+   "lat_s": 0.14608372449998797
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_084__valid_seen",
+   "n_tokens": 1270,
+   "lat_s": 0.15396800750005468
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_111__valid_unseen",
+   "n_tokens": 1234,
+   "lat_s": 0.14847026050000522
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_122__valid_seen",
+   "n_tokens": 1224,
+   "lat_s": 0.1477312949999714
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_247__train",
+   "n_tokens": 1287,
+   "lat_s": 0.1641694820000339
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_300__train",
+   "n_tokens": 1105,
+   "lat_s": 0.144192879000002
+  },
+  {
+   "id": "wwp/alfagent__alfworld__A.6__job_346__train",
+   "n_tokens": 1484,
+   "lat_s": 0.1758493920000319
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_038__valid_seen",
+   "n_tokens": 1347,
+   "lat_s": 0.16205122449991904
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_049__valid_unseen",
+   "n_tokens": 1139,
+   "lat_s": 0.14454144800004087
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_065__train",
+   "n_tokens": 1320,
+   "lat_s": 0.16284977449998905
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_118__train",
+   "n_tokens": 1281,
+   "lat_s": 0.16123254450002378
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_124__valid_seen",
+   "n_tokens": 1343,
+   "lat_s": 0.1639503325000078
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_138__train",
+   "n_tokens": 1371,
+   "lat_s": 0.16625821400003815
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_156__train",
+   "n_tokens": 1200,
+   "lat_s": 0.14972302550000904
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_298__train",
+   "n_tokens": 1301,
+   "lat_s": 0.16206536499998947
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_346__train",
+   "n_tokens": 1487,
+   "lat_s": 0.17715704249991404
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.1__job_383__train",
+   "n_tokens": 1328,
+   "lat_s": 0.1646144239999785
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_038__valid_seen",
+   "n_tokens": 1268,
+   "lat_s": 0.1490009175000182
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_077__valid_seen",
+   "n_tokens": 1093,
+   "lat_s": 0.13694859349999433
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_078__train",
+   "n_tokens": 1193,
+   "lat_s": 0.15211236049998433
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_080__valid_seen",
+   "n_tokens": 1365,
+   "lat_s": 0.16513355900008264
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_084__valid_seen",
+   "n_tokens": 1377,
+   "lat_s": 0.1693903829999499
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_113__valid_unseen",
+   "n_tokens": 1276,
+   "lat_s": 0.15495055399998137
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_156__train",
+   "n_tokens": 1195,
+   "lat_s": 0.16251210649994619
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_285__train",
+   "n_tokens": 1089,
+   "lat_s": 0.13997089750000669
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_304__train",
+   "n_tokens": 1262,
+   "lat_s": 0.14967539349999015
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_312__train",
+   "n_tokens": 1454,
+   "lat_s": 0.1734856729999592
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.2__job_359__train",
+   "n_tokens": 1314,
+   "lat_s": 0.16327222299997857
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_007__train",
+   "n_tokens": 1211,
+   "lat_s": 0.14880279399994834
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_017__valid_seen",
+   "n_tokens": 1283,
+   "lat_s": 0.15846668599999703
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_044__train",
+   "n_tokens": 1111,
+   "lat_s": 0.14982990400000062
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_053__valid_seen",
+   "n_tokens": 1160,
+   "lat_s": 0.1492876229999638
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_065__valid_unseen",
+   "n_tokens": 1135,
+   "lat_s": 0.14385815599996477
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_067__valid_unseen",
+   "n_tokens": 1194,
+   "lat_s": 0.1493009394999376
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_079__train",
+   "n_tokens": 1105,
+   "lat_s": 0.1404136964999907
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_094__train",
+   "n_tokens": 1464,
+   "lat_s": 0.1764827959999593
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_137__valid_seen",
+   "n_tokens": 1085,
+   "lat_s": 0.1371218145000057
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_138__train",
+   "n_tokens": 1302,
+   "lat_s": 0.1612263140000323
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_139__train",
+   "n_tokens": 1286,
+   "lat_s": 0.15922915349995037
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_156__train",
+   "n_tokens": 1172,
+   "lat_s": 0.14690519449993644
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_247__train",
+   "n_tokens": 1255,
+   "lat_s": 0.1491508080000017
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_252__train",
+   "n_tokens": 1351,
+   "lat_s": 0.16540793399997256
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_300__train",
+   "n_tokens": 1208,
+   "lat_s": 0.14618923450001375
+  },
+  {
+   "id": "wwp/alfagent__alfworld__R.4__job_346__train",
+   "n_tokens": 1455,
+   "lat_s": 0.17288316900004475
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.1__job_075__valid_seen",
+   "n_tokens": 1274,
+   "lat_s": 0.15200964749999457
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.1__job_111__valid_unseen",
+   "n_tokens": 1349,
+   "lat_s": 0.16488808549991063
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.1__job_156__train",
+   "n_tokens": 1209,
+   "lat_s": 0.14923943250005323
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.1__job_346__train",
+   "n_tokens": 1374,
+   "lat_s": 0.16487114699998529
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.1__job_383__train",
+   "n_tokens": 1319,
+   "lat_s": 0.1666242674999694
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_038__valid_seen",
+   "n_tokens": 1281,
+   "lat_s": 0.15821531949995915
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_069__valid_seen",
+   "n_tokens": 1176,
+   "lat_s": 0.14733947749999743
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_079__train",
+   "n_tokens": 1111,
+   "lat_s": 0.13883038100004796
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_094__train",
+   "n_tokens": 1818,
+   "lat_s": 0.21646152800002483
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_108__valid_seen",
+   "n_tokens": 1537,
+   "lat_s": 0.18631005199995343
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_109__valid_seen",
+   "n_tokens": 1201,
+   "lat_s": 0.1444866495000383
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_122__valid_seen",
+   "n_tokens": 1232,
+   "lat_s": 0.15645093799997767
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_139__train",
+   "n_tokens": 1536,
+   "lat_s": 0.18224915550001697
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_247__train",
+   "n_tokens": 1349,
+   "lat_s": 0.1645104834999529
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_271__train",
+   "n_tokens": 1143,
+   "lat_s": 0.14020552900001348
+  },
+  {
+   "id": "wwp/alfagent__alfworld__V.2__job_397__train",
+   "n_tokens": 1238,
+   "lat_s": 0.1508477524999421
+  }
+ ]
+}
