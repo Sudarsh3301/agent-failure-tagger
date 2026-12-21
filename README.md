@@ -183,8 +183,6 @@ Intervals in brackets are 95% confidence intervals. A "v3 - v2" interval comes f
 | Short traces (under 1k tokens) per second | 10.5 | **26** (2.5x) |
 | Typical time for one trace | 163 ms | **78 ms** |
 | GPU kernel launches per trace | 1,389 | **299** |
-| GPU time to score a million traces | 67 hours | **31 hours** |
-| Electricity to score a million traces | about Rs 38 | **about Rs 16 ($0.20)** |
 
 How:
 
