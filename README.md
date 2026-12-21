@@ -51,7 +51,7 @@ Given one bad step and one good step, the tagger ranks the bad one higher 88% of
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/flag-dark.png">
-  <img alt="Bar chart: AUROC for telling failed runs from good ones, previous version 0.72 and v3 0.82 on both test sets pooled, 0.70 and 0.84 on CodeTraceBench" src="assets/flag-light.png">
+  <img alt="Bar chart: AUROC for telling failed runs from good ones, previous version 0.72 and current version 0.82 on both test sets pooled, 0.70 and 0.84 on CodeTraceBench" src="assets/flag-light.png">
 </picture>
 
 Telling failed runs from good ones scores 0.82 for the current version against 0.72 for the previous one (379 test runs). 0.5 is a coin flip and 1.0 is perfect.
@@ -93,7 +93,7 @@ Traces with an error only (AgentProcessBench n=111, CodeTraceBench n=137). The s
 | Middle step | .198 | .450 | .058 | .197 |
 | Best constant step | .279 | .486 | .080 | .197 |
 | Jump to the first step that mentions an error (the obvious shortcut) | .342 | .450 | .117 | .153 |
-| **Agent Failure Tagger (v3)** | **.495** | **.613** | **.453** | **.518** |
+| **Agent Failure Tagger (current version)** | **.495** | **.613** | **.453** | **.518** |
 
 ### Against a hosted AI judge (Jev)
 
@@ -123,7 +123,7 @@ Jev is a general hosted decision model from TypeSafe. It got the same rendered t
 
 A new agent framework that the model never trained on (186 traces with an error). The step ranking holds (AUROC .78); the exact first bad step is harder (Hit@1 .20 with the error flag on).
 
-| Metric | v2 | v3 | v3 - v2 |
+| Metric | Previous version | Current version | Current - previous |
 |---|---|---|---|
 | First-error Hit@1 (error flag on) | .15 (.09-.21) | .20 (.14-.27) | +.054 [+.006, +.103], better |
 | Which-step Hit@1 (error flag off) | .27 (.20-.35) | .28 (.21-.34) | +.005 [-.038, +.048], no change |
@@ -131,15 +131,15 @@ A new agent framework that the model never trained on (186 traces with an error)
 
 ### Flagging failed runs
 
-AUROC for "the run failed". v2 used the model's error flag alone. v3 adds the last-2-steps text classifier. Chosen on validation runs and confirmed on the held-out test set.
+AUROC for "the run failed". The previous version used the model's error flag alone. The current version adds the last-2-steps text classifier. Chosen on validation runs and confirmed on the held-out test set.
 
-| Test set | v2 (model flag) | v3 (model flag + text classifier) | v3 - v2 |
+| Test set | Previous version (model flag) | Current version (model flag + text classifier) | Current - previous |
 |---|---|---|---|
 | AgentProcessBench | .74 | .78 | +.042 [+.003, +.081], better |
 | CodeTraceBench | .70 | .84 | +.140 [+.049, +.246], better |
 | Both pooled | .72 | .82 | +.096 [+.044, +.152], better |
 
-The Flag does not help with the other question, "does the trace contain an error step". AUROC pooled .77 (v2) and .75 (v3 Flag), no change (-.015 [-.038, +.007]). On CodeTraceBench it is lower (-.057 [-.097, -.020]). The `has_error` output of the model is still the plain error flag, and that flag is a little worse in v3 than in v2 (pooled -.030 [-.047, -.013]).
+The Flag does not help with the other question, "does the trace contain an error step". AUROC pooled .77 (previous version) and .75 (current Flag), no change (-.015 [-.038, +.007]). On CodeTraceBench it is lower (-.057 [-.097, -.020]). The `has_error` output of the model is still the plain error flag, and that flag is a little worse in the current version than in the previous one (pooled -.030 [-.047, -.013]).
 
 The Flag needs `--source` (see [Usage](#usage)).
 
@@ -154,24 +154,24 @@ The alfagent runs are left out because every alfagent trace in the new Who&When 
 |---|---|---|
 | Best train-fitted rule | .555 | .666 |
 | TF-IDF text baseline | .827 | .851 |
-| v3 | .793 | .866 |
+| Current version | .793 | .866 |
 
-- v3 beats the rule: Start@2 +.200 [+.171, +.227].
-- v3 matches the text baseline on Start@2 (+.015 [-.004, +.033], no change) and is lower on Hit@1 (-.034 [-.057, -.011]). The errors in this data are easy to find from the text alone, so this result is not claimed as model skill.
+- The current version beats the rule: Start@2 +.200 [+.171, +.227].
+- The current version matches the text baseline on Start@2 (+.015 [-.004, +.033], no change) and is lower on Hit@1 (-.034 [-.057, -.011]). The errors in this data are easy to find from the text alone, so this result is not claimed as model skill.
 - Per framework: `MODEL_CARD.md`.
 
 ### Old Who&When test half (n=87): a trade-off
 
-One trade-off of adding 4,265 Who&When Pro training traces: on this older, smaller test set the correct step is in v3's top 3 less often (.47 against .59 for v2; -.115 [-.207, -.023], worse). Hit@1 is .21 against .30, but the interval of the difference includes 0 (-.092 [-.184, +.000], no change). Start@2 (-.080 [-.218, +.046]) and steps read (-1.3 [-5.0, +1.3]) show no change. Causes were not tested. The added Who&When Pro traces may dilute the Who&When signal. Also, 5 of the 181 old Who&When test traces share their task text with a Who&When Pro training trace.
+One trade-off of adding 4,265 Who&When Pro training traces: on this older, smaller test set the correct step is in the current version's top 3 less often (.47 against .59 for the previous version; -.115 [-.207, -.023], worse). Hit@1 is .21 against .30, but the interval of the difference includes 0 (-.092 [-.184, +.000], no change). Start@2 (-.080 [-.218, +.046]) and steps read (-1.3 [-5.0, +1.3]) show no change. Causes were not tested. The added Who&When Pro traces may dilute the Who&When signal. Also, 5 of the 181 old Who&When test traces share their task text with a Who&When Pro training trace.
 
-### v3 against v2
+### Current version against the previous version
 
-Step-finding held steady on both test sets; the failure Flag improved. v3 trains on 4,265 more Who&When Pro traces and adds the Flag: the model's error flag plus a small text classifier on the last two steps.
+Step-finding held steady on both test sets; the failure Flag improved. The current version trains on 4,265 more Who&When Pro traces and adds the Flag: the model's error flag plus a small text classifier on the last two steps.
 
 <details>
-<summary><b>v3 against v2, all metrics</b> (traces with an error only)</summary>
+<summary><b>Current against previous version, all metrics</b> (traces with an error only)</summary>
 
-| Test set | Metric | v2 | v3 | v3 - v2 |
+| Test set | Metric | Previous version | Current version | Current - previous |
 |---|---|---|---|---|
 | AgentProcessBench (n=111) | Hit@1 | .51 | .50 | -.009 [-.064, +.053], no change |
 | | Top-3 | .83 | .84 | +.009 [-.036, +.056], no change |
@@ -184,11 +184,11 @@ Step-finding held steady on both test sets; the failure Flag improved. v3 trains
 
 </details>
 
-The v2 results, with the trained baselines, are in [MODEL_CARD.md](MODEL_CARD.md#results-in-detail-v2-previous-release). The current version is compared with the simple rules and with Jev above.
+The previous version's results, with the trained baselines, are in [MODEL_CARD.md](MODEL_CARD.md#results-in-detail-v2-previous-release). The current version is compared with the simple rules and with Jev above.
 
 ### How to read the intervals
 
-Intervals in brackets are 95% confidence intervals. A "v3 - v2" interval comes from a paired bootstrap, and "no change" means the interval includes 0. "Better" and "worse" mean the interval excludes 0.
+Intervals in brackets are 95% confidence intervals. A "current - previous" interval comes from a paired bootstrap, and "no change" means the interval includes 0. "Better" and "worse" mean the interval excludes 0.
 
 ---
 
@@ -308,7 +308,7 @@ The gain holds at every trace length:
 
 On the test, fine-tuning helped most on coding-agent runs: the first guess is the exact first bad step in 35% of failed runs, against 26% before fine-tuning. On both tool-use and coding runs its confidence is more accurate. No test set showed it worse, so it ships as the default. On new kinds of agents, most of the gain still comes from the labelled runs.
 
-The current version against Jev: [Against a hosted AI judge](#against-a-hosted-ai-judge-jev). The v2 (previous release) results, with the trained baselines, are in [MODEL_CARD.md](MODEL_CARD.md#results-in-detail-v2-previous-release).
+The current version against Jev: [Against a hosted AI judge](#against-a-hosted-ai-judge-jev). The previous version's results, with the trained baselines, are in [MODEL_CARD.md](MODEL_CARD.md#results-in-detail-v2-previous-release).
 
 ## What didn't work, and what I learned
 
@@ -316,7 +316,7 @@ The current version against Jev: [Against a hosted AI judge](#against-a-hosted-a
 2. **Giving the model full step text instead of clipped text did not help.** On validation, Start@2 changed by -.008 [-.081, +.065], no change. The model was trained on clipped input, so clipped input stays. (`results/p2e.md`)
 3. **Mixing the frozen and the fine-tuned model, or using several layers, gave no gain under cross-validation, so the simpler model ships.** A 0.7 / 0.3 mix scored -.020 [-.034, -.008] on pooled Start@2 against the fine-tuned model alone (+.016 [-.023, +.055] on the runs the fine-tune never saw). Three frozen layers instead of one gave +.014 [-.009, +.036]. Table: `results/cv_v3.md`; script: `scripts/experiments/cv_v3.py`.
 4. **Every alfagent trace in the new Who&When Pro release copies older data**, with the same task and step text overlap of 0.9 or more, so they are excluded from scoring (61 test traces).
-5. **A plain text baseline ties the model on Who&When Pro** (Start@2 +.015 [-.004, +.033] for v3), so that result is not claimed as model skill.
+5. **A plain text baseline ties the model on Who&When Pro** (Start@2 +.015 [-.004, +.033] for the current version), so that result is not claimed as model skill.
 
 ## Usage
 
@@ -352,7 +352,7 @@ python scripts/tag_trace.py --selfcheck [--model ft|frozen]   # needs local/ dat
 
 `flag` is the Flag: the probability that the run failed. It is the model's error flag plus a small text classifier on the last two steps, combined by a small logistic regression. It uses the source as an input, so pass `--source` to get it right for CodeTraceBench traces; without `--source`, the trace is treated as not CodeTraceBench and the output carries a `flag_note`. The frozen tagger has no `flag`.
 
-`--model ft` (default, v3) loads the LoRA adapter in `artifacts/tagger_ft/` with `peft`, needs `flash-linear-attention`, and has no shortlists for the two Who&When sources; use `--model frozen` for those. `--source` is one of `agentprocessbench`, `codetracebench`, `who_and_when`, `who_and_when_pro`. `--coverage` is 0.8 (default) or 0.9. Shortlists are calibrated per source, so they are only returned when `--source` is given.
+`--model ft` (default, the current version) loads the LoRA adapter in `artifacts/tagger_ft/` with `peft`, needs `flash-linear-attention`, and has no shortlists for the two Who&When sources; use `--model frozen` for those. `--source` is one of `agentprocessbench`, `codetracebench`, `who_and_when`, `who_and_when_pro`. `--coverage` is 0.8 (default) or 0.9. Shortlists are calibrated per source, so they are only returned when `--source` is given.
 
 Input formats (`--format auto` picks one): normalised `{"task", "steps": [{"actor","action","obs"}]}`, an OpenAI-style message list (each assistant turn is one step), and the Who&When `{"question","history"}` format.
 
@@ -364,16 +364,16 @@ Input formats (`--format auto` picks one): normalised `{"task", "steps": [{"acto
 |---|---|
 | `MODEL_CARD.md` | What the tagger is, data and licences, test results, limits |
 | `artifacts/tagger/` | Frozen tagger (before fine-tuning): fitted heads, TF-IDF vectoriser, `config.json`, `conformal.json` (1.2 MB) |
-| `artifacts/tagger_ft/` | Fine-tuned tagger v3 (default): heads, TF-IDF vectoriser, Flag stack, `config.json`, `conformal.json` (in-domain only) and the LoRA adapter `lora.pt` (about 22 MB total) |
+| `artifacts/tagger_ft/` | Fine-tuned tagger, current version (default): heads, TF-IDF vectoriser, Flag stack, `config.json`, `conformal.json` (in-domain only) and the LoRA adapter `lora.pt` (about 22 MB total) |
 | `assets/` | README charts, light and dark, drawn by `scripts/make_figures.py`; `hero*.svg`, `setup*.png`, `recipe*.png` and `lora-*.png` diagrams, with their sources in `assets/diagrams/` |
-| `scripts/` | The current v3 pipeline, one script per step. Data build: `render.py`, `build_rows.py`, `split_ood.py`, `dl_ctb.py`, `wwp_official.py`, `wwp_build.py`. Metrics and baselines: `eval.py`, `baselines.py` (also the step parser), `eval_v3.py`, `rules_test.py`. Features and heads: `cache_feats.py`, `probe.py`, `probe_final.py`, `probe_p2.py`, `p2_extract.py`, `p2_wwp.py`, `dedup_flag_eval.py`. Fine-tune: `train_p3.py`, `ft_run_tail.py`, `ft_backbone.py`, `fla_conv.py`, `ft_refit.py`, `controls_ft.py`. v3 fit and test: `ft_ship_v3.py` (`fit` builds `artifacts/tagger_ft/`; `dry` runs the test code on non-test data; `test` scores v3 against v2), `t2_eval.py`. Use: `tagger.py`, `tag_trace.py` |
+| `scripts/` | The current pipeline, one script per step. Data build: `render.py`, `build_rows.py`, `split_ood.py`, `dl_ctb.py`, `wwp_official.py`, `wwp_build.py`. Metrics and baselines: `eval.py`, `baselines.py` (also the step parser), `eval_v3.py`, `rules_test.py`. Features and heads: `cache_feats.py`, `probe.py`, `probe_final.py`, `probe_p2.py`, `p2_extract.py`, `p2_wwp.py`, `dedup_flag_eval.py`. Fine-tune: `train_p3.py`, `ft_run_tail.py`, `ft_backbone.py`, `fla_conv.py`, `ft_refit.py`, `controls_ft.py`. Fit and test: `ft_ship_v3.py` (`fit` builds `artifacts/tagger_ft/`; `dry` runs the test code on non-test data; `test` scores the current version against the previous one), `t2_eval.py`. Use: `tagger.py`, `tag_trace.py` |
 | `scripts/make_figures.py` | Writes `results/headline.json` from the result files and draws `assets/` |
 | `scripts/engine.py`, `scripts/kernels/`, `bench/` | The speed-up: merged and fused model path, CUDA-graph scorer, fused Triton kernels, and the benchmark, profile, accuracy-check and cost scripts (`bench/*.sh` runners). Results: `results/throughput_summary.*`, `bench_engine.*`, `profile_*.md`, `gemm_check.*`, `*_val_check.*` |
-| `scripts/experiments/` | Earlier experiments kept for the record: frozen tagger fit, baselines, Jev, shortlists, head sweep, v2 fit, cross-validation. See its README |
+| `scripts/experiments/` | Earlier experiments kept for the record: frozen tagger fit, baselines, Jev, shortlists, head sweep, previous-version fit, cross-validation. See its README |
 | `examples/` | One sample trace and the real output of `tag_trace.py` on it |
 | `LICENSE`, `requirements.txt` | MIT licence; package versions used |
 | `scripts/*.sh` | WSL runners for the steps below. They assume the repo at `/mnt/d/repo/agent-failure-monitor` and a venv at `~/afm/.venv`; edit the paths for your machine |
-| `results/` | Test runs of the taggers (`ft_ship_v2.*`, and `ft_ship_v3.*` for the current model), v3 design results (`eval_v3.*`, `rules_test.*`, `dedup_flag_eval.*`, `p2.*`, `wwp_gate.*`, `t2_eval.*`), val runs (`ft_ship_v3_val.*`), refits (`ft_full_refit.*`, `ft_refit.*`), scoring-layer sweep (`head_sweep.*`), `conformal.*`, `cv_v3.md`, `headline.json`. Result files of the v1 and v2 releases, the baselines and earlier experiments are in the full working repo only |
+| `results/` | Test runs of the taggers (`ft_ship_v2.*`, and `ft_ship_v3.*` for the current model), current-version design results (`eval_v3.*`, `rules_test.*`, `dedup_flag_eval.*`, `p2.*`, `wwp_gate.*`, `t2_eval.*`), val runs (`ft_ship_v3_val.*`), refits (`ft_full_refit.*`, `ft_refit.*`), scoring-layer sweep (`head_sweep.*`), `conformal.*`, `cv_v3.md`, `headline.json`. Result files of the first and previous releases, the baselines and earlier experiments are in the full working repo only |
 | `local/` | Data, rows, features and predictions (git-ignored) |
 
 </details>
@@ -395,13 +395,13 @@ Run from `scripts/`. On Windows, set `PYTHONUTF8=1` first; the data is UTF-8.
 | Scoring-layer refit | `bash ft_refit_full.sh extract`, then `bash ft_refit_full.sh eval` | `results/ft_full_refit.{md,json}` |
 | Who&When Pro official data | `bash wwp_build.sh` (`wwp_official.py` converts the release) | `results/wwp_gate.{md,json}` |
 | Who&When Pro step vectors | `bash p2_extract.sh` (GPU); `bash p2_extract.sh test` for the test split | `~/afm/runs/ft_full_s0/feats_*wwp2*.pkl` |
-| v3 recipe and checks | `bash p2_wwp.sh`, `bash eval_v3.sh`, `bash dedup_flag_eval.sh` (CPU) | `results/p2.*`, `results/eval_v3.*`, `results/dedup_flag_eval.*` |
+| Current recipe and checks | `bash p2_wwp.sh`, `bash eval_v3.sh`, `bash dedup_flag_eval.sh` (CPU) | `results/p2.*`, `results/eval_v3.*`, `results/dedup_flag_eval.*` |
 | Terminus2 zero-shot set | `bash t2_eval.sh build`, then `bash t2_eval.sh score` | `results/t2_eval.{md,json}` |
-| Fit and test v3 | `bash ft_ship_v3.sh fit`, `bash ft_ship_v3.sh dry`, then `bash ft_ship_v3.sh test` | `artifacts/tagger_ft/`, `results/ft_ship_v3_val.*`, `results/ft_ship_v3.*` |
-| v3 self-check | `bash ft_selfcheck_v3.sh` (GPU) | a log in `results/` |
+| Fit and test the current version | `bash ft_ship_v3.sh fit`, `bash ft_ship_v3.sh dry`, then `bash ft_ship_v3.sh test` | `artifacts/tagger_ft/`, `results/ft_ship_v3_val.*`, `results/ft_ship_v3.*` |
+| Self-check | `bash ft_selfcheck_v3.sh` (GPU) | a log in `results/` |
 | Simple rules on test | `bash rules_test.sh` (CPU, no model) | `results/rules_test.{md,json}` |
 | README figures | `python make_figures.py` | `results/headline.json`, `assets/*.png` |
-| Earlier experiments | frozen tagger fit, baselines, Jev, shortlists, head sweep, v2 fit: `scripts/experiments/README.md` | `results/conformal.*`, `results/ft_ship_v2.*`, `results/cv_v3.md` |
+| Earlier experiments | frozen tagger fit, baselines, Jev, shortlists, head sweep, previous-version fit: `scripts/experiments/README.md` | `results/conformal.*`, `results/ft_ship_v2.*`, `results/cv_v3.md` |
 
 Rebuilding the rows needs inputs that are not in git:
 - `local/data/`: AgentProcessBench, Who&When and the CodeTraceBench manifests.
@@ -416,7 +416,7 @@ Rebuilding the rows needs inputs that are not in git:
 | Term | Meaning |
 |---|---|
 | Start here | The first job: predict the first bad step (first error step). |
-| Flag | The second job: a score for whether the run failed. In v3 it is the model's error flag plus a text classifier on the last two steps, combined by a small logistic regression. |
+| Flag | The second job: a score for whether the run failed. In the current version it is the model's error flag plus a text classifier on the last two steps, combined by a small logistic regression. |
 | Flag stack | That combination: a small logistic regression on the model's error-flag score, the text classifier's score, the log of the number of steps, and whether the trace is from CodeTraceBench. |
 | Rule bar | The best position rule per agent framework (for example "always step 4"), fitted on training data. A model should beat it. |
 | Text baseline | A TF-IDF classifier on the step text plus position features, with no neural model. Matching it does not show the model adds anything. |
@@ -426,7 +426,7 @@ Rebuilding the rows needs inputs that are not in git:
 | Steps read | Steps a reader goes through from the top step to the true first error (the whole trace if the top step is after it). Lower is better. |
 | AUROC | How well a score ranks the positive traces above the others. 0.5 is chance and 1.0 is perfect. |
 | Run failed / has an error | Two labels for the Flag. Run failed: the dataset's pass/fail outcome. Has an error: the trace has a labelled error step. |
-| v2 / v3 | v2 is the previous release. v3 is the current model (`artifacts/tagger_ft/`): more training data and the Flag stack. |
+| Previous / current version | The previous version (v2 in file names) is the earlier release. The current version (v3 in file names, `artifacts/tagger_ft/`) adds more training data and the Flag stack. |
 | Better / worse / no change | For differences. "Better" and "worse" mean the 95% interval of the difference excludes 0. "No change" means it includes 0. |
 | Shortlist | A set of steps built by conformal prediction, calibrated to contain the first error at a target rate such as 80% or 90%. |
 | Scoring layer | The small logistic-regression models on top of the backbone that turn step vectors into the answers. |
@@ -437,4 +437,4 @@ Further terms (gate, none-rate, NLL, frozen and fine-tuned tagger, dev and test 
 
 Downloaded datasets go in `local/data/`, which is git-ignored. Sources and licences are listed in `MODEL_CARD.md`.
 
-Note: in the public Who&When Pro release (`tmpxv7/who-when-pro`), only the 311 alfworld text traces are real files; the other 5,946 are broken links. v2 used those 311. v3 also uses the official release (`Leoxx/whowhen_pro`), converted by `scripts/wwp_official.py` (`results/wwp_gate.md`): 4,265 training traces after dropping 221 that share a task with the old test set. Its dataset card gives CC-BY-4.0. The licences of all datasets used are in `MODEL_CARD.md` (checked 21 Dec 2026).
+Note: in the public Who&When Pro release (`tmpxv7/who-when-pro`), only the 311 alfworld text traces are real files; the other 5,946 are broken links. The previous version used those 311. The current version also uses the official release (`Leoxx/whowhen_pro`), converted by `scripts/wwp_official.py` (`results/wwp_gate.md`): 4,265 training traces after dropping 221 that share a task with the old test set. Its dataset card gives CC-BY-4.0. The licences of all datasets used are in `MODEL_CARD.md` (checked 21 Dec 2026).
