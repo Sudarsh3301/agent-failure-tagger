@@ -212,6 +212,13 @@ How:
 3. **Fused the element-wise work** with torch.compile and with four hand-written Triton kernels, each unit-tested against the reference: 1.23x.
 4. **Captured CUDA graphs** over 32 length buckets: 1.27x, removing the gaps between kernel launches.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/xray-dark.png">
+  <img alt="Two panels. Left: the model drawn as one block of three Gated DeltaNet layers and one attention layer, repeated three times; each linear-attention layer went from 106 GPU kernels to 24 and the attention layer from 117 to 17, all inside one CUDA graph. Right: a zoom into one Gated DeltaNet layer, one square per original kernel grouped by operation, over the kernels that replaced them; for example 11 kernels for the residual add and RMSNorm became one Triton kernel, and the delta-rule library kernels stayed the same." src="assets/xray-light.png">
+</picture>
+
+<sub>Where the kernels went, layer by layer. For the layer types, see Model architecture under <a href="#what-i-changed-and-how-i-knew-it-got-better">What I changed</a>.</sub>
+
 The model now spends its time in matrix multiplies, which run as fast as the CUDA library allows on this card, so this is where the easy wins end.
 
 The gain holds at every trace length:
@@ -257,12 +264,19 @@ The gain holds at every trace length:
 4. **Tested on tasks it never trained on.** No task appears in both training and test. Each final model was compared with three others: the same model before fine-tuning, a simple word-count classifier, and Jev, a hosted decision model from TypeSafe.
 
 <details>
-<summary><b>How the 20 MB fine-tune works</b></summary>
+<summary><b>Model architecture: where the 20 MB fine-tune sits</b></summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/lora-dark.png">
   <img alt="Diagram: inside each of layers 1 to 12, the original weight W stays unchanged and a small trained side path B times A is added; layers 13 to 24 are cut; one vector per step goes to the scoring layer, which gives three answers" src="assets/lora-light.png">
 </picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.png">
+  <img alt="Architecture diagram, read bottom to top: the rendered trace goes into the token embedding, then a block of three Gated DeltaNet layers and one gated-attention layer, repeated three times for 12 layers. Every projection matrix except in_proj a and b carries a rank-16 LoRA adapter, 5.11 million trained parameters in total. Layers 13 to 24 and the LM head are cut off. Layer 12 is mean-pooled per step and feeds three trained heads: Start here, Error? and Flag, with TF-IDF features as a second input." src="assets/architecture-light.png">
+</picture>
+
+<sub>Matrix shapes and the LoRA parameter count are read from the repo's results and adapter file.</sub>
 
 </details>
 

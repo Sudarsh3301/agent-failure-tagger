@@ -1,7 +1,7 @@
 """Speed-section visuals for the README. Every plotted value is read from results/ or is derived from it (derived values are named in the captions).
 
-python scripts/make_speed_visuals.py            -> assets/{barcode,launches,roofline,xray}-{light,dark}.png and assets/race-{light,dark}.gif
-python scripts/make_speed_visuals.py --only race   (or barcode, launches, roofline, xray)
+python scripts/make_speed_visuals.py            -> assets/{barcode,launches,roofline,xray,architecture}-{light,dark}.png and assets/race-{light,dark}.gif
+python scripts/make_speed_visuals.py --only race   (or barcode, launches, roofline, xray, architecture)
 python scripts/make_speed_visuals.py --export MAIN_REPO_ROOT   -> results/speed_visuals_data.json from the engine outputs (needs torch; run once in the main repo)
 Kernel timelines come from bench/barcode_trace.py (results/barcode_{base,opt}.json).
 """
@@ -215,49 +215,265 @@ def race():
 
 # ---------------------------------------------------------------- 5. model x-ray
 def xray():
-    G = J("results/gemm_check.json"); types = [L["type"] for L in G["per_layer"]]
-    assert len(types) == 12
-    GDN = [("residual +\nRMSNorm", "T"), ("in_proj\nqkv · z · a · b", "M"), ("causal\nconv1d", "L"), ("decay gate\n(Triton)", "T"), ("delta rule\n(GDN)", "L"), ("gated\nRMSNorm", "T"),
-           ("out_proj", "M"), ("residual +\nRMSNorm", "T"), ("gate_up\nproj", "M"), ("SwiGLU", "T"), ("down\nproj", "M")]
-    ATT = [("residual +\nRMSNorm", "T"), ("q (+gate)\nk · v proj", "M"), ("q/k\nRMSNorm", "C"), ("rotary", "C"), ("softmax\nattention", "L"), ("x sigmoid\ngate", "C"),
-           ("o_proj", "M"), ("residual +\nRMSNorm", "T"), ("gate_up\nproj", "M"), ("SwiGLU", "T"), ("down\nproj", "M")]
-    RH, X0, SW, SG = 0.5, 0.95, 0.6, 0.035
-    H = 0.75 + 0.5 + 12 * RH + 0.75 + 0.75 + 0.8; size = (8.6, H)
-    for theme, c in THEMES.items():
-        fig = plt.figure(figsize=size, dpi=200); fig.patch.set_facecolor(c["bg"]); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, size[0]); ax.set_ylim(0, H); ax.axis("off")
-        sty = {"T": (c["accent"], c["bg"], c["accent"]), "C": (c["tint"], c["fg"], c["accent"]), "M": (c["off"], c["fg"], c["line"]), "L": (c["bg"], c["muted"], c["ref"])}
+    """Two panels. Left: the 12 kept layers drawn as one 4-layer block x3, with measured kernels per layer.
+    Right: one Gated DeltaNet layer, every kernel of the original pipeline as a square, grouped by the op it belongs to, over the kernel(s) that replaced it."""
+    B, O = J("results/barcode_base.json"), J("results/barcode_opt.json")
+    nb, no = [e[2] for e in B["events"]], [e[2] for e in O["events"]]
+    anc = lambda n: [i for i, x in enumerate(n) if "causal_conv1d" in x or "flash_fwd" in x]   # one anchor per layer
+    ab, ao = anc(nb), anc(no); assert len(ab) == len(ao) == 12
+    gdn_b, gdn_o = ab[2] - ab[1], ao[2] - ao[1]                       # layer 2 -> 3: one steady-state GDN layer
+    att_b, att_o = ab[4] - ab[2] - gdn_b, ao[4] - ao[2] - gdn_o       # layers 3+4 minus one GDN layer
+    blk_b, blk_o = 3 * gdn_b + att_b, 3 * gdn_o + att_o
+    assert 3 * (ab[4] - ab[0]) == 3 * blk_b                           # the block repeats exactly
 
-        def block(x, y, w, h, txt, k, fs=6.6, lora=False):
-            fc, tc, ec = sty[k]; ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.04", fc=fc, ec=ec, lw=1.0, ls="--" if k == "L" else "-"))
-            ax.text(x + w / 2, y + h / 2, txt, color=tc, fontsize=fs, ha="center", va="center", linespacing=1.05, fontweight="bold" if k == "T" else "normal")
-            if lora: ax.scatter([x + w - 0.07], [y + h - 0.07], s=9, color=c["accent"], lw=0, zorder=5)
-        ax.text(0.15, H - 0.35, "One scoring pass over a trace: 12 layers kept from the 24-layer model", color=c["fg"], fontsize=12, fontweight="bold", va="center")
-        top = H - 0.75 - 0.34; block(X0, top, 3 * SW, 0.34, "token embedding + rotary table", "M", 7)
-        ax.text(X0 + 3 * SW + 0.12, top + 0.17, "hidden size 1024 · up to 8,192 tokens, one trace at a time", color=c["muted"], fontsize=7, va="center")
-        y = top - 0.12
-        for i, t in enumerate(types):
-            y -= RH; ops = ATT if t == "full_attention" else GDN
-            if t == "full_attention": ax.add_patch(Rectangle((0.08, y - 0.03), X0 + 11 * (SW + SG) - 0.08, RH - 0.01, fc=c["tint"], alpha=0.35, lw=0))
-            ax.text(0.15, y + (RH - 0.1) / 2 + 0.08, f"L{i + 1}", color=c["fg"], fontsize=7.5, fontweight="bold", va="center")
-            ax.text(0.15, y + (RH - 0.1) / 2 - 0.08, "attention" if t == "full_attention" else "GDN", color=c["muted"], fontsize=6.5, va="center")
-            for j, (txt, k) in enumerate(ops): block(X0 + j * (SW + SG), y, SW, RH - 0.1, txt, k, lora=(k == "M"))
-        ybot = y - 0.03; ytop = top + 0.4; xb = X0 + 11 * (SW + SG) + 0.03
-        ax.plot([xb, xb + 0.08, xb + 0.08, xb], [ytop, ytop, ybot, ybot], color=c["accent"], lw=1.6)
-        ax.text(xb + 0.2, (ytop + ybot) / 2, "captured as one CUDA graph per length bucket (32 buckets)", color=c["accent"], fontsize=8, fontweight="bold", rotation=-90, va="center", ha="center")
-        y -= 0.55; w = 4.9 * SW
-        block(X0, y, w, 0.36, "mean-pool the hidden states of each step's tokens", "M", 7)
-        ax.annotate("", xy=(X0 + w + 0.3, y + 0.18), xytext=(X0 + w + 0.02, y + 0.18), arrowprops=dict(arrowstyle="-|>", color=c["muted"]))
-        block(X0 + w + 0.32, y, w + 0.4, 0.36, "scoring heads: first-error step · error? · run failed?", "M", 7)
-        ax.text(X0, y - 0.15, "pooling and heads run after the graph, outside it", color=c["muted"], fontsize=7, va="center")
-        ly = y - 0.5
-        for n, (k, lab) in enumerate((("T", "hand-written Triton kernel (4 kinds)"), ("C", "fused by torch.compile"), ("M", "matrix multiply; dot = LoRA merged into the weights"), ("L", "library kernel, unchanged"))):
-            lx, yy = 0.2 + (n % 2) * 3.7, ly - (n // 2) * 0.3; block(lx, yy, 0.3, 0.2, "", k, lora=(k == "M")); ax.text(lx + 0.4, yy + 0.1, lab, color=c["fg"], fontsize=7, va="center")
-        note = textwrap.fill("Layer types, shapes and LoRA targets are read from results/gemm_check.json and artifacts/tagger_ft; ops follow scripts/engine.py. LoRA (rank 16) covers every matrix multiply in the 12 layers except in_proj a/b "
-                             "and is merged into the base weights before scoring. The residual add is fused into the RMSNorm kernel. Layers 1-3, 5-7 and 9-11 are Gated DeltaNet (GDN, linear attention); layers 4, 8 and 12 are full attention.", 118)
-        ax.text(0.15, 0.1, note, color=c["muted"], fontsize=8, va="bottom", linespacing=1.3)
+    # ---- split layer 2 into the ops it is made of (window starts at the residual add that the fused norm absorbs)
+    def groups(n, conv, opt):
+        s = conv - (5 if opt else 29); w = list(range(s, s + (gdn_o if opt else gdn_b)))
+        nm = lambda i: n[i]
+        first = lambda pat, after: next(i for i in w if i >= after and re.search(pat, nm(i)))
+        mm = lambda i: is_mm(nm(i))
+        l2 = first("l2norm", conv); cs = first("cumsum", conv); o = first("chunk_fwd_kernel_o", conv)
+        out = next(i for i in w if i > o and mm(i))
+        res = next(i for i in w if i > out and (re.search(r"CUDAFunctor_add<c10::BFloat1|_add_rms", nm(i))))
+        gu = next(i for i in w if i > res and mm(i))
+        dn = next(i for i in w if i > gu and re.search(r"s1688gemm|128x128_ldg8", nm(i)))
+        inp = next(i for i in w if mm(i))
+        sw = [i for i in w if gu <= i < dn and re.search(r"silu|BinaryFunctor|_swiglu", nm(i))]
+        G = [("residual add\n+ RMSNorm", list(range(s, inp)), "T"),
+             ("in_proj\n(4 matmuls)", list(range(inp, conv)), "M"),
+             ("causal\nconv1d", [conv], "L"),
+             ("decay\ngate", list(range(conv + 1, l2 - 3)), "T"),
+             ("q/k prep\n+ L2 norm", list(range(l2 - 3, cs)), "L"),
+             ("delta rule\n(GDN core)", list(range(cs, o + 1)), "L"),
+             ("gated\nRMSNorm", list(range(o + 1, out)), "T"),
+             ("out_proj", list(range(out, res)), "M"),
+             ("residual add\n+ RMSNorm", list(range(res, gu)), "T"),
+             ("gate + up\nproj", [i for i in range(gu, dn) if i not in sw], "M"),
+             ("SwiGLU", sw, "T"),
+             ("down_proj", list(range(dn, s + len(w))), "M")]
+        assert sum(len(g[1]) for g in G) == len(w), (opt, [len(g[1]) for g in G], len(w))
+        return G
+    GB, GO = groups(nb, ab[1], False), groups(no, ao[1], True)
+    t_b = sum(B["events"][i][1] for g in GB for i in g[1]) / 1e3; t_o = sum(O["events"][i][1] for g in GO for i in g[1]) / 1e3
+
+    size = (12.0, 5.25)
+    lab_s = ["add +\nRMSNorm", "in_proj", "causal\nconv1d", "decay\ngate", "q/k prep,\nL2 norm", "delta rule\n(GDN core)", "gated\nRMSNorm", "out_proj", "add +\nRMSNorm", "gate +\nup proj", "SwiGLU", "down_proj"]
+    for theme, c in THEMES.items():
+        fig = plt.figure(figsize=size, dpi=200); fig.patch.set_facecolor(c["bg"]); ax = fig.add_axes([0, 0, 1, 1])
+        ax.set_xlim(0, size[0]); ax.set_ylim(0, size[1]); ax.axis("off")
+        sty = {"T": (c["accent"], c["bg"], c["accent"]), "M": (c["off"], c["fg"], c["muted"]), "L": (c["bg"], c["muted"], c["ref"])}
+
+        def box(x, y, w, h, txt="", k="M", fs=8):
+            fc, tc, ec = sty[k]
+            ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.05", fc=fc, ec=ec, lw=1.0, ls="--" if k == "L" else "-"))
+            if txt: ax.text(x + w / 2, y + h / 2, txt, color=tc, fontsize=fs, ha="center", va="center", fontweight="bold" if k == "T" else "normal", linespacing=1.1)
+
+        ax.text(0.25, 4.95, f"Inside one scoring pass: where {B['n_kernel_events']:,} GPU kernels became {O['n_kernel_events']}", color=c["fg"], fontsize=14, fontweight="bold", va="center")
+        # ---------------- left: the model, block drawn once
+        X, W = 0.85, 2.95
+        ax.add_patch(FancyBboxPatch((X - 0.1, 1.76), W + 0.2, 2.9, boxstyle="round,pad=0,rounding_size=0.08", fc="none", ec=c["accent"], lw=1.2, ls=(0, (4, 2))))
+        ax.text(X + W + 0.05, 4.66, " one CUDA graph per length bucket ", color=c["accent"], fontsize=7.5, fontweight="bold", ha="right", va="center", backgroundcolor=c["bg"])
+        box(X, 4.12, W, 0.34, "token embedding", "M", 8.5)
+        rows = [("Gated DeltaNet", "linear attention", gdn_b, gdn_o)] * 3 + [("Full attention", "softmax, flash kernel", att_b, att_o)]
+        ax.text(X + W - 0.1, 3.98, "kernels per layer", color=c["muted"], fontsize=7, ha="right", va="center")
+        y = 3.88; ytop = y
+        for i, (a, b2, kb, ko) in enumerate(rows):
+            y -= 0.52; hi = i == 0
+            ax.add_patch(FancyBboxPatch((X, y), W, 0.46, boxstyle="round,pad=0,rounding_size=0.05", fc=c["tint"] if hi else c["bg"], ec=c["accent"] if hi else c["line"], lw=1.6 if hi else 1.0))
+            ax.text(X + 0.12, y + 0.3, a, color=c["fg"], fontsize=9.5, fontweight="bold", va="center")
+            ax.text(X + 0.12, y + 0.12, b2, color=c["muted"], fontsize=7.5, va="center")
+            ax.text(X + W - 0.5, y + 0.23, f"{kb} →", color=c["muted"], fontsize=9.5, va="center", ha="right")
+            ax.text(X + W - 0.12, y + 0.23, f"{ko}", color=c["accent"], fontsize=9.5, va="center", ha="right", fontweight="bold")
+            if hi: hx, hy0, hy1 = X + W, y, y + 0.46
+        ybot = y
+        bx = X - 0.22
+        ax.plot([bx + 0.08, bx, bx, bx + 0.08], [ytop - 0.06, ytop - 0.06, ybot, ybot], color=c["fg"], lw=1.4)
+        ax.text(bx - 0.06, (ytop + ybot) / 2 + 0.16, "×3", color=c["fg"], fontsize=16, fontweight="bold", va="center", ha="right")
+        ax.text(bx - 0.06, (ytop + ybot) / 2 - 0.16, f"{blk_b}\n→ {blk_o}\nper\nblock", color=c["muted"], fontsize=7, va="top", ha="right", linespacing=1.1)
+        box(X, 1.24, W, 0.36, "pool each step · scoring heads", "M", 8.5)
+        ax.text(X, 0.9, f"{B['n_kernel_events']:,} → {O['n_kernel_events']} kernels", color=c["fg"], fontsize=13, fontweight="bold", va="center")
+        ax.text(X, 0.68, f"per pass, for this {B['n_tokens']:,}-token trace", color=c["muted"], fontsize=8, va="center")
+
+        # ---------------- right: zoom into one GDN layer
+        RX, RW = 4.55, 7.2; PB, PT = 0.62, 4.66
+        ax.add_patch(FancyBboxPatch((RX - 0.12, PB), RW + 0.22, PT - PB, boxstyle="round,pad=0,rounding_size=0.08", fc=c["bg"], ec=c["accent"], lw=1.2))
+        ax.plot([hx, RX - 0.12], [hy1, PT], color=c["accent"], lw=0.8, alpha=0.6); ax.plot([hx, RX - 0.12], [hy0, PB], color=c["accent"], lw=0.8, alpha=0.6)
+        ax.text(RX + 0.05, 4.42, "Zoom: one Gated DeltaNet layer", color=c["fg"], fontsize=11, fontweight="bold", va="center")
+        ax.text(RX + RW - 0.02, 4.42, f"{gdn_b} kernels, {t_b:.1f} ms  →  {gdn_o} kernels, {t_o:.1f} ms", color=c["muted"], fontsize=8.5, va="center", ha="right")
+        ax.text(RX + 0.05, 4.17, "Top: one square per kernel the original pipeline launched.   Bottom: the kernel(s) that replaced them.", color=c["muted"], fontsize=8, va="center")
+        cw = RW / 12; sq, gap = 0.095, 0.03; per = 4; ytB = 3.86
+        for j, ((_, ib, k), (_, io, _)) in enumerate(zip(GB, GO)):
+            cx = RX + j * cw + cw / 2; x0 = cx - (per * sq + (per - 1) * gap) / 2
+            for m, i in enumerate(ib):
+                r, q = divmod(m, per); col = c["muted"] if k == "L" else (c["fg"] if is_mm(nb[i]) else c["ref"])
+                ax.add_patch(Rectangle((x0 + q * (sq + gap), ytB - r * (sq + gap)), sq, sq, fc=c["bg"] if k == "L" else col, ec=col, lw=0.6))
+            ax.text(cx, 3.07, lab_s[j], color=c["fg"], fontsize=7.3, ha="center", va="center", linespacing=1.1)
+            ax.text(cx, 2.72, f"{len(ib)} → {len(io)}", color=c["accent"] if len(io) < len(ib) else c["muted"], fontsize=8.5, ha="center", va="center", fontweight="bold")
+            ax.annotate("", xy=(cx, 2.31), xytext=(cx, 2.58), arrowprops=dict(arrowstyle="-|>", color=c["ref"], lw=0.9))
+            ww = cw - 0.07
+            txt = {"T": "Triton", "L": "same"}.get(k, "matmul" if len(io) == 1 else f"{len(io)} matmuls")
+            box(cx - ww / 2, 1.88, ww, 0.42, txt, k, 7.3 if len(txt) < 8 else 6.6)
+        items = [("sq", c["ref"], c["ref"], "small element-wise or copy kernel"), ("T", None, None, "hand-written Triton kernel (fuses the small ops)"),
+                 ("sq", c["fg"], c["fg"], "matrix multiply (incl. the fp32 LoRA side paths)"), ("M", None, None, "matrix multiply, LoRA merged into the weights"),
+                 ("sq", c["bg"], c["muted"], "library kernel"), ("L", None, None, "library kernel, unchanged")]
+        for n_, (kind, fc, ec, lab) in enumerate(items):
+            lx = RX + 0.08 + (n_ % 2) * 3.55; yy = 1.5 - (n_ // 2) * 0.26
+            if kind == "sq": ax.add_patch(Rectangle((lx + 0.02, yy - 0.05), 0.1, 0.1, fc=fc, ec=ec, lw=0.6))
+            else: box(lx - 0.02, yy - 0.08, 0.18, 0.16, "", kind)
+            ax.text(lx + 0.24, yy, lab, color=c["fg"], fontsize=7.5, va="center")
+        note = textwrap.fill(f"Measured with torch.profiler (CUPTI) on one {B['n_tokens']:,}-token trace ({B['id']}), results/barcode_{{base,opt}}.json. Kernels per layer are counted between consecutive layers' "
+                             f"conv or attention kernels, so they are exact for this trace. The zoom is layer 2; its window starts at the residual add that the fused norm absorbs. In the attention layer, torch.compile "
+                             f"fuses the small ops. The other kernels in the total are the embedding, pooling and heads, outside the 12 layers.", 200)
+        ax.text(0.25, 0.08, note, color=c["muted"], fontsize=7.2, va="bottom", linespacing=1.3)
         fig.savefig(os.path.join(ROOT, f"assets/xray-{theme}.png"), facecolor=c["bg"]); plt.close(fig)
 
 
-for nm, fn in (("barcode", barcode), ("launches", launches), ("roofline", roofline), ("race", race), ("xray", xray)):
+# ---------------------------------------------------------------- 6. architecture (Raschka-style)
+# Qwen3.5-0.8B-Base text_config (huggingface.co/Qwen/Qwen3.5-0.8B-Base config.json); shapes below are checked against results/gemm_check.json
+QWEN = dict(vocab=248320, d=1024, ff=3584, heads=8, kv=2, head_dim=256, lin_heads=16, lin_dim=128, conv=4, rope_frac=0.25, layers=24)
+
+
+def architecture():
+    G = J("results/gemm_check.json"); L = G["per_layer"]; q = QWEN
+    sh = {t: {n: (i, o) for n, i, o in next(x for x in L if x["type"] == t)["linears"]} for t in ("linear_attention", "full_attention")}
+    g, a = sh["linear_attention"], sh["full_attention"]
+    assert g["in_proj_qkv"][1] == 3 * q["lin_heads"] * q["lin_dim"] and a["q_proj"][1] == 2 * q["heads"] * q["head_dim"] and a["k_proj"][1] == q["kv"] * q["head_dim"]
+    assert g["mlp.gate_up_fused"][1] == 2 * q["ff"]
+    # LoRA r16 on every projection except in_proj a/b; gate_up is two LoRA'd matrices (gate, up) in the adapter
+    R = 16
+    split = lambda s: {**{k: v for k, v in s.items() if k != "mlp.gate_up_fused"}, "gate": (q["d"], q["ff"]), "up": (q["d"], q["ff"])}
+    lora = lambda s: sum(R * (i + o) for k, (i, o) in split(s).items() if k not in ("in_proj_a", "in_proj_b"))
+    types = [x["type"] for x in L]; n_g, n_a = types.count("linear_attention"), types.count("full_attention")
+    n_lora = n_g * lora(g) + n_a * lora(a); assert n_lora == 5_111_808     # = parameter count of artifacts/tagger_ft/lora.pt
+    w_layers = sum(i * o for x in L for _, i, o in x["linears"])
+    f = lambda v: f"{v:,}"
+    size = (12.0, 12.4)
+    PAL = {"light": dict(gdn="#ddf4ff", att="#fbefff", mlp="#dafbe1", lora="#bc4c00", lorabg="#fff1e5", head="#ddf4ff"),
+           "dark": dict(gdn="#0c2d4a", att="#2a1a3d", mlp="#0f2e1a", lora="#f0883e", lorabg="#3d2410", head="#10243f")}
+    for theme, c in THEMES.items():
+        p = PAL[theme]
+        fig = plt.figure(figsize=size, dpi=200); fig.patch.set_facecolor(c["bg"]); ax = fig.add_axes([0, 0, 1, 1])
+        ax.set_xlim(0, size[0]); ax.set_ylim(0, size[1]); ax.axis("off")
+
+        def rbox(x, y, w, h, fc, ec, lw=1.0, ls="-", r=0.06, z=1):
+            ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc=fc, ec=ec, lw=lw, ls=ls, zorder=z))
+
+        def lin(x, y, w, h, name, dims, has_lora=True, fs=7.6):
+            rbox(x, y, w, h, c["off"], c["muted"], z=3)
+            tx = x + (w - (0.42 if has_lora else 0)) / 2
+            ax.text(tx, y + h * 0.64, name, color=c["fg"], fontsize=fs, ha="center", va="center", fontweight="bold", zorder=4)
+            ax.text(tx, y + h * 0.28, dims, color=c["muted"], fontsize=fs - 0.8, ha="center", va="center", zorder=4)
+            if has_lora:
+                rbox(x + w - 0.42, y + h / 2 - 0.1, 0.36, 0.2, p["lorabg"], p["lora"], r=0.05, z=4)
+                ax.text(x + w - 0.24, y + h / 2, "LoRA", color=p["lora"], fontsize=6.4, ha="center", va="center", fontweight="bold", zorder=5)
+
+        def op(x, y, w, h, txt, fs=7.6, bold=False):
+            rbox(x, y, w, h, c["bg"], c["ref"], z=3)
+            ax.text(x + w / 2, y + h / 2, txt, color=c["fg"], fontsize=fs, ha="center", va="center", zorder=4, fontweight="bold" if bold else "normal", linespacing=1.1)
+
+        def arrow(x0, y0, x1, y1, col=None, lw=1.0):
+            ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=col or c["muted"], lw=lw, shrinkA=0, shrinkB=0), zorder=2)
+
+        def plus(x, y):
+            ax.add_patch(plt.Circle((x, y), 0.1, fc=c["bg"], ec=c["fg"], lw=1.0, zorder=4))
+            ax.text(x, y - 0.005, "+", color=c["fg"], fontsize=9, ha="center", va="center", zorder=5)
+
+        def layer(x0, w, title, rows, mod_col, mod_title, badge):
+            """one decoder layer, bottom to top: norm, mixer module, add, norm, SwiGLU, add. rows = mixer rows bottom-up, each a list of (kind, args)"""
+            cx = x0 + w / 2; ix, iw = x0 + 0.38, w - 0.55
+            rbox(x0, 2.55, w, 6.55, c["bg"], c["line"], lw=1.3, r=0.1, z=1)
+            ax.text(x0 + 0.15, 8.88, title, color=c["fg"], fontsize=10.5, fontweight="bold", va="center")
+            rbox(x0 + w - 0.62, 8.76, 0.5, 0.26, c["fg"], c["fg"], r=0.06, z=3); ax.text(x0 + w - 0.37, 8.89, badge, color=c["bg"], fontsize=8.5, ha="center", va="center", fontweight="bold", zorder=4)
+            y = 2.72; op(ix, y, iw, 0.26, "RMSNorm"); ystart = y
+            # mixer module
+            my = y + 0.42; mh = len(rows) * 0.44 + 0.34
+            rbox(ix - 0.08, my, iw + 0.16, mh, mod_col, c["line"], r=0.08, z=2)
+            ax.text(ix, my + mh - 0.16, mod_title, color=c["fg"], fontsize=8, fontweight="bold", va="center", zorder=3)
+            arrow(cx, y + 0.26, cx, my + 0.08)
+            ry = my + 0.08
+            for k, row in enumerate(rows):
+                n = len(row); gap = 0.08; ws = [r_[2] if len(r_) > 2 else 1 for r_ in row]; tot = sum(ws); xx = ix
+                for kind, args, *wt in row:
+                    ww = (iw - gap * (n - 1)) * (wt[0] if wt else 1) / tot
+                    (lin if kind == "lin" else op)(xx, ry, ww, 0.36, *args); xx += ww + gap
+                if k < len(rows) - 1: arrow(cx, ry + 0.36, cx, ry + 0.44)
+                ry += 0.44
+            y = my + mh + 0.18; arrow(cx, my + mh, cx, y - 0.1); plus(cx, y)
+            # residual 1
+            rx = x0 + 0.18; ax.plot([cx, rx, rx, cx - 0.1], [ystart - 0.08, ystart - 0.08, y, y], color=c["muted"], lw=1.0, zorder=1)
+            y2 = y + 0.22; arrow(cx, y + 0.1, cx, y2); op(ix, y2, iw, 0.26, "RMSNorm"); ystart2 = y2
+            my2 = y2 + 0.42; rbox(ix - 0.08, my2, iw + 0.16, 1.6, p["mlp"], c["line"], r=0.08, z=2)
+            ax.text(ix, my2 + 1.44, "SwiGLU feed-forward", color=c["fg"], fontsize=8, fontweight="bold", va="center", zorder=3)
+            arrow(cx, y2 + 0.26, cx, my2 + 0.08)
+            hw = (iw - 0.08) / 2
+            lin(ix, my2 + 0.08, hw, 0.36, "gate", f"{f(q['d'])} → {f(q['ff'])}"); lin(ix + hw + 0.08, my2 + 0.08, hw, 0.36, "up", f"{f(q['d'])} → {f(q['ff'])}")
+            arrow(cx, my2 + 0.44, cx, my2 + 0.52); op(ix, my2 + 0.52, iw, 0.3, "SiLU(gate) × up")
+            arrow(cx, my2 + 0.82, cx, my2 + 0.9); lin(ix, my2 + 0.9, iw, 0.36, "down", f"{f(q['ff'])} → {f(q['d'])}")
+            y3 = my2 + 1.6 + 0.2; arrow(cx, my2 + 1.6, cx, y3 - 0.1); plus(cx, y3)
+            ax.plot([cx, rx, rx, cx - 0.1], [ystart2 - 0.08, ystart2 - 0.08, y3, y3], color=c["muted"], lw=1.0, zorder=1)
+            return cx, y3
+
+        ax.text(0.4, 12.05, "agent-failure-tagger: Kev-0.8B cut to 12 layers, a rank-16 LoRA, and small trained heads", color=c["fg"], fontsize=14.5, fontweight="bold", va="center")
+        ax.text(0.4, 11.75, "Read bottom to top. Grey matrices are frozen; orange LoRA adapters and the blue heads are what we trained.", color=c["muted"], fontsize=9.5, va="center")
+        # input + embedding
+        gx_in = 1.0 + 4.85 / 2
+        op(1.0, 0.9, 7.4, 0.36, f"Rendered agent trace: the task, then each step's action and observation (up to {f(8192)} tokens)", 8.2)
+        arrow(gx_in, 1.26, gx_in, 1.45)
+        rbox(1.0, 1.45, 7.4, 0.42, c["off"], c["muted"], z=3)
+        ax.text(4.7, 1.66, "Token embedding", color=c["fg"], fontsize=9, fontweight="bold", ha="center", va="center", zorder=4)
+        ax.text(8.55, 1.66, f"vocabulary {f(q['vocab'])}\nembedding dim {f(q['d'])}", color=c["muted"], fontsize=7.5, va="center", linespacing=1.15)
+        # outer x3 frame
+        rbox(0.75, 2.3, 10.5, 7.35, "none", c["fg"], lw=1.6, ls=(0, (5, 3)), r=0.14, z=0)
+        ax.text(11.1, 9.47, f"×3 = {n_g + n_a} layers", color=c["fg"], fontsize=12, fontweight="bold", ha="right", va="center")
+        ax.text(11.1, 9.47 - 0.25, f"{w_layers / 1e6:.0f} M frozen matrix weights", color=c["muted"], fontsize=7.5, ha="right", va="center")
+        gdn_rows = [[("lin", ("in_proj qkv", f"{f(q['d'])} → {f(g['in_proj_qkv'][1])}"), 1.35), ("lin", ("in_proj z", f"{f(q['d'])} → {f(g['in_proj_z'][1])}"), 1.2), ("lin", ("in_proj a, b", f"{f(q['d'])} → {g['in_proj_a'][1]}", False), 0.75)],
+                    [("op", (f"causal conv1d (kernel {q['conv']}) + SiLU",), 1.6), ("op", ("decay and write gates",), 1)],
+                    [("op", ("L2-normalise q and k",),)],
+                    [("op", (f"gated delta rule: {q['lin_heads']} heads × {q['lin_dim']}, fixed-size state",), )],
+                    [("op", ("gated RMSNorm  × SiLU(z)",),)],
+                    [("lin", ("out_proj", f"{f(g['out_proj'][0])} → {f(q['d'])}"),)]]
+        att_rows = [[("lin", ("q + gate", f"{f(q['d'])} → {f(a['q_proj'][1])}"), 1.3), ("lin", ("k", f"{f(q['d'])} → {a['k_proj'][1]}"), 1), ("lin", ("v", f"{f(q['d'])} → {a['v_proj'][1]}"), 1)],
+                    [("op", ("RMSNorm on q, k",), 1), ("op", (f"RoPE on {int(q['rope_frac'] * 100)}% of dims",), 1)],
+                    [("op", (f"softmax attention: {q['heads']} query / {q['kv']} KV heads × {q['head_dim']}",),)],
+                    [("op", ("× sigmoid(gate)",),)],
+                    [("lin", ("o_proj", f"{f(a['o_proj'][0])} → {f(q['d'])}"),)]]
+        gx, gy = layer(1.0, 4.85, "Gated DeltaNet layer", gdn_rows, p["gdn"], "Gated DeltaNet (linear attention)", "×3")
+        ax_, ay = layer(6.2, 4.85, "Gated attention layer", att_rows, p["att"], "Gated attention (full, causal)", "×1")
+        arrow(gx, 1.87, gx, 2.72)
+        # GDN -> attention, through the gap between the two layer boxes
+        ax.plot([gx, gx, 6.02, 6.02, ax_, ax_], [gy + 0.1, 9.3, 9.3, 2.42, 2.42, 2.55], color=c["muted"], lw=1.0, zorder=2); arrow(ax_, 2.5, ax_, 2.72)
+        # attention -> pooling
+        arrow(ax_, ay + 0.1, ax_, 9.95)
+        rbox(6.2, 9.95, 4.85, 0.5, p["head"], c["accent"], z=3)
+        ax.text(8.62, 10.27, "Mean-pool layer 12 over each step's tokens", color=c["fg"], fontsize=8.6, fontweight="bold", ha="center", va="center", zorder=4)
+        ax.text(8.62, 10.08, f"one {f(q['d'])}-d vector per step", color=c["muted"], fontsize=7.4, ha="center", va="center", zorder=4)
+        rbox(1.0, 9.95, 4.85, 0.5, c["bg"], c["ref"], ls="--", z=3)
+        ax.text(3.42, 10.27, f"Layers 13 to {q['layers']} and the LM head", color=c["muted"], fontsize=8.6, fontweight="bold", ha="center", va="center")
+        ax.text(3.42, 10.08, "cut off: never run", color=c["muted"], fontsize=7.4, ha="center", va="center")
+        # heads
+        heads = [("Start here", "which step is the first error"), ("Error?", "gate: any error at all"), ("Flag", "did the run fail")]
+        hw_, hx0 = 2.25, 4.15
+        op(1.0, 10.85, 2.8, 0.55, "TF-IDF of step text\n(word 1-2 grams)", 7.8)
+        arrow(3.8, 11.12, hx0, 11.12, col=c["accent"])
+        for i, (t, s) in enumerate(heads):
+            x = hx0 + i * (hw_ + 0.2)
+            rbox(x, 10.85, hw_, 0.55, c["accent"], c["accent"], z=3)
+            ax.text(x + hw_ / 2, 11.21, t, color=c["bg"], fontsize=9.5, fontweight="bold", ha="center", va="center", zorder=4)
+            ax.text(x + hw_ / 2, 11.0, s, color=c["bg"], fontsize=7.4, ha="center", va="center", zorder=4)
+            ax.plot([8.62, 8.62, x + hw_ / 2], [10.45, 10.62, 10.62], color=c["accent"], lw=1.0, zorder=2); arrow(x + hw_ / 2, 10.6, x + hw_ / 2, 10.85, col=c["accent"])
+        # legend
+        ly = 0.42; lx = 0.45
+        for kind, lab in (("lin", "frozen matrix (Kev-0.8B weights)"), ("lora", f"LoRA rank {R}, α 32: {n_lora / 1e6:.2f} M trained parameters"), ("op", "operation, no weights"), ("head", "trained head (scikit-learn logistic regression)")):
+            if kind == "lin": rbox(lx, ly - 0.09, 0.3, 0.18, c["off"], c["muted"], z=3)
+            elif kind == "lora": rbox(lx, ly - 0.09, 0.3, 0.18, p["lorabg"], p["lora"], z=3)
+            elif kind == "op": rbox(lx, ly - 0.09, 0.3, 0.18, c["bg"], c["ref"], z=3)
+            else: rbox(lx, ly - 0.09, 0.3, 0.18, c["accent"], c["accent"], z=3)
+            ax.text(lx + 0.4, ly, lab, color=c["fg"], fontsize=8, va="center"); lx += 0.55 + 0.068 * len(lab)
+        ax.text(0.45, 0.13, "Shapes: results/gemm_check.json and the Qwen3.5-0.8B-Base config. LoRA targets and count: artifacts/tagger_ft/lora.pt. "
+                "For scoring, the LoRA is merged into the matrices (see Speed).", color=c["muted"], fontsize=7.2, va="center")
+        fig.savefig(os.path.join(ROOT, f"assets/architecture-{theme}.png"), facecolor=c["bg"]); plt.close(fig)
+
+
+for nm, fn in (("barcode", barcode), ("launches", launches), ("roofline", roofline), ("race", race), ("xray", xray), ("architecture", architecture)):
     if ONLY in (None, nm):
         fn()
